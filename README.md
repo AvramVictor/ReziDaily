@@ -43,5 +43,5 @@ Cazurile se iau la rând câte 5 pe zi (ziua după ora României), deci 10 cazur
 
 ## Fonturi
 
-- Text: Atkinson Hyperlegible Next (lizibil, cu diacritice românești).
-- Pixel: Pixelify Sans, doar pe canvas și pe titlu.
+- Tot textul: Atkinson Hyperlegible Next (lizibil, cu diacritice românești), definit în `src/lib/fonturi.ts`.
+- Desenul jocului e pixel art la 160×120, dar textul de pe ecranul jocului (ASISTOLIE, tabela de scor, semnul SCOR) e desenat pe un al doilea canvas, de rezoluție mare, pus peste: rămâne clar.

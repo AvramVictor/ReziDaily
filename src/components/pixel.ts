@@ -85,6 +85,36 @@ const PLACUTA: Record<StareUsa, Rgb> = {
   gresit: [214, 92, 84],
 };
 
+// ---------- Textul ----------
+// Desenul e la 160×120 și se mărește pixelat, dar textul stă pe un al doilea
+// canvas, de rezoluție mare, pus peste primul: literele rămân clare.
+export const SCARA_TEXT = 8;
+let scris: CanvasRenderingContext2D | null = null;
+
+export function setStratText(c: CanvasRenderingContext2D | null) {
+  scris = c;
+  if (c) c.setTransform(SCARA_TEXT, 0, 0, SCARA_TEXT, 0, 0);
+}
+
+export function stergeText() {
+  if (!scris) return;
+  scris.clearRect(0, 0, L, I);
+}
+
+function text(
+  t: string,
+  x: number,
+  y: number,
+  o: { marime: number; culoare: string; font: string; aliniere?: CanvasTextAlign; baza?: CanvasTextBaseline; greutate?: number },
+) {
+  if (!scris) return;
+  scris.font = `${o.greutate ?? 700} ${o.marime}px ${o.font}`;
+  scris.fillStyle = o.culoare;
+  scris.textAlign = o.aliniere ?? "left";
+  scris.textBaseline = o.baza ?? "alphabetic";
+  scris.fillText(t, x, y);
+}
+
 export function deseneazaHol(
   ctx: CanvasRenderingContext2D,
   zCamera: number,
@@ -101,6 +131,7 @@ export function deseneazaHol(
   } = {},
 ) {
   const cam: Cam = { z: zCamera, leganare: optiuni.leganare ?? 0 };
+  stergeText();
   ctx.fillStyle = "#14171d";
   ctx.fillRect(0, 0, L, I);
 
@@ -148,12 +179,13 @@ export function deseneazaHol(
   ctx.fillStyle = nuanta([64, 190, 110], Math.min(1, fCapat + 0.35));
   ctx.fillRect(Math.round(sx), Math.round(sy), Math.max(2, Math.round(tx - sx)), Math.max(1, Math.round(ty - sy)));
   if (optiuni.font && tx - sx >= 22) {
-    ctx.fillStyle = "#f4fff6";
-    ctx.font = `${Math.min(10, Math.floor((ty - sy) * 0.8))}px ${optiuni.font}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("SCOR", Math.round((sx + tx) / 2), Math.round((sy + ty) / 2) + 1);
-    ctx.textBaseline = "alphabetic";
+    text("SCOR", (sx + tx) / 2, (sy + ty) / 2 + 0.3, {
+      marime: Math.min(9, (ty - sy) * 0.75),
+      culoare: "#f4fff6",
+      font: optiuni.font,
+      aliniere: "center",
+      baza: "middle",
+    });
   }
 
   // Felii de hol, de departe spre aproape.
@@ -295,6 +327,7 @@ export function deseneazaHol(
 // Lumina albă care umple ecranul când treci prin ușa de ieșire.
 export function luminaIesire(ctx: CanvasRenderingContext2D, a: number) {
   if (a <= 0) return;
+  if (a > 0.3) stergeText();
   ctx.fillStyle = `rgba(255,250,230,${Math.min(1, a)})`;
   ctx.fillRect(0, 0, L, I);
 }
@@ -326,6 +359,7 @@ export function deseneazaSalon(
   // pacientul pierdut: monitorul arată linie dreaptă, roșie, iar lumina scade
   pierdut = false,
 ) {
+  stergeText();
   const p = PACIENTI[nr % PACIENTI.length];
   // perete și podea
   dr(ctx, 0, 0, L, 84, [206, 226, 214]);
@@ -428,10 +462,7 @@ export function deseneazaFlatline(ctx: CanvasRenderingContext2D, nr: number, t: 
     yAnt = y;
   }
   if (t > 0.62 && Math.floor(t * 12) % 2 === 0) {
-    ctx.fillStyle = "#ff5a4c";
-    ctx.font = `12px ${font}`;
-    ctx.textAlign = "center";
-    ctx.fillText("ASISTOLIE", L / 2, 50);
+    text("ASISTOLIE", L / 2, 50, { marime: 12, culoare: "#ff5a4c", font, aliniere: "center", greutate: 800 });
   }
   if (t > 0.55) {
     ctx.fillStyle = `rgba(214,60,52,${0.18 * (Math.floor(t * 12) % 2)})`;
@@ -447,6 +478,7 @@ export function deseneazaTabela(
   font: string,
   aparitie = 1,
 ) {
+  stergeText();
   ctx.fillStyle = "#f4efdc";
   ctx.fillRect(0, 0, L, I);
   ctx.fillStyle = "#e2dac0";
@@ -456,36 +488,25 @@ export function deseneazaTabela(
   ctx.fillRect(18, 22, 124, 94);
   ctx.fillStyle = "#14251c";
   ctx.fillRect(21, 25, 118, 88);
-  ctx.textBaseline = "alphabetic";
-  ctx.font = `8px ${font}`;
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#f6c453";
-  ctx.fillText("TABELA DE SCOR", L / 2, 36);
+  text("TABELA DE SCOR", L / 2, 36, { marime: 7, culoare: "#f6c453", font, aliniere: "center", greutate: 800 });
   const vizibile = Math.floor(randuri.length * Math.min(1, aparitie * 1.4) + 0.001);
   randuri.forEach((r, k) => {
     if (k >= vizibile) return;
     const y = 48 + k * 10;
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#cfe9d9";
-    ctx.fillText(r.eticheta, 27, y);
-    ctx.textAlign = "right";
-    ctx.fillStyle = r.bun === false ? "#ff7a6c" : "#8fe0a8";
-    ctx.fillText(r.valoare, 133, y);
+    text(r.eticheta, 27, y, { marime: 7, culoare: "#cfe9d9", font, greutate: 500 });
+    text(r.valoare, 133, y, { marime: 7, culoare: r.bun === false ? "#ff7a6c" : "#8fe0a8", font, aliniere: "right" });
   });
   if (aparitie >= 0.75) {
     ctx.fillStyle = "#3c5a48";
     ctx.fillRect(27, 48 + randuri.length * 10 - 6, 106, 1);
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `10px ${font}`;
-    ctx.fillText("TOTAL", 27, 48 + randuri.length * 10 + 7);
-    ctx.textAlign = "right";
-    ctx.fillText(total, 133, 48 + randuri.length * 10 + 7);
+    text("TOTAL", 27, 48 + randuri.length * 10 + 7, { marime: 9, culoare: "#ffffff", font, greutate: 800 });
+    text(total, 133, 48 + randuri.length * 10 + 7, { marime: 9, culoare: "#ffffff", font, aliniere: "right", greutate: 800 });
   }
 }
 
 export function intuneric(ctx: CanvasRenderingContext2D, a: number) {
   if (a <= 0) return;
+  if (a > 0.3) stergeText();
   ctx.fillStyle = `rgba(16,18,22,${Math.min(1, a)})`;
   ctx.fillRect(0, 0, L, I);
 }

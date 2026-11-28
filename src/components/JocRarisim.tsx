@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Pixelify_Sans } from "next/font/google";
+import { fontText } from "@/lib/fonturi";
 import {
   PUNCTE_PE_INDICII,
   SALOANE,
@@ -24,13 +24,15 @@ import {
   deseneazaTabela,
   intuneric,
   luminaIesire,
+  SCARA_TEXT,
+  setStratText,
   zUsa,
   type StareUsa,
 } from "./pixel";
 import { pornesteAudio, sunete } from "./sunete";
 import "./rarisim.css";
 
-const pixel = Pixelify_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "600"] });
+const font = fontText.style.fontFamily;
 
 type Salon = { indicii: number; ghiciri: string[]; corect: boolean | null };
 type Stare = { zi: string; pornit: boolean; curent: number; inSalon: boolean; saloane: Salon[] };
@@ -94,6 +96,7 @@ export function JocRarisim() {
     return s.inSalon ? "salon" : "hol";
   });
   const canvas = useRef<HTMLCanvasElement>(null);
+  const stratText = useRef<HTMLCanvasElement>(null);
   const cadru = useRef(0);
   const [sunet, setSunet] = useState(() => localStorage.getItem(CHEIE_SUNET) !== "0");
   const canta = (f: () => void) => {
@@ -117,6 +120,12 @@ export function JocRarisim() {
 
   const ctx = () => canvas.current?.getContext("2d") ?? null;
 
+  // Stratul de text (rezoluție mare, peste desenul pixelat).
+  useEffect(() => {
+    setStratText(stratText.current?.getContext("2d") ?? null);
+    return () => setStratText(null);
+  }, []);
+
   // Desenul static (hol sau salon), refăcut doar când se schimbă starea.
   // În salon, monitorul se mișcă: 10 cadre pe secundă, doar cât timp ești
   // acolo și fila e vizibilă.
@@ -126,10 +135,10 @@ export function JocRarisim() {
     if (faza === "final") {
       let anulat = false;
       void document.fonts
-        .load(`10px ${pixel.style.fontFamily}`)
+        .load(`10px ${font}`)
         .catch(() => undefined)
         .then(() => {
-          if (!anulat) deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), pixel.style.fontFamily);
+          if (!anulat) deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), font);
         });
       return () => {
         anulat = true;
@@ -190,8 +199,8 @@ export function JocRarisim() {
     // pe telefon câmpul de text e mai jos: urcă la monitor ca să se vadă
     canvas.current?.scrollIntoView({ block: "center", behavior: reducere ? "auto" : "smooth" });
     if (c && !reducere) {
-      await document.fonts.load(`12px ${pixel.style.fontFamily}`).catch(() => undefined);
-      await anima(2600, (t) => deseneazaFlatline(c, stare.curent, t, pixel.style.fontFamily));
+      await document.fonts.load(`12px ${font}`).catch(() => undefined);
+      await anima(2600, (t) => deseneazaFlatline(c, stare.curent, t, font));
     }
     setFaza("salon");
   };
@@ -232,7 +241,7 @@ export function JocRarisim() {
       await anima(durata, (t) => {
         const e = usor(t);
         zCam.current = z0 + (z1 - z0) * e;
-        deseneazaHol(c, zCam.current, usiRef.current, { leganare: Math.round(Math.sin(t * Math.PI * 6) * 1.2) * (1 - t), font: pixel.style.fontFamily });
+        deseneazaHol(c, zCam.current, usiRef.current, { leganare: Math.round(Math.sin(t * Math.PI * 6) * 1.2) * (1 - t), font: font });
       });
       setFaza("intrare");
       await anima(420, (t) => deseneazaHol(c, zCam.current, usiRef.current, { usaDeschisa: i, deschidere: usor(t) }));
@@ -267,18 +276,18 @@ export function JocRarisim() {
         const z1 = zCameraPentru(SALOANE);
         await anima(1500, (t) => {
           zCam.current = z0 + (z1 - z0) * usor(t);
-          deseneazaHol(c, zCam.current, usiRef.current, { leganare: Math.round(Math.sin(t * Math.PI * 6) * 1.2) * (1 - t), font: pixel.style.fontFamily });
+          deseneazaHol(c, zCam.current, usiRef.current, { leganare: Math.round(Math.sin(t * Math.PI * 6) * 1.2) * (1 - t), font: font });
           intuneric(c, 1 - Math.min(1, t * 3));
         });
         canta(sunete.usa);
-        await anima(900, (t) => deseneazaHol(c, zCam.current, usiRef.current, { iesire: usor(t), font: pixel.style.fontFamily }));
+        await anima(900, (t) => deseneazaHol(c, zCam.current, usiRef.current, { iesire: usor(t), font: font }));
         await anima(700, (t) => {
-          deseneazaHol(c, zCam.current + t * 1.0, usiRef.current, { iesire: 1, font: pixel.style.fontFamily });
+          deseneazaHol(c, zCam.current + t * 1.0, usiRef.current, { iesire: 1, font: font });
           luminaIesire(c, t);
         });
-        await document.fonts.load(`10px ${pixel.style.fontFamily}`).catch(() => undefined);
+        await document.fonts.load(`10px ${font}`).catch(() => undefined);
         await anima(1100, (t) => {
-          deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), pixel.style.fontFamily, t);
+          deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), font, t);
           luminaIesire(c, 1 - Math.min(1, t * 2.5));
         });
       }
@@ -305,12 +314,12 @@ export function JocRarisim() {
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
         <header className="flex items-center justify-between">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.18em] text-[#8fd1ab]">Tura de gardă · rezidențiat</p>
-            <h1 className={`${pixel.className} text-3xl leading-none`}>Rarisim</h1>
+            <p className="whitespace-nowrap text-[12px] uppercase tracking-[0.12em] text-[#8fd1ab]">Tura de gardă</p>
+            <h1 className="text-3xl font-extrabold leading-none tracking-tight">Rarisim</h1>
           </div>
           <div className="text-right">
             <Numar valoare={total} className="block text-3xl leading-none tabular-nums" />
-            <span className="text-[12px] uppercase tracking-[0.18em] text-zinc-400">
+            <span className="whitespace-nowrap text-[12px] uppercase tracking-[0.12em] text-zinc-400">
               puncte{serie > 0 ? ` · serie ×${multiplicator(serie).toLocaleString("ro-RO")}` : ""}
             </span>
           </div>
@@ -318,6 +327,13 @@ export function JocRarisim() {
 
         <div className="rr-ecran relative">
           <canvas ref={canvas} width={L} height={I} className="rr-canvas block w-full" aria-label="Holul spitalului" />
+          <canvas
+            ref={stratText}
+            width={L * SCARA_TEXT}
+            height={I * SCARA_TEXT}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            aria-hidden="true"
+          />
           <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between p-2 text-[13px] leading-none">
             <span className="rr-eticheta">
               {faza === "final" || faza === "spre-tabela"

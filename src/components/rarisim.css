@@ -1,0 +1,138 @@
+/* Rarisim, tura de gardă: aspect pixelat. Chenare în trepte (fără colțuri
+   rotunjite), umbre tari de 4px, nimic estompat. Animații doar pe transform
+   și opacity. */
+
+.rr-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  aspect-ratio: 4 / 3;
+}
+
+.rr-ecran {
+  box-shadow:
+    0 0 0 3px #2a3038,
+    0 0 0 6px #0b0d10,
+    6px 6px 0 6px #000;
+}
+
+.rr-eticheta {
+  background: rgba(16, 18, 22, 0.78);
+  color: #f4f1e6;
+  padding: 4px 6px;
+  align-items: center;
+}
+
+.rr-bec {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #3a4048;
+}
+.rr-bec-curenta { background: #f6c453; }
+.rr-bec-corect { background: #5cb878; }
+.rr-bec-gresit { background: #d65c54; }
+
+.rr-panou {
+  background: #f4f1e6;
+  box-shadow:
+    0 0 0 3px #f4f1e6,
+    0 0 0 6px #2a3038,
+    6px 6px 0 6px #000;
+  margin: 6px;
+}
+
+.rr-buton,
+.rr-buton-sec {
+  font-size: 17px;
+  padding: 10px 14px;
+  min-height: 44px;
+  transition: transform 80ms ease-out;
+}
+.rr-buton {
+  background: #1e7a4c;
+  color: #fff;
+  box-shadow: inset -3px -3px 0 #145635, inset 3px 3px 0 #3d9a69;
+}
+.rr-buton-sec {
+  background: #e3dfd0;
+  color: #22272e;
+  box-shadow: inset -3px -3px 0 #c4bfab, inset 3px 3px 0 #f6f3e8;
+  font-size: 15px;
+}
+.rr-buton:active:not(:disabled),
+.rr-buton-sec:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+.rr-buton:disabled {
+  opacity: 0.45;
+}
+
+.rr-input {
+  background: #fff;
+  color: #18181b;
+  padding: 9px 11px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2a3038;
+}
+.rr-input:focus {
+  box-shadow: inset 0 0 0 2px #1e7a4c, 0 0 0 3px rgba(30, 122, 76, 0.25);
+}
+
+.rr-sugestii {
+  background: #fff;
+  box-shadow: 0 0 0 2px #2a3038, 4px 4px 0 2px rgba(0, 0, 0, 0.35);
+}
+
+.rr-indiciu {
+  background: #fff;
+  padding: 9px 11px;
+  box-shadow: inset 3px 0 0 #1e7a4c;
+}
+.rr-indiciu-inchis {
+  padding: 9px 11px;
+  font-size: 14px;
+  color: #8a8578;
+  box-shadow: inset 0 0 0 1px #cfc9b6;
+}
+
+@keyframes rr-deschide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.rr-indiciu-nou { animation: rr-deschide 280ms steps(4, end) both; }
+
+.rr-gresit {
+  background: #f6dcd8;
+  color: #8e2b24;
+  padding: 3px 8px;
+}
+
+@keyframes rr-scutura {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+.rr-scutura { animation: rr-scutura 260ms steps(4, end); }
+
+.rr-rezultat { animation: rr-deschide 320ms steps(4, end) both; }
+
+.rr-timp {
+  background: #e3dfd0;
+  box-shadow: inset 0 0 0 1px #c4bfab;
+  overflow: hidden;
+}
+.rr-timp > i {
+  display: block;
+  height: 100%;
+  background: #1e7a4c;
+  transform-origin: 0 50%;
+  transition: transform 1s linear;
+}
+.rr-timp > i.rr-timp-putin {
+  background: #d65c54;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-garda *, .rr-garda *::before, .rr-garda *::after { animation-duration: 1ms !important; }
+}

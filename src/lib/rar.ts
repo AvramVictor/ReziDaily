@@ -77,3 +77,47 @@ export function intrebarileZilei(zi: string): Intrebare[] {
   const start = (nrZi % zile) * SALOANE;
   return INTREBARI.slice(start, start + SALOANE);
 }
+
+// ---------- Pagina de scor ----------
+
+// Cât de „adânc” e un răspuns, de la 0 (îl dă toată lumea) la 1 (0,1% sau
+// mai rar). Scară logaritmică, ca diferența dintre 2% și 0,2% să se vadă.
+export function adancime(p: number): number {
+  const d = Math.log10(100 / Math.max(p, 0.01)) / 3;
+  return Math.min(1, Math.max(0, d));
+}
+
+// Distribuția estimată a scorurilor pe tura zilei: din procentele `p`
+// presupunem cum ar răspunde jucătorii la fiecare întrebare (iar o parte
+// nu găsesc niciun răspuns corect), apoi adunăm salon cu salon. Rezultatul
+// e un vector de probabilități, indexat după scor / 10.
+export const RATA_RATARE = 0.18;
+export const APLATIZARE = 0.5;
+
+export function distributie(intrebari: Intrebare[]): number[] {
+  let d = [1];
+  for (const q of intrebari) {
+    // jucătorii știu că rar e mai bine, deci țintesc mai jos decât ar
+    // răspunde la o grilă: aplatizăm procentele (rădăcina pătrată)
+    const greutati = q.raspunsuri.map((r) => Math.pow(r.p, APLATIZARE));
+    const suma = greutati.reduce((s, g) => s + g, 0);
+    const pasi: [number, number][] = [[0, RATA_RATARE]];
+    q.raspunsuri.forEach((r, k) => pasi.push([treapta(r).puncte / 10, ((1 - RATA_RATARE) * greutati[k]) / suma]));
+    const max = Math.max(...pasi.map(([k]) => k));
+    const nou = new Array(d.length + max).fill(0);
+    d.forEach((pd, i) => {
+      if (pd) for (const [k, pk] of pasi) nou[i + k] += pd * pk;
+    });
+    d = nou;
+  }
+  return d;
+}
+
+// Procentul de jucători estimați care au avut un scor mai mic decât tine
+// (la egalitate, jumătate dintre ei).
+export function percentila(d: number[], total: number): number {
+  const i = Math.round(total / 10);
+  let sub = 0;
+  for (let k = 0; k < Math.min(i, d.length); k++) sub += d[k];
+  return Math.round((sub + (d[i] ?? 0) / 2) * 100);
+}

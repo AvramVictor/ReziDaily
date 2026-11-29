@@ -300,8 +300,8 @@ export function JocRar() {
 
   return (
     <div className="rr-garda flex flex-1 flex-col bg-[#101216] text-zinc-100">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
-        <header className="flex items-center justify-between">
+      <div className="rr-coloana mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
+        <header className="rr-cap flex items-center justify-between">
           <div>
             <p className="whitespace-nowrap text-[12px] uppercase tracking-[0.12em] text-[#c9b3ff]">Cel mai rar răspuns</p>
             <h1 className="text-3xl font-extrabold leading-none tracking-tight">Rarisim</h1>
@@ -321,7 +321,7 @@ export function JocRar() {
             className="pointer-events-none absolute inset-0 h-full w-full"
             aria-hidden="true"
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between p-2 text-[13px] leading-none">
+          <div className="rr-colturi pointer-events-none absolute inset-x-0 top-0 flex justify-between p-2 text-[13px] leading-none">
             <span className="rr-eticheta">
               {faza === "final" || faza === "spre-tabela"
                 ? "Tabela de scor"

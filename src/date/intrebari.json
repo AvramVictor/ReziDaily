@@ -127,6 +127,1198 @@
       "capcane": [
         { "a": ["gilbert", "hemoliz", "hepatit", "crigler"], "de": "Dă icter, dar nu obstructiv (prehepatic sau hepatocelular)." }
       ]
+    },
+    {
+      "id": "complicatii-ulcer",
+      "pacient": "Bărbat, 49 de ani, cu ulcer duodenal cunoscut, netratat",
+      "intrebare": "Numește o complicație a ulcerului peptic.",
+      "sursa": "Lawrence · Stomacul și duodenul · Ulcerul peptic",
+      "raspunsuri": [
+        { "id": "hemoragie", "t": "Hemoragie digestivă", "a": ["hemoragi", "sangerare", "hds", "hematemez", "melen"], "p": 40 },
+        { "id": "perforatie", "t": "Perforație", "a": ["perforati", "pneumoperitoneu", "peritonit"], "p": 35 },
+        { "id": "stenoza", "t": "Stenoză pilorică (obstrucție la evacuarea gastrică)", "a": ["stenoz", "obstructi", "evacuare", "ocluzie", "stenoza pilorica"], "p": 12 },
+        { "id": "penetratie", "t": "Penetrație (în pancreas, căi biliare)", "a": ["penetrati", "penetrant"], "p": 6 },
+        { "id": "malignizare", "t": "Malignizare (în ulcerul gastric)", "a": ["maligniz", "cancer", "neoplas", "degenerare"], "p": 3 },
+        { "id": "fistula", "t": "Fistulă gastro-colică sau coledoco-duodenală", "a": ["fistul"], "p": 1 },
+        { "id": "pancreatita", "t": "Pancreatită (prin penetrație posterioară)", "a": ["pancreatit"], "p": 0.8 },
+        { "id": "hemoragie-gastroduodenala", "t": "Erodarea arterei gastroduodenale", "a": ["gastroduodenal", "artera gastroduodenala"], "p": 0.6 },
+        { "id": "abces", "t": "Abces subfrenic după perforație acoperită", "a": ["abces"], "p": 0.5 },
+        { "id": "clepsidra", "t": "Stomac în clepsidră", "a": ["clepsidr"], "p": 0.3, "gem": true }
+      ],
+      "capcane": [
+        { "a": ["helicobacter", "ains", "aspirin"], "de": "E o cauză a ulcerului, nu o complicație." }
+      ]
+    },
+    {
+      "id": "cauze-hdi",
+      "pacient": "Femeie, 76 de ani, cu rectoragie abundentă, nedureroasă",
+      "intrebare": "Numește o cauză de hemoragie digestivă inferioară.",
+      "sursa": "Lawrence · Colonul, rectul și anusul · Hemoragia digestivă inferioară",
+      "raspunsuri": [
+        { "id": "diverticuloza", "t": "Diverticuloză colonică", "a": ["diverticul", "diverticuloz", "diverticuli"], "p": 35 },
+        { "id": "hemoroizi", "t": "Hemoroizi", "a": ["hemoroiz", "boala hemoroidal"], "p": 20 },
+        { "id": "cancer", "t": "Cancer colorectal / polipi", "a": ["cancer", "neoplas", "tumor", "polip", "adenocarcinom", "adenom"], "p": 15 },
+        { "id": "angiodisplazie", "t": "Angiodisplazie", "a": ["angiodisplazi", "ectazi", "malformati vascular", "angiectazi"], "p": 8 },
+        { "id": "colita-ischemica", "t": "Colită ischemică", "a": ["ischemi"], "p": 5 },
+        { "id": "ibd", "t": "Boală inflamatorie intestinală (RCUH, Crohn)", "a": ["rectocolit", "rcuh", "crohn", "colita ulcer", "boala inflamatorie", "ibd"], "p": 5 },
+        { "id": "fisura", "t": "Fisură anală", "a": ["fisur"], "p": 3 },
+        { "id": "hds-masiva", "t": "Hemoragie digestivă superioară masivă", "a": ["hds", "hemoragie digestiva superioar", "ulcer"], "p": 2 },
+        { "id": "colita-infectioasa", "t": "Colită infecțioasă", "a": ["colita infectioas", "infecti", "dizenteri", "shigell", "salmonel", "clostridi"], "p": 2 },
+        { "id": "post-polipectomie", "t": "Sângerare după polipectomie", "a": ["polipectomi", "postpolipectomi"], "p": 1.5 },
+        { "id": "colita-radica", "t": "Proctită radică", "a": ["radic", "iradier", "radioterapi"], "p": 1 },
+        { "id": "meckel", "t": "Diverticul Meckel (la tineri)", "a": ["meckel"], "p": 1 },
+        { "id": "varice-rectale", "t": "Varice rectale / ectopice", "a": ["varice"], "p": 0.5 },
+        { "id": "fistula-aorto", "t": "Fistulă aorto-enterică", "a": ["fistula aort", "aortoenteric", "aorto enteric"], "p": 0.3, "gem": true },
+        { "id": "dieulafoy", "t": "Leziune Dieulafoy colonică", "a": ["dieulafoy"], "p": 0.2 },
+        { "id": "endometrioza", "t": "Endometrioză colonică", "a": ["endometrioz"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["mallory", "varice esofagien"], "de": "Sângerează deasupra ligamentului Treitz: e hemoragie digestivă superioară." }
+      ]
+    },
+    {
+      "id": "risc-ccr",
+      "pacient": "Bărbat, 62 de ani, care vine pentru colonoscopie de screening",
+      "intrebare": "Numește un factor de risc pentru cancerul colorectal.",
+      "sursa": "Lawrence · Colonul, rectul și anusul · Cancerul colorectal",
+      "raspunsuri": [
+        { "id": "varsta", "t": "Vârsta peste 50 de ani", "a": ["varst", "batran", "vârst"], "p": 25 },
+        { "id": "polipi", "t": "Polipi adenomatoși", "a": ["polip", "adenom"], "p": 20 },
+        { "id": "istoric-familial", "t": "Istoric familial de cancer colorectal", "a": ["istoric familial", "familial", "ereditar", "antecedente heredocolateral", "ahc"], "p": 15 },
+        { "id": "ibd", "t": "Rectocolită ulcero-hemoragică / boala Crohn", "a": ["rectocolit", "rcuh", "crohn", "colita ulcer", "boala inflamatorie", "ibd"], "p": 10 },
+        { "id": "alimentatie", "t": "Dietă bogată în carne roșie și grăsimi, săracă în fibre", "a": ["carne", "dieta", "alimentati", "grasim", "fibre"], "p": 8 },
+        { "id": "fap", "t": "Polipoză adenomatoasă familială (FAP)", "a": ["polipoza", "fap", "apc", "gardner"], "p": 5 },
+        { "id": "lynch", "t": "Sindrom Lynch (HNPCC)", "a": ["lynch", "hnpcc"], "p": 5 },
+        { "id": "obezitate", "t": "Obezitate", "a": ["obezit"], "p": 3 },
+        { "id": "fumat", "t": "Fumat", "a": ["fumat", "tutun"], "p": 2 },
+        { "id": "alcool", "t": "Alcool", "a": ["alcool"], "p": 2 },
+        { "id": "diabet", "t": "Diabet zaharat / rezistență la insulină", "a": ["diabet", "insulinorezist"], "p": 1 },
+        { "id": "iradiere", "t": "Iradiere pelvină anterioară", "a": ["iradier", "radioterapi"], "p": 0.6 },
+        { "id": "ureterosigmoidostomie", "t": "Ureterosigmoidostomie", "a": ["ureterosigmoidostomi", "ureterosigmoid"], "p": 0.3, "gem": true },
+        { "id": "acromegalie", "t": "Acromegalie", "a": ["acromegali"], "p": 0.2 },
+        { "id": "streptococcus-bovis", "t": "Bacteriemie/endocardită cu Streptococcus bovis (gallolyticus)", "a": ["bovis", "gallolyticus"], "p": 0.4 },
+        { "id": "peutz", "t": "Sindrom Peutz-Jeghers", "a": ["peutz", "jeghers"], "p": 0.4 }
+      ]
+    },
+    {
+      "id": "cauze-hipercalcemie",
+      "pacient": "Femeie, 58 de ani, cu litiază renală recurentă și oboseală",
+      "intrebare": "Numește o cauză de hipercalcemie.",
+      "sursa": "Lawrence · Paratiroidele · Hiperparatiroidismul",
+      "raspunsuri": [
+        { "id": "hpt-primar", "t": "Hiperparatiroidism primar (adenom paratiroidian)", "a": ["hiperparatiroid", "adenom paratiroid", "paratiroid", "hpt"], "p": 50 },
+        { "id": "neoplazie", "t": "Neoplazii (metastaze osoase, PTHrP)", "a": ["neoplaz", "cancer", "metastaz", "pthrp", "malign", "paraneoplaz", "tumor"], "p": 25 },
+        { "id": "mielom", "t": "Mielom multiplu", "a": ["mielom"], "p": 7 },
+        { "id": "vitamina-d", "t": "Intoxicație cu vitamina D", "a": ["vitamina d", "vit d", "hipervitaminoz"], "p": 4 },
+        { "id": "tiazide", "t": "Diuretice tiazidice", "a": ["tiazid", "hidroclorotiazid", "indapamid"], "p": 3 },
+        { "id": "hpt-tertiar", "t": "Hiperparatiroidism terțiar (BCR)", "a": ["tertiar", "boala cronica de rinichi", "insuficienta renala"], "p": 2 },
+        { "id": "sarcoidoza", "t": "Sarcoidoză / boli granulomatoase", "a": ["sarcoidoz", "granulomat", "tuberculoz"], "p": 2 },
+        { "id": "imobilizare", "t": "Imobilizare prelungită", "a": ["imobiliz"], "p": 1 },
+        { "id": "litiu", "t": "Litiu", "a": ["litiu"], "p": 1 },
+        { "id": "lapte-alcalin", "t": "Sindrom lapte-alcalin", "a": ["lapte alcalin", "lapte", "burnett", "alcalin"], "p": 0.8 },
+        { "id": "hipertiroidism", "t": "Hipertiroidism", "a": ["hipertiroid", "tirotoxicoz"], "p": 0.6 },
+        { "id": "fhh", "t": "Hipercalcemie hipocalciurică familială", "a": ["hipocalciuric", "fhh"], "p": 0.4, "gem": true },
+        { "id": "addison", "t": "Insuficiență suprarenală", "a": ["insuficienta suprarenal", "addison"], "p": 0.2 },
+        { "id": "vitamina-a", "t": "Intoxicație cu vitamina A", "a": ["vitamina a"], "p": 0.2 },
+        { "id": "paget", "t": "Boala Paget osoasă cu imobilizare", "a": ["paget"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["hipoparatiroid"], "de": "Hipoparatiroidismul dă hipocalcemie." }
+      ]
+    },
+    {
+      "id": "tipuri-hernii",
+      "pacient": "Bărbat, 70 de ani, cu o tumefacție care apare la efort",
+      "intrebare": "Numește un tip de hernie a peretelui abdominal.",
+      "sursa": "Lawrence · Herniile",
+      "raspunsuri": [
+        { "id": "inghinala-indirecta", "t": "Hernie inghinală indirectă", "a": ["inghinal", "inghinala indirect", "indirect", "oblic"], "p": 40 },
+        { "id": "inghinala-directa", "t": "Hernie inghinală directă", "a": ["inghinala direct", "direct"], "p": 12 },
+        { "id": "ombilicala", "t": "Hernie ombilicală", "a": ["ombilical"], "p": 15 },
+        { "id": "incizionala", "t": "Hernie incizională (eventrație)", "a": ["incizional", "eventrati", "postoperator"], "p": 12 },
+        { "id": "femurala", "t": "Hernie femurală (crurală)", "a": ["femural", "crural"], "p": 8 },
+        { "id": "epigastrica", "t": "Hernie epigastrică (a liniei albe)", "a": ["epigastric", "linia alba", "liniei albe"], "p": 4 },
+        { "id": "spiegel", "t": "Hernie Spiegel", "a": ["spiegel", "spighel"], "p": 2 },
+        { "id": "obturatorie", "t": "Hernie obturatorie", "a": ["obturator"], "p": 1.5 },
+        { "id": "lombara", "t": "Hernie lombară (Petit, Grynfeltt)", "a": ["lombar", "petit", "grynfeltt", "grynfelt"], "p": 1 },
+        { "id": "richter", "t": "Hernie Richter", "a": ["richter"], "p": 1.5 },
+        { "id": "parastomala", "t": "Hernie parastomală", "a": ["parastomal", "stomal"], "p": 1 },
+        { "id": "littre", "t": "Hernie Littré (cu diverticul Meckel)", "a": ["littre"], "p": 0.6 },
+        { "id": "ischiatica", "t": "Hernie ischiatică / perineală", "a": ["ischiatic", "sciatic", "perineal"], "p": 0.3 },
+        { "id": "amyand", "t": "Hernie Amyand (cu apendice în sac)", "a": ["amyand"], "p": 0.4, "gem": true },
+        { "id": "de-garengeot", "t": "Hernie de Garengeot (apendice în hernie femurală)", "a": ["garengeot"], "p": 0.2 },
+        { "id": "maydl", "t": "Hernie Maydl (în W)", "a": ["maydl"], "p": 0.2 },
+        { "id": "glisanta", "t": "Hernie prin alunecare (glisantă)", "a": ["glisant", "alunecare"], "p": 0.8 },
+        { "id": "pantalon", "t": "Hernie în pantalon (directă + indirectă)", "a": ["pantalon"], "p": 0.5 }
+      ],
+      "capcane": [
+        { "a": ["hiatal", "hernie de disc", "diafragmatic"], "de": "Nu e o hernie a peretelui abdominal." }
+      ]
+    },
+    {
+      "id": "complicatii-litiaza",
+      "pacient": "Femeie, 54 de ani, cu calculi în vezicula biliară descoperiți întâmplător",
+      "intrebare": "Numește o complicație a litiazei veziculare.",
+      "sursa": "Lawrence · Căile biliare · Litiaza biliară",
+      "raspunsuri": [
+        { "id": "colecistita", "t": "Colecistită acută", "a": ["colecistit"], "p": 35 },
+        { "id": "coledocolitiaza", "t": "Coledocolitiază (cu icter)", "a": ["coledocolitiaz", "icter", "calcul coledocian", "migrare"], "p": 20 },
+        { "id": "pancreatita", "t": "Pancreatită acută biliară", "a": ["pancreatit"], "p": 15 },
+        { "id": "colangita", "t": "Colangită acută", "a": ["colangit", "angiocolit", "charcot"], "p": 10 },
+        { "id": "colica", "t": "Colică biliară", "a": ["colic"], "p": 6 },
+        { "id": "hidrops", "t": "Hidrops vezicular / empiem", "a": ["hidrops", "empiem", "mucocel"], "p": 4 },
+        { "id": "perforatie", "t": "Perforație veziculară, peritonită biliară", "a": ["perforati", "peritonit"], "p": 3 },
+        { "id": "ileus-biliar", "t": "Ileus biliar", "a": ["ileus biliar"], "p": 2 },
+        { "id": "mirizzi", "t": "Sindrom Mirizzi", "a": ["mirizzi"], "p": 1.5 },
+        { "id": "cancer", "t": "Cancer de veziculă biliară", "a": ["cancer", "neoplas", "carcinom"], "p": 1.5 },
+        { "id": "fistula", "t": "Fistulă colecisto-duodenală / colecisto-colică", "a": ["fistul"], "p": 1 },
+        { "id": "vezicula-portelan", "t": "Veziculă de porțelan", "a": ["portelan"], "p": 0.5 },
+        { "id": "gangrena", "t": "Colecistită gangrenoasă / emfizematoasă", "a": ["gangren", "emfizemat"], "p": 0.5 },
+        { "id": "bouveret", "t": "Sindrom Bouveret (calcul blocat în duoden)", "a": ["bouveret"], "p": 0.3, "gem": true }
+      ]
+    },
+    {
+      "id": "cauze-soc",
+      "pacient": "Pacient adus în urgență cu TA 70/40 mmHg și extremități reci",
+      "intrebare": "Numește un tip sau o cauză de șoc.",
+      "sursa": "Lawrence · Șocul",
+      "raspunsuri": [
+        { "id": "hipovolemic", "t": "Șoc hipovolemic / hemoragic", "a": ["hipovolem", "hemoragi", "sangerare", "deshidrat"], "p": 35 },
+        { "id": "septic", "t": "Șoc septic", "a": ["septic", "sepsis", "infecti"], "p": 25 },
+        { "id": "cardiogen", "t": "Șoc cardiogen (infarct)", "a": ["cardiogen", "infarct", "insuficienta cardiac"], "p": 15 },
+        { "id": "anafilactic", "t": "Șoc anafilactic", "a": ["anafila", "alergic"], "p": 10 },
+        { "id": "neurogen", "t": "Șoc neurogen (leziune medulară)", "a": ["neurogen", "medular", "spinal"], "p": 5 },
+        { "id": "tamponada", "t": "Tamponadă cardiacă", "a": ["tamponad"], "p": 3 },
+        { "id": "pneumotorax", "t": "Pneumotorax sufocant", "a": ["pneumotorax"], "p": 3 },
+        { "id": "tep", "t": "Embolie pulmonară masivă", "a": ["embolie pulmonar", "tep", "trombembolism"], "p": 2 },
+        { "id": "obstructiv", "t": "Șoc obstructiv", "a": ["obstructiv"], "p": 1 },
+        { "id": "distributiv", "t": "Șoc distributiv", "a": ["distributiv", "vasodilat"], "p": 0.5 },
+        { "id": "suprarenal", "t": "Insuficiență suprarenală acută (criză addisoniană)", "a": ["suprarenal", "addison", "criza addisonian"], "p": 0.4, "gem": true },
+        { "id": "arsuri", "t": "Șoc la arși", "a": ["ars", "arsur"], "p": 0.3 },
+        { "id": "toxic", "t": "Sindrom de șoc toxic (stafilococic)", "a": ["soc toxic", "toxic shock", "toxinic"], "p": 0.2 },
+        { "id": "tiroidian", "t": "Mixedem / comă mixedematoasă", "a": ["mixedem"], "p": 0.1 }
+      ]
+    },
+    {
+      "id": "risc-cancer-gastric",
+      "pacient": "Bărbat, 64 de ani, cu scădere în greutate și sațietate precoce",
+      "intrebare": "Numește un factor de risc pentru cancerul gastric.",
+      "sursa": "Lawrence · Stomacul și duodenul · Cancerul gastric",
+      "raspunsuri": [
+        { "id": "helicobacter", "t": "Infecție cu Helicobacter pylori", "a": ["helicobacter", "pylori", "h pylori", "hp"], "p": 40 },
+        { "id": "dieta", "t": "Dietă bogată în sare, afumături, nitrați", "a": ["sare", "afumaturi", "alimente afumate", "nitrat", "nitrit", "nitrozamin", "dieta", "alimentati"], "p": 15 },
+        { "id": "fumat", "t": "Fumat", "a": ["fumat", "tutun"], "p": 10 },
+        { "id": "gastrita-atrofica", "t": "Gastrită atrofică / metaplazie intestinală", "a": ["atrofic", "metaplazi"], "p": 8 },
+        { "id": "anemie-pernicioasa", "t": "Anemie pernicioasă (Biermer)", "a": ["pernicioas", "biermer", "b12"], "p": 5 },
+        { "id": "gastrectomie", "t": "Gastrectomie parțială în antecedente (bont gastric)", "a": ["gastrectomi", "bont", "billroth", "rezectie gastric"], "p": 4 },
+        { "id": "polipi", "t": "Polipi adenomatoși gastrici", "a": ["polip", "adenom"], "p": 4 },
+        { "id": "grup-a", "t": "Grupa sanguină A", "a": ["grupa a", "grup sanguin a", "grupa sanguina a", "grupa a2"], "p": 3 },
+        { "id": "istoric-familial", "t": "Istoric familial", "a": ["familial", "ereditar"], "p": 3 },
+        { "id": "cdh1", "t": "Mutație CDH1 (cancer gastric difuz ereditar)", "a": ["cdh1", "e cadherin", "cadherin"], "p": 1 },
+        { "id": "menetrier", "t": "Boala Ménétrier", "a": ["menetrier"], "p": 0.8, "gem": true },
+        { "id": "ebv", "t": "Virusul Epstein-Barr", "a": ["epstein", "ebv"], "p": 0.5 },
+        { "id": "lynch", "t": "Sindrom Lynch", "a": ["lynch", "hnpcc"], "p": 0.5 },
+        { "id": "statut-socio", "t": "Statut socio-economic scăzut", "a": ["socio", "saraci"], "p": 0.5 },
+        { "id": "obezitate", "t": "Obezitate (cancer de cardia)", "a": ["obezit"], "p": 0.5 }
+      ]
+    },
+    {
+      "id": "cauze-hipokaliemie",
+      "pacient": "Pacient cu aspirație nazogastrică de 5 zile, slăbiciune musculară",
+      "intrebare": "Numește o cauză de hipokaliemie.",
+      "sursa": "Lawrence · Lichide, electroliți și echilibrul acido-bazic",
+      "raspunsuri": [
+        { "id": "diuretice", "t": "Diuretice (de ansă, tiazidice)", "a": ["diuretic", "furosemid", "tiazid", "indapamid"], "p": 30 },
+        { "id": "varsaturi", "t": "Vărsături / aspirație nazogastrică", "a": ["varsatur", "aspirati", "sonda nazogastric", "nazogastric", "vomism"], "p": 22 },
+        { "id": "diaree", "t": "Diaree / fistule digestive", "a": ["diaree", "fistul", "laxativ"], "p": 15 },
+        { "id": "insulina", "t": "Insulină (tratamentul cetoacidozei)", "a": ["insulin", "cetoacidoz"], "p": 8 },
+        { "id": "hiperaldosteronism", "t": "Hiperaldosteronism (Conn)", "a": ["hiperaldosteron", "conn", "aldosteron"], "p": 6 },
+        { "id": "aport", "t": "Aport scăzut / nutriție parenterală fără K", "a": ["aport", "malnutriti", "anorexi", "inaniti"], "p": 4 },
+        { "id": "beta-agonisti", "t": "Beta-agoniști (salbutamol), adrenalină", "a": ["beta", "salbutamol", "agonist", "adrenalin"], "p": 3 },
+        { "id": "alcaloza", "t": "Alcaloză", "a": ["alcaloz"], "p": 3 },
+        { "id": "hipomagneziemie", "t": "Hipomagneziemie", "a": ["hipomagnezi", "magneziu"], "p": 2 },
+        { "id": "cushing", "t": "Sindrom Cushing / corticoterapie", "a": ["cushing", "cortizon", "corticoterapi", "corticoizi", "hipercorticism"], "p": 2 },
+        { "id": "adenom-vilos", "t": "Adenom vilos rectal", "a": ["vilos"], "p": 0.8, "gem": true },
+        { "id": "acidoza-tubulara", "t": "Acidoză tubulară renală", "a": ["acidoza tubular", "atr", "tubular"], "p": 0.8 },
+        { "id": "bartter", "t": "Sindrom Bartter / Gitelman", "a": ["bartter", "gitelman"], "p": 0.5 },
+        { "id": "amfotericina", "t": "Amfotericină B", "a": ["amfotericin"], "p": 0.4 },
+        { "id": "paralizie-periodica", "t": "Paralizie periodică hipokaliemică", "a": ["paralizie periodic"], "p": 0.3 },
+        { "id": "vipom", "t": "VIPom", "a": ["vipom", "verner"], "p": 0.3 }
+      ]
+    },
+    {
+      "id": "semne-hipocalcemie",
+      "pacient": "Femeie, la 12 ore după tiroidectomie totală, cu furnicături în jurul gurii",
+      "intrebare": "Numește un semn sau simptom de hipocalcemie.",
+      "sursa": "Lawrence · Paratiroidele · Hipocalcemia postoperatorie",
+      "raspunsuri": [
+        { "id": "parestezii", "t": "Parestezii periorale și ale degetelor", "a": ["parestezi", "furnicatur", "amorteal", "periorale"], "p": 30 },
+        { "id": "chvostek", "t": "Semnul Chvostek", "a": ["chvostek", "chvostec"], "p": 25 },
+        { "id": "trousseau", "t": "Semnul Trousseau", "a": ["trousseau", "trouseau", "mana de mamos"], "p": 18 },
+        { "id": "tetanie", "t": "Tetanie / crampe musculare / spasm carpo-pedal", "a": ["tetani", "crampe", "spasm carpo", "carpopedal", "carpo pedal", "contracturi"], "p": 12 },
+        { "id": "qt", "t": "QT prelungit pe ECG", "a": ["qt", "interval qt"], "p": 5 },
+        { "id": "convulsii", "t": "Convulsii", "a": ["convulsi", "criza"], "p": 3 },
+        { "id": "laringospasm", "t": "Laringospasm / bronhospasm", "a": ["laringospasm", "bronhospasm", "stridor"], "p": 2 },
+        { "id": "aritmii", "t": "Aritmii / insuficiență cardiacă", "a": ["aritmi", "insuficienta cardiac", "hipotensiun"], "p": 1.5 },
+        { "id": "anxietate", "t": "Anxietate, iritabilitate, confuzie", "a": ["anxiet", "iritabil", "confuzi", "depresi"], "p": 1 },
+        { "id": "hiperreflexie", "t": "Hiperreflexie", "a": ["hiperreflexi", "reflexe"], "p": 1 },
+        { "id": "papiledem", "t": "Papiledem", "a": ["papiledem"], "p": 0.3, "gem": true },
+        { "id": "cataracta", "t": "Cataractă (cronic)", "a": ["cataract"], "p": 0.3 },
+        { "id": "calcificari", "t": "Calcificări ale ganglionilor bazali (cronic)", "a": ["ganglionilor bazali", "ganglioni bazal", "fahr", "calcificar"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["hipocalciuri", "litiaz", "poliuri", "constipati"], "de": "Asta ține de hipercalcemie, nu de hipocalcemie." }
+      ]
+    },
+    {
+      "id": "indicatii-splenectomie",
+      "pacient": "Bărbat, 31 de ani, programat pentru splenectomie",
+      "intrebare": "Numește o indicație de splenectomie.",
+      "sursa": "Lawrence · Splina",
+      "raspunsuri": [
+        { "id": "traumatism", "t": "Ruptură splenică traumatică", "a": ["traumat", "ruptura", "laceratie", "accident"], "p": 40 },
+        { "id": "pti", "t": "Purpură trombocitopenică imună (PTI)", "a": ["pti", "purpura", "trombocitopeni", "itp", "werlhof"], "p": 20 },
+        { "id": "sferocitoza", "t": "Sferocitoză ereditară", "a": ["sferocitoz", "minkowski"], "p": 10 },
+        { "id": "hipersplenism", "t": "Hipersplenism", "a": ["hipersplenism"], "p": 6 },
+        { "id": "anemie-hemolitica", "t": "Anemie hemolitică autoimună", "a": ["anemie hemolitic", "hemoliz", "aiha"], "p": 5 },
+        { "id": "limfom", "t": "Limfom (diagnostic, splenomegalie masivă)", "a": ["limfom", "hodgkin", "leucemi"], "p": 4 },
+        { "id": "abces", "t": "Abces splenic", "a": ["abces"], "p": 3 },
+        { "id": "tumora", "t": "Tumori splenice", "a": ["tumor", "angiosarcom", "hamartom", "hemangiom", "metastaz"], "p": 2 },
+        { "id": "talasemie", "t": "Talasemie / siclemie", "a": ["talasemi", "siclemi", "drepanocit"], "p": 2 },
+        { "id": "chist", "t": "Chist splenic", "a": ["chist"], "p": 1.5 },
+        { "id": "anevrism", "t": "Anevrism de arteră splenică (rupt)", "a": ["anevrism"], "p": 1 },
+        { "id": "iatrogen", "t": "Leziune iatrogenă intraoperatorie", "a": ["iatrogen", "intraoperator"], "p": 1 },
+        { "id": "ttp", "t": "Purpură trombotică trombocitopenică refractară", "a": ["ttp", "moschcowitz", "trombotic"], "p": 0.6 },
+        { "id": "tromboza-splenica", "t": "Tromboza venei splenice cu varice gastrice", "a": ["tromboza venei splenic", "tromboza vena splenic", "varice gastric"], "p": 0.5 },
+        { "id": "hidatic", "t": "Chist hidatic splenic", "a": ["hidatic", "echinococ"], "p": 0.4, "gem": true },
+        { "id": "splina-ectopica", "t": "Splină ectopică torsionată", "a": ["ectopic", "torsiun", "rătăcitoare", "ratacitoar"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "febra-postoperatorie",
+      "pacient": "Bărbat, 66 de ani, cu febră 38,7 °C în ziua 4 după colectomie",
+      "intrebare": "Numește o cauză de febră postoperatorie.",
+      "sursa": "Lawrence · Infecțiile chirurgicale · Febra postoperatorie",
+      "raspunsuri": [
+        { "id": "infectie-plaga", "t": "Infecția plăgii operatorii", "a": ["plag", "infectia plagii", "supurati"], "p": 22 },
+        { "id": "pneumonie", "t": "Pneumonie", "a": ["pneumoni", "bronhopneumoni"], "p": 18 },
+        { "id": "itu", "t": "Infecție urinară (sondă)", "a": ["urinar", "itu", "infectie urinar", "sonda", "cistit", "pielonefrit"], "p": 15 },
+        { "id": "atelectazie", "t": "Atelectazie", "a": ["atelectazi"], "p": 12 },
+        { "id": "fistula", "t": "Fistulă / dehiscență anastomotică", "a": ["fistul", "dehiscent", "anastomo"], "p": 9 },
+        { "id": "abces", "t": "Abces intraabdominal", "a": ["abces", "colecti"], "p": 7 },
+        { "id": "tvp", "t": "Tromboză venoasă profundă / embolie pulmonară", "a": ["tvp", "tromboz", "embolie", "tep", "flebotromboz"], "p": 5 },
+        { "id": "cateter", "t": "Infecție de cateter venos / flebită", "a": ["cateter", "flebit"], "p": 4 },
+        { "id": "medicamente", "t": "Febră medicamentoasă", "a": ["medicament", "drog"], "p": 2 },
+        { "id": "transfuzie", "t": "Reacție transfuzională", "a": ["transfuz"], "p": 1.5 },
+        { "id": "clostridium", "t": "Colită cu Clostridioides difficile", "a": ["clostridi", "difficile", "pseudomembran"], "p": 1.5 },
+        { "id": "parotidita", "t": "Parotidită", "a": ["parotidit"], "p": 0.4 },
+        { "id": "colecistita-alitiazica", "t": "Colecistită acută alitiazică", "a": ["alitiazic", "colecistit"], "p": 0.6, "gem": true },
+        { "id": "hipertermie", "t": "Hipertermie malignă (intraoperator)", "a": ["hipertermie malign", "hipertermi"], "p": 0.5 },
+        { "id": "sinuzita", "t": "Sinuzită (sondă nazogastrică)", "a": ["sinuzit"], "p": 0.3 },
+        { "id": "suprarenal", "t": "Insuficiență suprarenală", "a": ["suprarenal", "addison"], "p": 0.2 },
+        { "id": "tiroida", "t": "Criză tireotoxică", "a": ["tireotoxic", "tirotoxic", "furtuna tiroid"], "p": 0.2 },
+        { "id": "gout", "t": "Gută", "a": ["guta", "gutos"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "vindecare-plagi",
+      "pacient": "Femeie, 72 de ani, cu plagă care nu se închide după 3 săptămâni",
+      "intrebare": "Numește un factor care întârzie vindecarea plăgilor.",
+      "sursa": "Lawrence · Vindecarea plăgilor",
+      "raspunsuri": [
+        { "id": "diabet", "t": "Diabet zaharat", "a": ["diabet", "hiperglicemi"], "p": 25 },
+        { "id": "infectie", "t": "Infecție", "a": ["infecti", "supurati"], "p": 18 },
+        { "id": "fumat", "t": "Fumat", "a": ["fumat", "tutun", "nicotin"], "p": 12 },
+        { "id": "malnutritie", "t": "Malnutriție / hipoproteinemie", "a": ["malnutriti", "hipoproteinemi", "hipoalbuminemi", "denutriti", "proteine"], "p": 10 },
+        { "id": "corticoizi", "t": "Corticoterapie", "a": ["corticoiz", "corticoterapi", "cortizon", "steroiz", "prednison", "dexametazon"], "p": 8 },
+        { "id": "ischemie", "t": "Ischemie / perfuzie slabă (arteriopatie)", "a": ["ischemi", "arteriopati", "perfuzi", "vascular", "aterosclero"], "p": 7 },
+        { "id": "varsta", "t": "Vârsta înaintată", "a": ["varst", "batran"], "p": 5 },
+        { "id": "obezitate", "t": "Obezitate", "a": ["obezit"], "p": 4 },
+        { "id": "iradiere", "t": "Iradiere", "a": ["iradier", "radioterapi", "radic"], "p": 3 },
+        { "id": "chimioterapie", "t": "Chimioterapie / imunosupresoare", "a": ["chimioterapi", "citostatic", "imunosupres"], "p": 2.5 },
+        { "id": "hipoxie", "t": "Hipoxie tisulară", "a": ["hipoxi", "oxigen"], "p": 1.5 },
+        { "id": "corp-strain", "t": "Corp străin / țesut necrotic", "a": ["corp strain", "necroz", "tesut necrotic"], "p": 1.5 },
+        { "id": "tensiune", "t": "Tensiune pe plagă / hematom", "a": ["tensiun", "hematom", "edem"], "p": 1 },
+        { "id": "uremie", "t": "Uremie", "a": ["uremi", "insuficienta renal"], "p": 0.5 },
+        { "id": "icter", "t": "Icter", "a": ["icter", "hiperbilirubinemi"], "p": 0.3 },
+        { "id": "vitamina-c", "t": "Deficit de vitamina C (scorbut)", "a": ["vitamina c", "scorbut", "acid ascorbic"], "p": 0.6 },
+        { "id": "zinc", "t": "Deficit de zinc", "a": ["zinc"], "p": 0.4, "gem": true },
+        { "id": "ehlers", "t": "Ehlers-Danlos / boli de colagen", "a": ["ehlers", "danlos", "colagen"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "cauze-hipertiroidism",
+      "pacient": "Femeie, 34 de ani, cu palpitații, tremor și scădere în greutate",
+      "intrebare": "Numește o cauză de hipertiroidism.",
+      "sursa": "Lawrence · Tiroida · Hipertiroidismul",
+      "raspunsuri": [
+        { "id": "graves", "t": "Boala Graves-Basedow", "a": ["graves", "basedow", "gusa difuz toxic"], "p": 55 },
+        { "id": "gusa-multinodulara", "t": "Gușă multinodulară toxică (Plummer)", "a": ["multinodular", "plummer", "gusa"], "p": 18 },
+        { "id": "adenom-toxic", "t": "Adenom toxic", "a": ["adenom", "nodul toxic", "nodul autonom"], "p": 10 },
+        { "id": "tiroidita-subacuta", "t": "Tiroidită subacută (de Quervain)", "a": ["tiroidit", "quervain", "subacut"], "p": 6 },
+        { "id": "iatrogen", "t": "Exces de levotiroxină", "a": ["levotiroxin", "euthyrox", "iatrogen", "factitia", "hormoni tiroidieni"], "p": 4 },
+        { "id": "amiodarona", "t": "Amiodaronă", "a": ["amiodaron"], "p": 2 },
+        { "id": "iod", "t": "Exces de iod (Jod-Basedow), substanță de contrast", "a": ["iod", "jod", "contrast"], "p": 1.5 },
+        { "id": "postpartum", "t": "Tiroidită postpartum / silențioasă", "a": ["postpartum", "silentioas", "nedureroas"], "p": 1.5 },
+        { "id": "hashitoxicoza", "t": "Hashitoxicoză", "a": ["hashitoxicoz", "hashimoto"], "p": 0.6 },
+        { "id": "hcg", "t": "Molă hidatiformă / coriocarcinom (hCG)", "a": ["mola", "coriocarcinom", "hcg"], "p": 0.3 },
+        { "id": "tsh-om", "t": "Adenom hipofizar secretant de TSH", "a": ["tsh", "hipofizar"], "p": 0.3 },
+        { "id": "struma-ovarii", "t": "Struma ovarii", "a": ["struma", "ovar"], "p": 0.3, "gem": true },
+        { "id": "carcinom-folicular", "t": "Metastaze funcționale de carcinom folicular", "a": ["metastaz", "folicular"], "p": 0.1 }
+      ]
+    },
+    {
+      "id": "acidoza-gap",
+      "pacient": "Pacient diabetic, confuz, cu pH 7,12 și bicarbonat 8 mmol/l",
+      "intrebare": "Numește o cauză de acidoză metabolică cu gaură anionică mare.",
+      "sursa": "Lawrence · Lichide, electroliți și echilibrul acido-bazic",
+      "raspunsuri": [
+        { "id": "cetoacidoza", "t": "Cetoacidoză (diabetică, alcoolică, de foame)", "a": ["cetoacidoz", "cetoz", "cad", "cetonic"], "p": 35 },
+        { "id": "lactica", "t": "Acidoză lactică (șoc, ischemie, sepsis)", "a": ["lactic", "lactat", "soc", "sepsis", "ischemi", "hipoperfuzi"], "p": 30 },
+        { "id": "uremie", "t": "Insuficiență renală (uremie)", "a": ["uremi", "insuficienta renal", "renal", "bcr"], "p": 15 },
+        { "id": "metanol", "t": "Intoxicație cu metanol", "a": ["metanol"], "p": 6 },
+        { "id": "etilenglicol", "t": "Intoxicație cu etilenglicol (antigel)", "a": ["etilenglicol", "antigel", "glicol"], "p": 5 },
+        { "id": "salicilati", "t": "Intoxicație cu salicilați", "a": ["salicilat", "aspirin"], "p": 4 },
+        { "id": "metformin", "t": "Metformin", "a": ["metformin"], "p": 2 },
+        { "id": "fier", "t": "Fier / izoniazidă", "a": ["fier", "izoniazid"], "p": 0.5 },
+        { "id": "toluen", "t": "Toluen (inhalare de solvenți)", "a": ["toluen", "solvent"], "p": 0.3 },
+        { "id": "rabdomioliza", "t": "Rabdomioliză", "a": ["rabdomioliz"], "p": 0.4 },
+        { "id": "propilenglicol", "t": "Propilenglicol (lorazepam IV)", "a": ["propilenglicol"], "p": 0.2 },
+        { "id": "piroglutamic", "t": "Acid piroglutamic (paracetamol cronic)", "a": ["piroglutam", "oxoprolin", "paracetamol"], "p": 0.2, "gem": true },
+        { "id": "d-lactic", "t": "Acidoză D-lactică (intestin scurt)", "a": ["d lactic", "intestin scurt"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["diaree", "fistul", "acidoza tubular", "ureterosigmoid", "ser fiziologic"], "de": "Asta dă acidoză metabolică cu gaură anionică normală (hipercloremică)." }
+      ]
+    },
+    {
+      "id": "ocluzie-colon",
+      "pacient": "Bărbat, 74 de ani, fără scaun și gaze de 4 zile, abdomen foarte destins",
+      "intrebare": "Numește o cauză de ocluzie de colon.",
+      "sursa": "Lawrence · Colonul · Ocluzia de colon",
+      "raspunsuri": [
+        { "id": "cancer", "t": "Cancer colorectal", "a": ["cancer", "neoplas", "tumor", "adenocarcinom"], "p": 55 },
+        { "id": "volvulus-sigmoid", "t": "Volvulus de sigmoid", "a": ["volvulus", "volvulus de sigmoid", "volvulus sigmoid"], "p": 15 },
+        { "id": "diverticulita", "t": "Stenoză diverticulară / diverticulită", "a": ["diverticul"], "p": 10 },
+        { "id": "volvulus-cec", "t": "Volvulus de cec", "a": ["volvulus de cec", "volvulus cecal", "cec"], "p": 4 },
+        { "id": "fecalom", "t": "Fecalom", "a": ["fecalom", "coprostaz", "fecaloid"], "p": 4 },
+        { "id": "hernie", "t": "Hernie (inghinală, incizională) cu colon", "a": ["hernie", "eventrati"], "p": 3 },
+        { "id": "stenoza-ischemica", "t": "Stenoză ischemică", "a": ["ischemi"], "p": 1.5 },
+        { "id": "compresie", "t": "Compresie extrinsecă (tumoră pelvină, carcinomatoză)", "a": ["compresi", "extrinsec", "carcinomatoz", "ovar", "pelvin"], "p": 2 },
+        { "id": "ibd", "t": "Stenoză din boala Crohn", "a": ["crohn", "rcuh", "boala inflamatorie"], "p": 1 },
+        { "id": "invaginatie", "t": "Invaginație colo-colică (pe tumoră)", "a": ["invaginati"], "p": 1 },
+        { "id": "anastomotica", "t": "Stenoză anastomotică", "a": ["anastomo"], "p": 0.8 },
+        { "id": "endometrioza", "t": "Endometrioză", "a": ["endometrioz"], "p": 0.4 },
+        { "id": "volvulus-transvers", "t": "Volvulus de colon transvers", "a": ["volvulus de colon transvers", "volvulus transvers", "colon transvers"], "p": 0.2, "gem": true },
+        { "id": "bezoar", "t": "Bezoar / corp străin", "a": ["bezoar", "corp strain"], "p": 0.2 },
+        { "id": "hirschsprung", "t": "Boala Hirschsprung la adult", "a": ["hirschsprung", "aganglion"], "p": 0.2 },
+        { "id": "chagas", "t": "Megacolon chagasic", "a": ["chagas"], "p": 0.1 }
+      ],
+      "capcane": [
+        { "a": ["ogilvie", "pseudo ocluzi", "pseudoocluzi", "pseudo obstructi"], "de": "Ogilvie e pseudo-ocluzie: colonul e dilatat fără obstacol mecanic." },
+        { "a": ["aderent", "bride"], "de": "Aderențele dau aproape mereu ocluzie de intestin subțire, nu de colon." }
+      ]
+    },
+    {
+      "id": "extraintestinale-ibd",
+      "pacient": "Femeie, 27 de ani, cu rectocolită ulcero-hemoragică de 8 ani",
+      "intrebare": "Numește o manifestare extraintestinală a bolilor inflamatorii intestinale.",
+      "sursa": "Lawrence · Colonul · Bolile inflamatorii intestinale",
+      "raspunsuri": [
+        { "id": "artrita", "t": "Artrită periferică / artralgii", "a": ["artrit", "artralgi", "articular"], "p": 30 },
+        { "id": "eritem-nodos", "t": "Eritem nodos", "a": ["eritem nodos", "eritem"], "p": 18 },
+        { "id": "uveita", "t": "Uveită / episclerită / irită", "a": ["uveit", "episclerit", "irit", "ocular", "sclerit"], "p": 15 },
+        { "id": "csp", "t": "Colangită sclerozantă primitivă", "a": ["colangita sclerozant", "sclerozant", "csp", "psc"], "p": 10 },
+        { "id": "spondilita", "t": "Spondilită anchilozantă / sacroileită", "a": ["spondilit", "sacroileit", "bechterew", "anchilozant"], "p": 8 },
+        { "id": "pioderma", "t": "Pyoderma gangrenosum", "a": ["pioderm", "pyoderm"], "p": 6 },
+        { "id": "afte", "t": "Afte bucale", "a": ["aft", "stomatit"], "p": 3 },
+        { "id": "tromboza", "t": "Tromboze venoase", "a": ["tromboz", "tvp", "tromboembol"], "p": 2 },
+        { "id": "litiaza-renala", "t": "Litiază renală oxalică", "a": ["litiaza renal", "oxalat", "calcul renal", "nefrolitiaz"], "p": 1.5 },
+        { "id": "litiaza-biliara", "t": "Litiază biliară (Crohn ileal)", "a": ["litiaza biliar", "colelitiaz", "calcul biliar"], "p": 1 },
+        { "id": "osteoporoza", "t": "Osteoporoză", "a": ["osteoporoz", "osteopeni"], "p": 1.5 },
+        { "id": "steatoza", "t": "Steatoză hepatică / hepatită autoimună", "a": ["steatoz", "hepatit"], "p": 1 },
+        { "id": "anemie", "t": "Anemie", "a": ["anemi"], "p": 1 },
+        { "id": "sweet", "t": "Sindrom Sweet", "a": ["sweet"], "p": 0.2 },
+        { "id": "amiloidoza", "t": "Amiloidoză secundară", "a": ["amiloidoz"], "p": 0.4, "gem": true },
+        { "id": "pancreatita", "t": "Pancreatită", "a": ["pancreatit"], "p": 0.3 },
+        { "id": "pericardita", "t": "Pericardită / miocardită", "a": ["pericardit", "miocardit"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["megacolon", "fistul", "stenoz", "abces", "cancer"], "de": "E o complicație intestinală, nu extraintestinală." }
+      ]
+    },
+    {
+      "id": "risc-cancer-mamar",
+      "pacient": "Femeie, 45 de ani, care întreabă de ce i s-a recomandat mamografie",
+      "intrebare": "Numește un factor de risc pentru cancerul mamar.",
+      "sursa": "Lawrence · Sânul · Cancerul mamar",
+      "raspunsuri": [
+        { "id": "brca", "t": "Mutații BRCA1/BRCA2", "a": ["brca"], "p": 20 },
+        { "id": "istoric-familial", "t": "Rude de gradul I cu cancer mamar", "a": ["familial", "ereditar", "mama", "sora", "rude", "ahc"], "p": 20 },
+        { "id": "varsta", "t": "Vârsta înaintată", "a": ["varst"], "p": 12 },
+        { "id": "sex", "t": "Sexul feminin", "a": ["sex feminin", "femeie", "feminin"], "p": 4 },
+        { "id": "menarha", "t": "Menarhă precoce / menopauză tardivă", "a": ["menarh", "menopauz", "menstrua"], "p": 10 },
+        { "id": "nuliparitate", "t": "Nuliparitate / prima sarcină după 30 de ani", "a": ["nulipar", "prima sarcina", "sarcin"], "p": 8 },
+        { "id": "hormoni", "t": "Terapie hormonală de substituție / contraceptive", "a": ["hormon", "substituti", "contracept", "estrogen", "ths"], "p": 8 },
+        { "id": "obezitate", "t": "Obezitate după menopauză", "a": ["obezit"], "p": 4 },
+        { "id": "alcool", "t": "Alcool", "a": ["alcool"], "p": 3 },
+        { "id": "iradiere", "t": "Iradiere toracică (de exemplu pentru limfom Hodgkin)", "a": ["iradier", "radioterapi", "hodgkin"], "p": 3 },
+        { "id": "leziuni-atipice", "t": "Hiperplazie ductală/lobulară atipică, LCIS", "a": ["hiperplazi", "atipi", "lcis", "lobular in situ", "carcinom lobular in situ"], "p": 3 },
+        { "id": "cancer-anterior", "t": "Cancer mamar în antecedente", "a": ["cancer mamar in antecedente", "antecedente personale", "contralateral"], "p": 2 },
+        { "id": "densitate", "t": "Sân dens mamografic", "a": ["dens", "densitat"], "p": 1 },
+        { "id": "nealaptare", "t": "Lipsa alăptării", "a": ["alapt"], "p": 1 },
+        { "id": "li-fraumeni", "t": "Sindrom Li-Fraumeni (TP53)", "a": ["li fraumeni", "fraumeni", "tp53", "p53"], "p": 0.4, "gem": true },
+        { "id": "cowden", "t": "Sindrom Cowden (PTEN)", "a": ["cowden", "pten"], "p": 0.2 },
+        { "id": "palb2", "t": "Mutații PALB2 / CHEK2 / ATM", "a": ["palb2", "chek2", "atm"], "p": 0.3 },
+        { "id": "klinefelter", "t": "Sindrom Klinefelter (la bărbați)", "a": ["klinefelter"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "cauze-pneumoperitoneu",
+      "pacient": "Femeie, 68 de ani: radiografia în ortostatism arată aer sub diafragm",
+      "intrebare": "Numește o cauză de pneumoperitoneu.",
+      "sursa": "Lawrence · Abdomenul acut · Perforațiile",
+      "raspunsuri": [
+        { "id": "ulcer-perforat", "t": "Ulcer peptic perforat", "a": ["ulcer"], "p": 50 },
+        { "id": "diverticulita", "t": "Diverticulită perforată", "a": ["diverticul"], "p": 15 },
+        { "id": "postoperator", "t": "Postoperator (laparotomie, laparoscopie)", "a": ["postoperator", "laparoscopi", "laparotomi", "iatrogen", "chirurgi"], "p": 10 },
+        { "id": "cancer-perforat", "t": "Cancer colorectal perforat", "a": ["cancer", "neoplas", "tumor"], "p": 6 },
+        { "id": "colonoscopie", "t": "Perforație la colonoscopie / endoscopie", "a": ["colonoscopi", "endoscopi", "ercp", "polipectomi"], "p": 5 },
+        { "id": "traumatism", "t": "Traumatism abdominal penetrant / contuz", "a": ["traumat", "plaga", "injunghi", "contuzi"], "p": 4 },
+        { "id": "ischemie", "t": "Ischemie intestinală cu perforație", "a": ["ischemi", "infarct"], "p": 2 },
+        { "id": "apendicita", "t": "Apendicită perforată", "a": ["apendic"], "p": 1.5 },
+        { "id": "megacolon", "t": "Megacolon toxic perforat", "a": ["megacolon"], "p": 1 },
+        { "id": "corp-strain", "t": "Corp străin ingerat (os de pește)", "a": ["corp strain", "os de peste"], "p": 0.8 },
+        { "id": "dializa", "t": "Dializă peritoneală", "a": ["dializ"], "p": 0.6 },
+        { "id": "barotrauma", "t": "Barotraumă / ventilație mecanică", "a": ["barotraum", "ventilati"], "p": 0.4 },
+        { "id": "pneumatoza", "t": "Pneumatoza chistoidă intestinală", "a": ["pneumatoz"], "p": 0.4, "gem": true },
+        { "id": "ginecologic", "t": "Cale genitală (insuflare, postpartum, act sexual)", "a": ["ginecolog", "vagin", "postpartum", "sexual", "insuflare"], "p": 0.3 },
+        { "id": "boerhaave", "t": "Perforație esofagiană abdominală", "a": ["esofag", "boerhaave"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "organe-contuzie",
+      "pacient": "Motociclist, 24 de ani, cu traumatism abdominal închis și hipotensiune",
+      "intrebare": "Numește un organ lezat frecvent sau rar în traumatismul abdominal închis.",
+      "sursa": "Lawrence · Traumatismele abdominale",
+      "raspunsuri": [
+        { "id": "splina", "t": "Splina", "a": ["splin", "splen"], "p": 40 },
+        { "id": "ficat", "t": "Ficatul", "a": ["ficat", "hepatic"], "p": 30 },
+        { "id": "intestin-subtire", "t": "Intestinul subțire / mezenterul", "a": ["intestin subtir", "intestin", "jejun", "ileon", "mezenter"], "p": 8 },
+        { "id": "rinichi", "t": "Rinichiul", "a": ["rinichi", "renal"], "p": 6 },
+        { "id": "vezica", "t": "Vezica urinară", "a": ["vezica urinar", "vezic"], "p": 3 },
+        { "id": "pancreas", "t": "Pancreasul", "a": ["pancrea"], "p": 3 },
+        { "id": "diafragm", "t": "Diafragmul", "a": ["diafragm"], "p": 2.5 },
+        { "id": "duoden", "t": "Duodenul (hematom intramural)", "a": ["duoden"], "p": 2 },
+        { "id": "colon", "t": "Colonul", "a": ["colon"], "p": 1.5 },
+        { "id": "vase", "t": "Vasele mari (aortă, VCI)", "a": ["aort", "vena cava", "vci", "vase mari", "vascular"], "p": 1 },
+        { "id": "stomac", "t": "Stomacul", "a": ["stomac", "gastric"], "p": 0.7 },
+        { "id": "vezicula", "t": "Vezicula biliară", "a": ["vezicula biliar", "colecist"], "p": 0.4 },
+        { "id": "suprarenala", "t": "Glanda suprarenală", "a": ["suprarenal"], "p": 0.3, "gem": true },
+        { "id": "ureter", "t": "Ureterul", "a": ["ureter"], "p": 0.2 },
+        { "id": "uter", "t": "Uterul gravid", "a": ["uter", "sarcin"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "sangerare-chirurgicala",
+      "pacient": "Pacient care sângerează difuz din plagă la 2 ore după operație",
+      "intrebare": "Numește o cauză de tulburare de hemostază la pacientul chirurgical.",
+      "sursa": "Lawrence · Hemostaza și sângerarea chirurgicală",
+      "raspunsuri": [
+        { "id": "anticoagulante", "t": "Anticoagulante (warfarină, heparină, NOAC)", "a": ["anticoagul", "warfarin", "acenocumarol", "sintrom", "trombostop", "heparin", "noac", "doac", "rivaroxaban", "apixaban", "dabigatran", "enoxaparin"], "p": 30 },
+        { "id": "antiagregante", "t": "Antiagregante (aspirină, clopidogrel)", "a": ["antiagreg", "aspirin", "clopidogrel", "ticagrelor", "plavix"], "p": 18 },
+        { "id": "trombocitopenie", "t": "Trombocitopenie", "a": ["trombocitopeni", "trombocite"], "p": 10 },
+        { "id": "boala-hepatica", "t": "Boală hepatică (ciroză)", "a": ["ciroz", "hepatic", "insuficienta hepatic"], "p": 8 },
+        { "id": "cid", "t": "Coagulare intravasculară diseminată", "a": ["cid", "coagulare intravascular", "coagulopatie de consum"], "p": 7 },
+        { "id": "transfuzie-masiva", "t": "Transfuzie masivă / hemodiluție", "a": ["transfuzie masiv", "hemodiluti", "dilutional", "dilutiv"], "p": 6 },
+        { "id": "hemofilie", "t": "Hemofilie A/B", "a": ["hemofili"], "p": 6 },
+        { "id": "von-willebrand", "t": "Boala von Willebrand", "a": ["willebrand", "vwd"], "p": 5 },
+        { "id": "hipotermie", "t": "Hipotermie", "a": ["hipotermi"], "p": 3 },
+        { "id": "vitamina-k", "t": "Deficit de vitamina K (icter obstructiv, antibiotice)", "a": ["vitamina k", "vit k"], "p": 3 },
+        { "id": "uremie", "t": "Uremie (disfuncție plachetară)", "a": ["uremi", "insuficienta renal"], "p": 1.5 },
+        { "id": "acidoza", "t": "Acidoză", "a": ["acidoz"], "p": 1 },
+        { "id": "fibrinoliza", "t": "Hiperfibrinoliză (prostată, by-pass)", "a": ["fibrinoliz", "hiperfibrinoliz"], "p": 0.8 },
+        { "id": "hit", "t": "Trombocitopenie indusă de heparină", "a": ["hit", "indusa de heparin"], "p": 0.4 },
+        { "id": "factor-xiii", "t": "Deficit de factor XIII", "a": ["factor xiii", "factorul xiii", "factor 13"], "p": 0.2, "gem": true },
+        { "id": "hipocalcemie", "t": "Hipocalcemie (citrat)", "a": ["hipocalcemi", "citrat"], "p": 0.3 }
+      ],
+      "capcane": [
+        { "a": ["hemostaza deficitar", "ligatura", "vas nelegat"], "de": "Sângerarea chirurgicală dintr-un vas nelegat e cauza cea mai frecventă, dar întrebarea cere o tulburare de hemostază." }
+      ]
+    },
+    {
+      "id": "semne-tamponada",
+      "pacient": "Bărbat, 30 de ani, înjunghiat parasternal stâng, hipotensiv",
+      "intrebare": "Numește un semn de tamponadă cardiacă.",
+      "sursa": "Lawrence · Traumatismele toracice",
+      "raspunsuri": [
+        { "id": "hipotensiune", "t": "Hipotensiune", "a": ["hipotensiun"], "p": 20 },
+        { "id": "jugulare", "t": "Jugulare turgescente", "a": ["jugular", "turgescent", "presiune venoasa central", "pvc"], "p": 22 },
+        { "id": "zgomote", "t": "Zgomote cardiace asurzite", "a": ["asurzit", "zgomote cardiac", "zgomote"], "p": 18 },
+        { "id": "beck", "t": "Triada Beck", "a": ["beck"], "p": 15 },
+        { "id": "puls-paradoxal", "t": "Puls paradoxal", "a": ["paradoxal"], "p": 10 },
+        { "id": "tahicardie", "t": "Tahicardie", "a": ["tahicardi"], "p": 6 },
+        { "id": "kussmaul", "t": "Semnul Kussmaul (jugularele cresc în inspir)", "a": ["kussmaul"], "p": 2 },
+        { "id": "microvoltaj", "t": "Microvoltaj ECG", "a": ["microvoltaj", "voltaj"], "p": 2 },
+        { "id": "alternanta", "t": "Alternanță electrică pe ECG", "a": ["alternant"], "p": 1.5 },
+        { "id": "dispnee", "t": "Dispnee / tahipnee", "a": ["dispne", "tahipne"], "p": 1.5 },
+        { "id": "cord-mare", "t": "Siluetă cardiacă mărită („în carafă”)", "a": ["carafa", "silueta", "cardiomegali"], "p": 0.8 },
+        { "id": "ecografie", "t": "Lichid pericardic cu colaps diastolic al VD la ecografie", "a": ["colaps", "ecograf", "fast", "lichid pericardic"], "p": 1 },
+        { "id": "aea", "t": "Activitate electrică fără puls", "a": ["fara puls", "aep", "disociatie electromecanic", "disociere"], "p": 0.5, "gem": true }
+      ],
+      "capcane": [
+        { "a": ["murmur", "hipersonor", "deviatie trahee", "devierea traheei"], "de": "Asta sugerează pneumotorax sufocant, nu tamponadă." }
+      ]
+    },
+    {
+      "id": "cauze-hiponatremie",
+      "pacient": "Femeie, 70 de ani, confuză în ziua 2 postoperator, Na 121 mmol/l",
+      "intrebare": "Numește o cauză de hiponatremie.",
+      "sursa": "Lawrence · Lichide, electroliți și echilibrul acido-bazic",
+      "raspunsuri": [
+        { "id": "siadh", "t": "SIADH (secreție inadecvată de ADH)", "a": ["siadh", "adh", "vasopresin", "schwartz"], "p": 25 },
+        { "id": "diuretice", "t": "Diuretice (tiazidice)", "a": ["diuretic", "tiazid", "indapamid", "furosemid"], "p": 20 },
+        { "id": "hipotone", "t": "Perfuzii cu soluții hipotone (glucoză 5%)", "a": ["hipoton", "glucoz", "perfuzi", "ser glucozat"], "p": 12 },
+        { "id": "insuficienta-cardiaca", "t": "Insuficiență cardiacă", "a": ["insuficienta cardiac", "cardiac"], "p": 10 },
+        { "id": "ciroza", "t": "Ciroză", "a": ["ciroz"], "p": 8 },
+        { "id": "pierderi-digestive", "t": "Vărsături / diaree / fistule", "a": ["varsatur", "diaree", "fistul"], "p": 8 },
+        { "id": "renal", "t": "Insuficiență renală / sindrom nefrotic", "a": ["renal", "nefrotic"], "p": 4 },
+        { "id": "addison", "t": "Insuficiență suprarenală", "a": ["suprarenal", "addison"], "p": 3 },
+        { "id": "hipotiroidism", "t": "Hipotiroidism", "a": ["hipotiroid", "mixedem"], "p": 2 },
+        { "id": "polidipsie", "t": "Polidipsie psihogenă / potomanie", "a": ["polidipsi", "potomani", "bere"], "p": 2 },
+        { "id": "pseudohiponatremie", "t": "Pseudohiponatremie (hiperlipemie, hiperproteinemie)", "a": ["pseudohiponatremi", "hiperlipemi", "hipertriglicerid", "hiperproteinemi"], "p": 1 },
+        { "id": "hiperglicemie", "t": "Hiperglicemie (hiponatremie de translocație)", "a": ["hiperglicemi", "translocati", "manitol"], "p": 1 },
+        { "id": "turp", "t": "Sindromul post-TURP (glicină)", "a": ["turp", "glicin", "rezectie transuretral"], "p": 0.6, "gem": true },
+        { "id": "cerebral", "t": "Sindrom de pierdere cerebrală de sare", "a": ["pierdere cerebral", "cerebral salt", "pierdere de sare"], "p": 0.4 },
+        { "id": "medicamente", "t": "Carbamazepină, ISRS, ciclofosfamidă", "a": ["carbamazepin", "isrs", "ssri", "antidepresiv", "ciclofosfamid", "oxcarbazepin"], "p": 0.8 },
+        { "id": "ecstasy", "t": "Ecstasy (MDMA)", "a": ["ecstasy", "mdma"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "complicatii-arsuri",
+      "pacient": "Bărbat, 40 de ani, cu arsuri de gradul III pe 45% din suprafața corporală",
+      "intrebare": "Numește o complicație a arsurilor extinse.",
+      "sursa": "Lawrence · Arsurile",
+      "raspunsuri": [
+        { "id": "soc", "t": "Șoc hipovolemic (arsură)", "a": ["soc", "hipovolem", "deshidrat"], "p": 30 },
+        { "id": "sepsis", "t": "Infecție / sepsis", "a": ["sepsis", "infecti", "septic", "pseudomonas"], "p": 25 },
+        { "id": "insuf-renala", "t": "Insuficiență renală acută", "a": ["insuficienta renal", "renal", "ira", "anuri", "oliguri"], "p": 8 },
+        { "id": "inhalare", "t": "Leziune prin inhalare / ARDS", "a": ["inhalar", "ards", "detresa respirator", "edem laringian", "intoxicatie cu co", "monoxid"], "p": 8 },
+        { "id": "cicatrici", "t": "Cicatrici hipertrofice / cheloide / contracturi", "a": ["cicatric", "cheloid", "contractur", "retracti"], "p": 8 },
+        { "id": "compartiment", "t": "Sindrom de compartiment / escară circumferențială", "a": ["compartiment", "escar", "escarotomi"], "p": 5 },
+        { "id": "hipermetabolism", "t": "Hipermetabolism / catabolism", "a": ["hipermetabol", "catabolism", "denutriti", "malnutriti"], "p": 3 },
+        { "id": "hipotermie", "t": "Hipotermie", "a": ["hipotermi"], "p": 2 },
+        { "id": "curling", "t": "Ulcer Curling (de stres)", "a": ["curling", "ulcer de stres", "ulcer"], "p": 3 },
+        { "id": "rabdomioliza", "t": "Rabdomioliză / mioglobinurie (arsuri electrice)", "a": ["rabdomioliz", "mioglobin"], "p": 2 },
+        { "id": "ileus", "t": "Ileus paralitic", "a": ["ileus"], "p": 1 },
+        { "id": "tromboza", "t": "TVP / embolie pulmonară", "a": ["tvp", "tromboz", "embolie"], "p": 1 },
+        { "id": "marjolin", "t": "Ulcer Marjolin (carcinom pe cicatrice)", "a": ["marjolin", "carcinom", "cancer"], "p": 0.5, "gem": true },
+        { "id": "colecistita", "t": "Colecistită alitiazică", "a": ["colecistit", "alitiazic"], "p": 0.3 },
+        { "id": "hiperkaliemie", "t": "Hiperkaliemie", "a": ["hiperkaliemi"], "p": 0.4 },
+        { "id": "cataracta", "t": "Cataractă (arsuri electrice)", "a": ["cataract"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "cauze-disfagie",
+      "pacient": "Bărbat, 66 de ani, căruia „i se opresc” alimentele solide în piept",
+      "intrebare": "Numește o cauză de disfagie.",
+      "sursa": "Lawrence · Esofagul",
+      "raspunsuri": [
+        { "id": "cancer", "t": "Cancer esofagian / de cardia", "a": ["cancer", "neoplas", "tumor", "carcinom"], "p": 35 },
+        { "id": "stenoza-peptica", "t": "Stenoză peptică (RGE)", "a": ["stenoza peptic", "reflux", "rge", "boala de reflux", "peptic"], "p": 15 },
+        { "id": "acalazie", "t": "Acalazie", "a": ["acalazi", "achalazi", "cardiospasm"], "p": 15 },
+        { "id": "esofagita", "t": "Esofagită (eozinofilică, infecțioasă)", "a": ["esofagit", "eozinofil", "candid"], "p": 6 },
+        { "id": "zenker", "t": "Diverticul Zenker", "a": ["zenker", "diverticul faringo", "diverticul"], "p": 6 },
+        { "id": "schatzki", "t": "Inel Schatzki", "a": ["schatzki", "inel"], "p": 4 },
+        { "id": "spasm", "t": "Spasm esofagian difuz / esofag „spărgător de nuci”", "a": ["spasm", "nutcracker", "spargator"], "p": 3 },
+        { "id": "neurologic", "t": "Cauze neurologice (AVC, Parkinson, miastenie, SLA)", "a": ["avc", "accident vascular", "parkinson", "miasteni", "sla", "neurolog", "scleroza laterala"], "p": 4 },
+        { "id": "compresie", "t": "Compresie extrinsecă (gușă, mediastin, aortă)", "a": ["compresi", "extrinsec", "gusa", "mediastin", "adenopati"], "p": 2 },
+        { "id": "caustic", "t": "Stenoză caustică", "a": ["caustic", "sod", "acid", "soda"], "p": 2 },
+        { "id": "sclerodermie", "t": "Sclerodermie", "a": ["sclerodermi", "scleroza sistemic"], "p": 1.5 },
+        { "id": "plummer", "t": "Sindrom Plummer-Vinson", "a": ["plummer", "vinson", "membran"], "p": 1 },
+        { "id": "corp-strain", "t": "Corp străin / bol alimentar impactat", "a": ["corp strain", "bol alimentar", "impactat"], "p": 1 },
+        { "id": "chagas", "t": "Boala Chagas", "a": ["chagas"], "p": 0.3 },
+        { "id": "lusoria", "t": "Disfagia lusoria (arteră subclaviculară aberantă)", "a": ["lusoria", "subclavicular aberant", "arteria aberant"], "p": 0.3, "gem": true },
+        { "id": "osteofite", "t": "Osteofite cervicale", "a": ["osteofit", "spondiloz"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "risc-tvp",
+      "pacient": "Femeie, 58 de ani, cu gamba stângă umflată la o săptămână după proteza de genunchi",
+      "intrebare": "Numește un factor de risc pentru tromboza venoasă profundă.",
+      "sursa": "Lawrence · Bolile venoase · Tromboza venoasă profundă",
+      "raspunsuri": [
+        { "id": "imobilizare", "t": "Imobilizare / repaus prelungit", "a": ["imobiliz", "repaus", "zbor", "calatori"], "p": 20 },
+        { "id": "chirurgie", "t": "Intervenție chirurgicală (ortopedică, pelvină)", "a": ["chirurgi", "operati", "postoperator", "protez", "artroplasti"], "p": 20 },
+        { "id": "cancer", "t": "Cancer", "a": ["cancer", "neoplas", "malign", "tumor"], "p": 15 },
+        { "id": "contraceptive", "t": "Contraceptive orale / estrogeni", "a": ["contracept", "anticoncepti", "estrogen", "hormon"], "p": 10 },
+        { "id": "sarcina", "t": "Sarcină / lăuzie", "a": ["sarcin", "lauzi", "postpartum", "gravid"], "p": 6 },
+        { "id": "trombofilie", "t": "Trombofilie (factor V Leiden, deficit de proteină C/S, AT III)", "a": ["trombofili", "leiden", "factor v", "proteina c", "proteina s", "antitrombin", "protrombin"], "p": 7 },
+        { "id": "obezitate", "t": "Obezitate", "a": ["obezit"], "p": 4 },
+        { "id": "istoric", "t": "TVP în antecedente", "a": ["antecedente", "istoric", "recurent"], "p": 4 },
+        { "id": "varsta", "t": "Vârstă peste 60 de ani", "a": ["varst"], "p": 3 },
+        { "id": "traumatism", "t": "Traumatisme / fracturi", "a": ["traumat", "fractur"], "p": 3 },
+        { "id": "cateter", "t": "Cateter venos central", "a": ["cateter"], "p": 2 },
+        { "id": "antifosfolipidic", "t": "Sindrom antifosfolipidic", "a": ["antifosfolipid", "lupic", "lupus"], "p": 1.5 },
+        { "id": "fumat", "t": "Fumat", "a": ["fumat"], "p": 1 },
+        { "id": "ibd", "t": "Boli inflamatorii intestinale", "a": ["crohn", "rcuh", "inflamatorii intestinal"], "p": 0.8 },
+        { "id": "insuficienta-cardiaca", "t": "Insuficiență cardiacă", "a": ["insuficienta cardiac"], "p": 0.8 },
+        { "id": "nefrotic", "t": "Sindrom nefrotic", "a": ["nefrotic"], "p": 0.4 },
+        { "id": "may-thurner", "t": "Sindrom May-Thurner (compresia venei iliace stângi)", "a": ["may thurner", "thurner", "cockett"], "p": 0.3, "gem": true },
+        { "id": "hpn", "t": "Hemoglobinurie paroxistică nocturnă", "a": ["hemoglobinurie paroxistic", "hpn", "pnh"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "complicatii-gastrectomie",
+      "pacient": "Femeie, 61 de ani, la 6 luni după gastrectomie subtotală Billroth II",
+      "intrebare": "Numește o complicație tardivă a gastrectomiei.",
+      "sursa": "Lawrence · Stomacul și duodenul · Sindroamele postgastrectomie",
+      "raspunsuri": [
+        { "id": "dumping", "t": "Sindrom dumping (precoce sau tardiv)", "a": ["dumping"], "p": 35 },
+        { "id": "anemie", "t": "Anemie (deficit de fier sau B12)", "a": ["anemi", "b12", "fier", "feripriv", "megaloblast"], "p": 18 },
+        { "id": "scadere-ponderala", "t": "Scădere în greutate / malnutriție", "a": ["scadere", "malnutriti", "denutriti", "malabsorbti"], "p": 8 },
+        { "id": "ansa-aferenta", "t": "Sindrom de ansă aferentă", "a": ["ansa aferent", "sindrom de ansa aferent"], "p": 8 },
+        { "id": "reflux-biliar", "t": "Gastrită de reflux alcalin (biliar)", "a": ["reflux", "alcalin", "biliar"], "p": 8 },
+        { "id": "ulcer-anastomotic", "t": "Ulcer anastomotic (marginal)", "a": ["ulcer"], "p": 6 },
+        { "id": "diaree", "t": "Diaree postvagotomie", "a": ["diaree", "vagotomi"], "p": 4 },
+        { "id": "osteoporoza", "t": "Osteoporoză / osteomalacie", "a": ["osteoporoz", "osteomalaci", "calciu", "vitamina d"], "p": 3 },
+        { "id": "cancer-bont", "t": "Cancer de bont gastric", "a": ["cancer", "neoplas", "bont"], "p": 3 },
+        { "id": "ansa-eferenta", "t": "Sindrom de ansă eferentă", "a": ["ansa eferent", "sindrom de ansa eferent"], "p": 1.5 },
+        { "id": "gastropareza", "t": "Gastropareză / stază (Roux)", "a": ["gastroparez", "staza", "roux"], "p": 1 },
+        { "id": "litiaza", "t": "Litiază biliară (după vagotomie)", "a": ["litiaz", "colecist"], "p": 1 },
+        { "id": "invaginatie", "t": "Invaginație jejuno-gastrică", "a": ["invaginati"], "p": 0.3 },
+        { "id": "bezoar", "t": "Bezoar", "a": ["bezoar", "fitobezoar"], "p": 0.5, "gem": true },
+        { "id": "hernie-interna", "t": "Hernie internă (Petersen)", "a": ["hernie intern", "petersen"], "p": 0.4 }
+      ],
+      "capcane": [
+        { "a": ["fistula de bont", "dehiscent", "hemoragi"], "de": "E o complicație precoce, din primele zile, nu una tardivă." }
+      ]
+    },
+    {
+      "id": "cauze-ascita",
+      "pacient": "Bărbat, 57 de ani, cu abdomen mărit progresiv și matitate deplasabilă",
+      "intrebare": "Numește o cauză de ascită.",
+      "sursa": "Lawrence · Ficatul · Hipertensiunea portală și ascita",
+      "raspunsuri": [
+        { "id": "ciroza", "t": "Ciroză hepatică", "a": ["ciroz", "hepatopati"], "p": 60 },
+        { "id": "carcinomatoza", "t": "Carcinomatoză peritoneală (ovar, stomac, colon)", "a": ["carcinomatoz", "cancer", "neoplas", "metastaz", "malign", "ovar"], "p": 12 },
+        { "id": "insuficienta-cardiaca", "t": "Insuficiență cardiacă", "a": ["insuficienta cardiac", "cardiac"], "p": 8 },
+        { "id": "tbc", "t": "Peritonită tuberculoasă", "a": ["tuberculo", "tbc", "bk"], "p": 3 },
+        { "id": "nefrotic", "t": "Sindrom nefrotic", "a": ["nefrotic"], "p": 3 },
+        { "id": "pancreatica", "t": "Ascită pancreatică", "a": ["pancrea"], "p": 2 },
+        { "id": "budd-chiari", "t": "Sindrom Budd-Chiari", "a": ["budd", "chiari"], "p": 2 },
+        { "id": "hipoalbuminemie", "t": "Hipoalbuminemie / malnutriție severă", "a": ["hipoalbuminemi", "hipoproteinemi", "malnutriti", "kwashiorkor"], "p": 2 },
+        { "id": "pericardita", "t": "Pericardită constrictivă", "a": ["pericardit", "constrictiv"], "p": 1 },
+        { "id": "tromboza-porta", "t": "Tromboza venei porte", "a": ["tromboza vene porte", "porta", "portal"], "p": 1.5 },
+        { "id": "chiloasa", "t": "Ascită chiloasă (limfom, leziune de canal toracic)", "a": ["chilo", "limf"], "p": 1 },
+        { "id": "dializa", "t": "Dializă / uremie", "a": ["dializ", "uremi"], "p": 0.6 },
+        { "id": "mixedem", "t": "Mixedem", "a": ["mixedem", "hipotiroid"], "p": 0.4 },
+        { "id": "biliara", "t": "Ascită biliară (leziune de căi biliare)", "a": ["ascita biliar", "biliar", "coleperitoneu"], "p": 0.4 },
+        { "id": "meigs", "t": "Sindrom Meigs (fibrom ovarian)", "a": ["meigs"], "p": 0.3, "gem": true },
+        { "id": "mezoteliom", "t": "Mezoteliom peritoneal", "a": ["mezoteliom"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "leziuni-hepatice",
+      "pacient": "Femeie, 38 de ani, cu o leziune hepatică descoperită la ecografie",
+      "intrebare": "Numește o leziune focală hepatică.",
+      "sursa": "Lawrence · Ficatul · Tumorile hepatice",
+      "raspunsuri": [
+        { "id": "hemangiom", "t": "Hemangiom", "a": ["hemangiom", "angiom"], "p": 30 },
+        { "id": "metastaze", "t": "Metastaze", "a": ["metastaz"], "p": 20 },
+        { "id": "chist", "t": "Chist simplu", "a": ["chist simplu", "chist biliar", "chist"], "p": 12 },
+        { "id": "hcc", "t": "Carcinom hepatocelular", "a": ["hepatocarcinom", "hepatocelular", "hcc", "chc", "hepatom"], "p": 12 },
+        { "id": "hnf", "t": "Hiperplazie nodulară focală", "a": ["hiperplazie nodular", "hnf", "fnh"], "p": 7 },
+        { "id": "adenom", "t": "Adenom hepatocelular", "a": ["adenom"], "p": 5 },
+        { "id": "abces-piogen", "t": "Abces hepatic piogen", "a": ["abces", "abces piogen"], "p": 4 },
+        { "id": "hidatic", "t": "Chist hidatic", "a": ["hidatic", "echinococ"], "p": 4 },
+        { "id": "abces-amebian", "t": "Abces amebian", "a": ["amebian", "amib"], "p": 1.5 },
+        { "id": "colangiocarcinom", "t": "Colangiocarcinom intrahepatic", "a": ["colangiocarcinom"], "p": 1.5 },
+        { "id": "steatoza-focala", "t": "Steatoză focală / zonă cruțată", "a": ["steatoz", "crutat"], "p": 1 },
+        { "id": "chistadenom", "t": "Chistadenom biliar (neoplasm chistic mucinos)", "a": ["chistadenom", "cistadenom", "mucinos"], "p": 0.4 },
+        { "id": "fibrolamelar", "t": "Carcinom fibrolamelar", "a": ["fibrolamelar"], "p": 0.4 },
+        { "id": "angiosarcom", "t": "Angiosarcom (clorură de vinil, Thorotrast)", "a": ["angiosarcom", "clorura de vinil", "thorotrast"], "p": 0.3, "gem": true },
+        { "id": "hamartom", "t": "Hamartom mezenchimal / von Meyenburg", "a": ["hamartom", "meyenburg"], "p": 0.2 },
+        { "id": "peliosis", "t": "Peliosis hepatis", "a": ["peliosis", "pelioza"], "p": 0.1 }
+      ]
+    },
+    {
+      "id": "cauze-htp",
+      "pacient": "Bărbat, 49 de ani, cu varice esofagiene și splenomegalie",
+      "intrebare": "Numește o cauză de hipertensiune portală.",
+      "sursa": "Lawrence · Ficatul · Hipertensiunea portală",
+      "raspunsuri": [
+        { "id": "ciroza", "t": "Ciroză (alcoolică, virală, NASH)", "a": ["ciroz", "alcool", "hepatita", "nash", "steatohepatit"], "p": 70 },
+        { "id": "tromboza-porta", "t": "Tromboza venei porte", "a": ["tromboza vene porte", "tromboza porta", "tromboza portal", "porta", "cavernom"], "p": 8 },
+        { "id": "budd-chiari", "t": "Sindrom Budd-Chiari", "a": ["budd", "chiari", "vene hepatice"], "p": 5 },
+        { "id": "insuficienta-cardiaca", "t": "Insuficiență cardiacă dreaptă", "a": ["insuficienta cardiac", "cardiac"], "p": 3 },
+        { "id": "tromboza-splenica", "t": "Tromboza venei splenice (HTP segmentară)", "a": ["vena splenic", "venei splenic", "segmentar", "sinistr"], "p": 3 },
+        { "id": "pericardita", "t": "Pericardită constrictivă", "a": ["pericardit", "constrictiv"], "p": 2 },
+        { "id": "schistosomiaza", "t": "Schistosomiază", "a": ["schistosom", "bilharzi"], "p": 1, "gem": true },
+        { "id": "cbp", "t": "Colangită biliară primitivă / colangită sclerozantă", "a": ["colangita biliar", "ciroza biliar", "cbp", "sclerozant", "csp"], "p": 2 },
+        { "id": "sinusoidal", "t": "Boala veno-ocluzivă (sindrom de obstrucție sinusoidală)", "a": ["veno ocluziv", "venoocluziv", "sinusoidal"], "p": 0.8 },
+        { "id": "fistula", "t": "Fistulă arterio-portală", "a": ["fistula arterio", "arteriovenoas", "arterio port"], "p": 0.5 },
+        { "id": "nrh", "t": "Hiperplazie nodulară regenerativă", "a": ["regenerativ"], "p": 0.4 },
+        { "id": "fibroza-congenitala", "t": "Fibroză hepatică congenitală", "a": ["fibroza hepatica congenital", "fibroza congenital"], "p": 0.3 },
+        { "id": "hemocromatoza", "t": "Hemocromatoză / boala Wilson", "a": ["hemocromatoz", "wilson"], "p": 1 },
+        { "id": "compresie", "t": "Compresie tumorală a venei porte (pancreas)", "a": ["compresi", "tumor", "pancrea"], "p": 0.5 }
+      ]
+    },
+    {
+      "id": "tne-pancreas",
+      "pacient": "Femeie, 44 de ani, cu hipoglicemii a jeun și leziune de 1,5 cm în coada pancreasului",
+      "intrebare": "Numește o tumoră neuroendocrină pancreatică.",
+      "sursa": "Lawrence · Pancreasul · Tumorile endocrine",
+      "raspunsuri": [
+        { "id": "insulinom", "t": "Insulinom", "a": ["insulinom"], "p": 40 },
+        { "id": "gastrinom", "t": "Gastrinom (Zollinger-Ellison)", "a": ["gastrinom", "zollinger", "ellison"], "p": 25 },
+        { "id": "nefunctionala", "t": "Tumoră neuroendocrină nefuncțională", "a": ["nefunctional", "nesecretant"], "p": 10 },
+        { "id": "glucagonom", "t": "Glucagonom", "a": ["glucagonom"], "p": 9 },
+        { "id": "vipom", "t": "VIPom (Verner-Morrison, holera pancreatică)", "a": ["vipom", "verner", "morrison", "holera pancreatic"], "p": 7 },
+        { "id": "somatostatinom", "t": "Somatostatinom", "a": ["somatostatinom"], "p": 4, "gem": true },
+        { "id": "carcinoid", "t": "Carcinoid (secretant de serotonină)", "a": ["carcinoid", "serotonin"], "p": 2 },
+        { "id": "ppom", "t": "PPom (polipeptid pancreatic)", "a": ["ppom", "polipeptid"], "p": 1 },
+        { "id": "acth", "t": "Tumoră secretantă de ACTH (Cushing ectopic)", "a": ["acth", "cushing"], "p": 0.5 },
+        { "id": "pthrp", "t": "Tumoră secretantă de PTHrP", "a": ["pthrp"], "p": 0.2 },
+        { "id": "grfom", "t": "GRFom (acromegalie)", "a": ["grf", "ghrh", "acromegali"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["adenocarcinom", "ipmn", "chistadenom", "pseudochist"], "de": "Nu e o tumoră neuroendocrină (e din pancreasul exocrin sau nu e tumoră)." }
+      ]
+    },
+    {
+      "id": "cauze-hiperkaliemie",
+      "pacient": "Bărbat, 68 de ani, cu insuficiență renală, K 6,8 mmol/l și unde T ascuțite",
+      "intrebare": "Numește o cauză de hiperkaliemie.",
+      "sursa": "Lawrence · Lichide, electroliți și echilibrul acido-bazic",
+      "raspunsuri": [
+        { "id": "insuficienta-renala", "t": "Insuficiență renală acută sau cronică", "a": ["insuficienta renal", "renal", "ira", "bcr", "irc"], "p": 35 },
+        { "id": "medicamente-raas", "t": "IECA / sartani / spironolactonă", "a": ["ieca", "sartan", "spironolacton", "antialdosteron", "economizator", "amilorid", "enalapril", "perindopril", "losartan"], "p": 20 },
+        { "id": "acidoza", "t": "Acidoză (cetoacidoză)", "a": ["acidoz", "cetoacidoz"], "p": 10 },
+        { "id": "hemoliza", "t": "Hemoliză (inclusiv in vitro, pseudohiperkaliemie)", "a": ["hemoliz", "pseudohiperkaliemi", "garou"], "p": 8 },
+        { "id": "rabdomioliza", "t": "Rabdomioliză / strivire", "a": ["rabdomioliz", "strivire", "crush", "mioliz"], "p": 6 },
+        { "id": "aport", "t": "Aport excesiv (perfuzii cu KCl, suplimente)", "a": ["aport", "kcl", "suplimen", "perfuzi", "clorura de potasiu"], "p": 5 },
+        { "id": "transfuzie", "t": "Transfuzie masivă / sânge vechi", "a": ["transfuz"], "p": 3 },
+        { "id": "addison", "t": "Insuficiență suprarenală", "a": ["suprarenal", "addison", "hipoaldosteron"], "p": 3 },
+        { "id": "liza-tumorala", "t": "Sindrom de liză tumorală", "a": ["liza tumoral", "liza"], "p": 3 },
+        { "id": "succinilcolina", "t": "Succinilcolină (la arși, imobilizați)", "a": ["succinilcolin", "suxametoniu"], "p": 1.5 },
+        { "id": "ischemie", "t": "Reperfuzie după ischemie de membru / intestin", "a": ["reperfuzi", "ischemi"], "p": 1.5 },
+        { "id": "betablocante", "t": "Betablocante / digoxină în exces", "a": ["betablocant", "digoxin", "digital"], "p": 1 },
+        { "id": "heparina", "t": "Heparină", "a": ["heparin"], "p": 0.5 },
+        { "id": "trimetoprim", "t": "Trimetoprim / AINS / tacrolimus", "a": ["trimetoprim", "biseptol", "ains", "tacrolimus", "ciclosporin"], "p": 0.6 },
+        { "id": "hipertermie", "t": "Hipertermie malignă", "a": ["hipertermie malign"], "p": 0.3, "gem": true },
+        { "id": "paralizie", "t": "Paralizie periodică hiperkaliemică", "a": ["paralizie periodic"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "criterii-ranson",
+      "pacient": "Bărbat, 61 de ani, internat cu pancreatită acută biliară",
+      "intrebare": "Numește un criteriu Ranson (la internare sau la 48 de ore).",
+      "sursa": "Lawrence · Pancreasul · Pancreatita acută",
+      "raspunsuri": [
+        { "id": "varsta", "t": "Vârsta peste 55 de ani", "a": ["varst"], "p": 22 },
+        { "id": "leucocite", "t": "Leucocite peste 16.000/mm³", "a": ["leucocit", "leucocitoz", "gb"], "p": 18 },
+        { "id": "glicemie", "t": "Glicemie peste 200 mg/dl", "a": ["glicemi", "glucoz", "hiperglicemi"], "p": 15 },
+        { "id": "ldh", "t": "LDH peste 350 UI/l", "a": ["ldh", "lactat dehidrogenaz"], "p": 12 },
+        { "id": "ast", "t": "AST (TGO) peste 250 UI/l", "a": ["ast", "tgo", "transaminaz", "aspartat"], "p": 10 },
+        { "id": "calciu", "t": "Calciu sub 8 mg/dl (la 48 h)", "a": ["calciu", "calcemi", "hipocalcemi"], "p": 9 },
+        { "id": "hematocrit", "t": "Scăderea hematocritului cu peste 10% (la 48 h)", "a": ["hematocrit", "ht"], "p": 4 },
+        { "id": "uree", "t": "Creșterea ureei cu peste 5 mg/dl (la 48 h)", "a": ["uree", "azot"], "p": 3 },
+        { "id": "pao2", "t": "PaO₂ sub 60 mmHg (la 48 h)", "a": ["pao2", "po2", "hipoxemi", "oxigen"], "p": 3 },
+        { "id": "deficit-baze", "t": "Deficit de baze peste 4 mEq/l (la 48 h)", "a": ["deficit de baze", "baze", "exces de baze"], "p": 2, "gem": true },
+        { "id": "lichide", "t": "Sechestrare de lichide peste 6 l (la 48 h)", "a": ["sechestr", "lichide", "bilant"], "p": 2 }
+      ],
+      "capcane": [
+        { "a": ["amilaz", "lipaz"], "de": "Amilaza și lipaza nu fac parte din criteriile Ranson: nu spun cât de gravă e pancreatita." },
+        { "a": ["crp", "proteina c"], "de": "CRP apare în alte scoruri, nu în Ranson." }
+      ]
+    },
+    {
+      "id": "fistula-friend",
+      "pacient": "Pacient cu fistulă enterocutanată care nu se închide după 6 săptămâni de nutriție parenterală",
+      "intrebare": "Numește un factor care împiedică închiderea spontană a unei fistule enterocutanate.",
+      "sursa": "Lawrence · Intestinul subțire · Fistulele enterocutanate",
+      "raspunsuri": [
+        { "id": "obstructie", "t": "Obstrucție distală de fistulă", "a": ["obstructi", "stenoz", "ocluzi", "distal"], "p": 20 },
+        { "id": "neoplasm", "t": "Neoplasm la nivelul fistulei", "a": ["neoplas", "cancer", "tumor", "malign"], "p": 15 },
+        { "id": "ibd", "t": "Boala Crohn", "a": ["crohn", "inflamator", "ibd"], "p": 15 },
+        { "id": "corp-strain", "t": "Corp străin (plasă, fir)", "a": ["corp strain", "plasa", "mesh", "fir", "proteza"], "p": 12 },
+        { "id": "iradiere", "t": "Iradiere", "a": ["iradier", "radic", "radioterapi"], "p": 10 },
+        { "id": "infectie", "t": "Infecție / sepsis / abces", "a": ["infecti", "sepsis", "abces"], "p": 10 },
+        { "id": "epitelizare", "t": "Epitelizarea traiectului", "a": ["epiteliz"], "p": 4, "gem": true },
+        { "id": "traiect-scurt", "t": "Traiect scurt (sub 2 cm)", "a": ["traiect scurt", "scurt"], "p": 3 },
+        { "id": "debit-mare", "t": "Debit mare (peste 500 ml/zi)", "a": ["debit mare", "debit"], "p": 3 },
+        { "id": "malnutritie", "t": "Malnutriție", "a": ["malnutriti", "denutriti", "hipoalbuminemi"], "p": 3 },
+        { "id": "defect-mare", "t": "Defect intestinal mare (peste 1 cm)", "a": ["defect", "orificiu mare"], "p": 2 },
+        { "id": "steroizi", "t": "Corticoterapie", "a": ["corticoiz", "cortizon", "steroiz"], "p": 1 }
+      ]
+    },
+    {
+      "id": "complicatii-transfuzie",
+      "pacient": "Femeie, 63 de ani, cu frisoane la 15 minute după începerea unei transfuzii",
+      "intrebare": "Numește o complicație a transfuziei de sânge.",
+      "sursa": "Lawrence · Hemostaza și transfuzia",
+      "raspunsuri": [
+        { "id": "hemolitica-acuta", "t": "Reacție hemolitică acută (incompatibilitate ABO)", "a": ["hemolitic", "incompatibil", "abo", "hemoliz"], "p": 30 },
+        { "id": "febrila", "t": "Reacție febrilă nehemolitică", "a": ["febril", "febra", "frison"], "p": 18 },
+        { "id": "alergica", "t": "Reacție alergică / anafilaxie", "a": ["alergi", "anafila", "urticari", "prurit"], "p": 15 },
+        { "id": "taco", "t": "Supraîncărcare volemică (TACO)", "a": ["taco", "supraincarcare", "edem pulmonar", "hipervolemi"], "p": 8 },
+        { "id": "infectii", "t": "Transmitere de infecții (VHB, VHC, HIV)", "a": ["hepatit", "vhb", "vhc", "hiv", "infecti", "viral", "transmitere"], "p": 8 },
+        { "id": "trali", "t": "TRALI (leziune pulmonară acută)", "a": ["trali", "leziune pulmonar"], "p": 7 },
+        { "id": "hiperkaliemie", "t": "Hiperkaliemie", "a": ["hiperkaliemi", "potasiu"], "p": 3 },
+        { "id": "hipocalcemie", "t": "Hipocalcemie (citrat)", "a": ["hipocalcemi", "citrat"], "p": 3 },
+        { "id": "hipotermie", "t": "Hipotermie", "a": ["hipotermi"], "p": 2 },
+        { "id": "coagulopatie", "t": "Coagulopatie de diluție", "a": ["coagulopati", "dilutional", "dilutie"], "p": 2 },
+        { "id": "sepsis", "t": "Sepsis prin contaminare bacteriană (trombocite)", "a": ["sepsis", "contaminare", "bacterian"], "p": 1.5 },
+        { "id": "hemolitica-intarziata", "t": "Reacție hemolitică întârziată", "a": ["intarziat"], "p": 1 },
+        { "id": "hemosideroza", "t": "Supraîncărcare cu fier (hemosideroză)", "a": ["hemosideroz", "supraincarcare cu fier", "fier"], "p": 1 },
+        { "id": "gvhd", "t": "Boala grefă contra gazdă posttransfuzională", "a": ["grefa contra gazda", "gvhd", "grefa"], "p": 0.4 },
+        { "id": "imunomodulare", "t": "Imunomodulare (recidivă tumorală, infecții)", "a": ["imunomodul", "imunosupres", "recidiv"], "p": 0.3 },
+        { "id": "purpura", "t": "Purpură posttransfuzională", "a": ["purpura"], "p": 0.2, "gem": true }
+      ]
+    },
+    {
+      "id": "durere-anala",
+      "pacient": "Bărbat, 35 de ani, cu durere anală intensă la defecație",
+      "intrebare": "Numește o cauză de durere anală.",
+      "sursa": "Lawrence · Anusul și rectul",
+      "raspunsuri": [
+        { "id": "fisura", "t": "Fisură anală", "a": ["fisur"], "p": 35 },
+        { "id": "hemoroid-trombozat", "t": "Hemoroid extern trombozat", "a": ["hemoroiz", "hemoroid", "tromboza hemoroidal"], "p": 25 },
+        { "id": "abces", "t": "Abces perianal / anorectal", "a": ["abces", "perianal", "anorectal", "ischiorectal"], "p": 18 },
+        { "id": "fistula", "t": "Fistulă perianală", "a": ["fistul"], "p": 6 },
+        { "id": "cancer", "t": "Cancer anal / rectal", "a": ["cancer", "neoplas", "carcinom", "tumor"], "p": 3 },
+        { "id": "crohn", "t": "Boala Crohn perianală", "a": ["crohn"], "p": 2 },
+        { "id": "hemoroizi-prolabati", "t": "Hemoroizi interni prolabați strangulați", "a": ["prolab", "strangul"], "p": 2 },
+        { "id": "proctita", "t": "Proctită (infecțioasă, radică)", "a": ["proctit"], "p": 1.5 },
+        { "id": "herpes", "t": "Herpes / ITS anale", "a": ["herpes", "sifilis", "sancru", "chlamydi", "gonoree", "its"], "p": 1.5 },
+        { "id": "corp-strain", "t": "Corp străin", "a": ["corp strain"], "p": 1 },
+        { "id": "levator", "t": "Sindromul ridicătorului anal", "a": ["levator", "ridicator", "ridicatorul"], "p": 1 },
+        { "id": "criptita", "t": "Criptită / papilită", "a": ["criptit", "papilit"], "p": 0.8 },
+        { "id": "pilonidal", "t": "Sinus pilonidal abcedat", "a": ["pilonidal"], "p": 0.6 },
+        { "id": "proctalgia", "t": "Proctalgia fugax", "a": ["proctalgi", "fugax"], "p": 0.5, "gem": true },
+        { "id": "coccigodinie", "t": "Coccigodinie", "a": ["coccigodini", "coccis"], "p": 0.4 }
+      ]
+    },
+    {
+      "id": "risc-cancer-esofag",
+      "pacient": "Bărbat, 63 de ani, fumător, cu disfagie progresivă de 3 luni",
+      "intrebare": "Numește un factor de risc pentru cancerul esofagian.",
+      "sursa": "Lawrence · Esofagul · Cancerul esofagian",
+      "raspunsuri": [
+        { "id": "fumat", "t": "Fumat", "a": ["fumat", "tutun"], "p": 25 },
+        { "id": "alcool", "t": "Alcool", "a": ["alcool", "etilism"], "p": 20 },
+        { "id": "barrett", "t": "Esofag Barrett", "a": ["barrett", "barret", "metaplazi"], "p": 18 },
+        { "id": "rge", "t": "Boala de reflux gastroesofagian", "a": ["reflux", "rge", "brge"], "p": 14 },
+        { "id": "obezitate", "t": "Obezitate", "a": ["obezit"], "p": 6 },
+        { "id": "acalazie", "t": "Acalazie", "a": ["acalazi"], "p": 4 },
+        { "id": "caustic", "t": "Stenoză caustică veche", "a": ["caustic", "soda"], "p": 3 },
+        { "id": "bauturi-fierbinti", "t": "Băuturi foarte fierbinți", "a": ["fierbint", "ceai", "cald"], "p": 2 },
+        { "id": "nitrozamine", "t": "Nitrozamine / alimente afumate", "a": ["nitrozamin", "afumaturi", "alimente afumate", "nitrat"], "p": 1.5 },
+        { "id": "plummer", "t": "Sindrom Plummer-Vinson", "a": ["plummer", "vinson"], "p": 1.5 },
+        { "id": "hpv", "t": "HPV", "a": ["hpv", "papiloma"], "p": 1 },
+        { "id": "cap-gat", "t": "Cancer de cap și gât în antecedente", "a": ["cap si gat", "orl", "laring", "faring", "cavitate orala"], "p": 1 },
+        { "id": "iradiere", "t": "Iradiere mediastinală", "a": ["iradier", "radioterapi"], "p": 0.6 },
+        { "id": "dieta", "t": "Dietă săracă în fructe și legume", "a": ["fructe", "legume", "dieta"], "p": 0.8 },
+        { "id": "tiloza", "t": "Tiloză (keratodermie palmo-plantară)", "a": ["tiloz", "keratoderm", "palmo plantar"], "p": 0.3, "gem": true }
+      ]
+    },
+    {
+      "id": "hta-secundara",
+      "pacient": "Femeie, 32 de ani, cu tensiune 190/110 mmHg care nu răspunde la trei medicamente",
+      "intrebare": "Numește o cauză chirurgicală de hipertensiune secundară.",
+      "sursa": "Lawrence · Suprarenalele · Hipertensiunea de cauză chirurgicală",
+      "raspunsuri": [
+        { "id": "conn", "t": "Hiperaldosteronism primar (adenom Conn)", "a": ["conn", "aldosteron", "hiperaldosteron"], "p": 25 },
+        { "id": "stenoza-renala", "t": "Stenoză de arteră renală (aterosclerotică, displazie fibromusculară)", "a": ["stenoza de artera renal", "artera renal", "renovascular", "fibromuscular", "displazi"], "p": 25 },
+        { "id": "feocromocitom", "t": "Feocromocitom", "a": ["feocromocitom", "paragangliom"], "p": 20 },
+        { "id": "cushing", "t": "Sindrom Cushing", "a": ["cushing", "hipercorticism", "cortizol"], "p": 12 },
+        { "id": "coarctatie", "t": "Coarctație de aortă", "a": ["coarctati"], "p": 8 },
+        { "id": "hiperparatiroidism", "t": "Hiperparatiroidism", "a": ["hiperparatiroid", "paratiroid"], "p": 3 },
+        { "id": "renal", "t": "Boală renală parenchimatoasă", "a": ["parenchim", "boala renal", "glomerulo", "polichist"], "p": 3 },
+        { "id": "apnee", "t": "Apnee obstructivă în somn", "a": ["apnee", "sforait"], "p": 1.5 },
+        { "id": "hipertiroidism", "t": "Hipertiroidism", "a": ["hipertiroid"], "p": 1 },
+        { "id": "tumora-renina", "t": "Tumoră secretantă de renină (reninom)", "a": ["reninom", "renin", "juxtaglomerular"], "p": 0.3, "gem": true },
+        { "id": "acromegalie", "t": "Acromegalie", "a": ["acromegali"], "p": 0.4 },
+        { "id": "hipertensiune-intracraniana", "t": "Hipertensiune intracraniană (tumori cerebrale)", "a": ["intracranian", "tumora cerebral"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "eponime-biliare",
+      "pacient": "Femeie, 66 de ani, cu icter, febră și durere în hipocondrul drept",
+      "intrebare": "Numește un semn, o triadă sau un sindrom eponim din patologia biliară.",
+      "sursa": "Lawrence · Căile biliare",
+      "raspunsuri": [
+        { "id": "murphy", "t": "Semnul Murphy", "a": ["murphy"], "p": 35 },
+        { "id": "charcot", "t": "Triada Charcot", "a": ["charcot"], "p": 20 },
+        { "id": "courvoisier", "t": "Semnul Courvoisier-Terrier", "a": ["courvoisier", "terrier"], "p": 15 },
+        { "id": "reynolds", "t": "Pentada Reynolds", "a": ["reynolds", "reynold"], "p": 8 },
+        { "id": "mirizzi", "t": "Sindrom Mirizzi", "a": ["mirizzi"], "p": 7 },
+        { "id": "bouveret", "t": "Sindrom Bouveret", "a": ["bouveret"], "p": 2 },
+        { "id": "rigler", "t": "Triada Rigler (ileus biliar)", "a": ["rigler"], "p": 2 },
+        { "id": "caroli", "t": "Boala Caroli", "a": ["caroli"], "p": 2 },
+        { "id": "klatskin", "t": "Tumora Klatskin", "a": ["klatskin"], "p": 3 },
+        { "id": "calot", "t": "Triunghiul Calot", "a": ["calot"], "p": 2 },
+        { "id": "boas", "t": "Semnul Boas (hiperestezie sub scapula dreaptă)", "a": ["boas"], "p": 0.5, "gem": true },
+        { "id": "kehr", "t": "Semnul Kehr", "a": ["kehr"], "p": 0.5 },
+        { "id": "hartmann", "t": "Punga Hartmann", "a": ["hartmann", "hartman"], "p": 1 },
+        { "id": "rokitansky", "t": "Sinusurile Rokitansky-Aschoff", "a": ["rokitansky", "aschoff"], "p": 0.5 },
+        { "id": "dubin", "t": "Sindrom Dubin-Johnson / Rotor / Gilbert", "a": ["dubin", "rotor", "gilbert"], "p": 0.5 }
+      ],
+      "capcane": [
+        { "a": ["mcburney", "blumberg", "rovsing"], "de": "Asta ține de apendicita acută." },
+        { "a": ["cullen", "grey turner"], "de": "Semnele Cullen și Grey Turner țin de hemoragia retroperitoneală, de exemplu în pancreatită." }
+      ]
+    },
+    {
+      "id": "cauze-pneumotorax",
+      "pacient": "Bărbat, 22 de ani, înalt și slab, cu durere toracică bruscă și dispnee",
+      "intrebare": "Numește o cauză de pneumotorax.",
+      "sursa": "Lawrence · Toracele · Pneumotoraxul",
+      "raspunsuri": [
+        { "id": "spontan-primar", "t": "Spontan primar (bule apicale)", "a": ["spontan", "bule", "blebs", "primar"], "p": 30 },
+        { "id": "traumatism", "t": "Traumatism toracic (fracturi costale, plagă)", "a": ["traumat", "fractur", "plaga", "coaste", "injunghi"], "p": 25 },
+        { "id": "iatrogen", "t": "Iatrogen (cateter venos central, puncție, biopsie)", "a": ["iatrogen", "cateter", "punct", "biopsi", "toracocentez", "subclavi"], "p": 15 },
+        { "id": "bpoc", "t": "BPOC / emfizem", "a": ["bpoc", "emfizem"], "p": 10 },
+        { "id": "ventilatie", "t": "Ventilație mecanică (barotraumă)", "a": ["ventilati", "barotraum", "presiune pozitiv"], "p": 6 },
+        { "id": "tbc", "t": "Tuberculoză", "a": ["tuberculo", "tbc"], "p": 3 },
+        { "id": "fibroza-chistica", "t": "Fibroză chistică", "a": ["fibroza chistic", "mucoviscidoz"], "p": 2 },
+        { "id": "pneumonie", "t": "Pneumonie necrozantă / Pneumocystis", "a": ["pneumoni", "pneumocystis", "pcp", "abces pulmonar"], "p": 2 },
+        { "id": "astm", "t": "Astm", "a": ["astm"], "p": 2 },
+        { "id": "cancer", "t": "Cancer pulmonar", "a": ["cancer", "neoplas", "tumor", "metastaz"], "p": 1.5 },
+        { "id": "marfan", "t": "Sindrom Marfan / Ehlers-Danlos", "a": ["marfan", "ehlers"], "p": 1 },
+        { "id": "boerhaave", "t": "Ruptură de esofag", "a": ["esofag", "boerhaave"], "p": 0.5 },
+        { "id": "lam", "t": "Limfangioleiomiomatoză (LAM)", "a": ["limfangioleiomiomatoz", "lam"], "p": 0.3 },
+        { "id": "catamenial", "t": "Pneumotorax catamenial (endometrioză)", "a": ["catamenial", "endometrioz", "menstrual"], "p": 0.3, "gem": true },
+        { "id": "histiocitoza", "t": "Histiocitoză X", "a": ["histiocitoz", "langerhans"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "alcaloza-metabolica",
+      "pacient": "Bărbat, 45 de ani, cu stenoză pilorică și vărsături de o săptămână",
+      "intrebare": "Numește o cauză de alcaloză metabolică.",
+      "sursa": "Lawrence · Lichide, electroliți și echilibrul acido-bazic",
+      "raspunsuri": [
+        { "id": "varsaturi", "t": "Vărsături / aspirație nazogastrică", "a": ["varsatur", "aspirati", "nazogastric", "vomism", "stenoza pilorica"], "p": 40 },
+        { "id": "diuretice", "t": "Diuretice de ansă sau tiazidice", "a": ["diuretic", "furosemid", "tiazid"], "p": 25 },
+        { "id": "hiperaldosteronism", "t": "Hiperaldosteronism (Conn)", "a": ["hiperaldosteron", "aldosteron", "conn"], "p": 8 },
+        { "id": "hipokaliemie", "t": "Hipokaliemie", "a": ["hipokaliemi"], "p": 6 },
+        { "id": "bicarbonat", "t": "Administrare de bicarbonat / alcaline", "a": ["bicarbonat", "alcalin", "antiacid"], "p": 5 },
+        { "id": "cushing", "t": "Sindrom Cushing / corticoizi", "a": ["cushing", "corticoiz", "cortizon"], "p": 3 },
+        { "id": "contractie", "t": "Alcaloză de contracție (deshidratare)", "a": ["contracti", "deshidrat", "hipovolemi"], "p": 3 },
+        { "id": "transfuzie", "t": "Transfuzii masive (citrat)", "a": ["transfuz", "citrat"], "p": 2 },
+        { "id": "posthipercapnie", "t": "Corecție rapidă a hipercapniei", "a": ["hipercapni", "posthipercapni"], "p": 1 },
+        { "id": "bartter", "t": "Sindrom Bartter / Gitelman", "a": ["bartter", "gitelman"], "p": 1 },
+        { "id": "lapte-alcalin", "t": "Sindrom lapte-alcalin", "a": ["lapte"], "p": 0.5, "gem": true },
+        { "id": "liddle", "t": "Sindrom Liddle", "a": ["liddle"], "p": 0.2 },
+        { "id": "cloridoree", "t": "Diaree cu clor congenitală / adenom vilos", "a": ["cloridore", "vilos"], "p": 0.2 },
+        { "id": "lemn-dulce", "t": "Lemn-dulce (glicirizină)", "a": ["lemn dulce", "glicirizin", "licorice"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["diaree"], "de": "Diareea obișnuită dă acidoză metabolică, nu alcaloză." },
+        { "a": ["hiperventil", "anxiet"], "de": "Hiperventilația dă alcaloză respiratorie, nu metabolică." }
+      ]
+    },
+    {
+      "id": "complicatii-diverticulita",
+      "pacient": "Femeie, 69 de ani, cu diverticuloză sigmoidiană cunoscută și febră",
+      "intrebare": "Numește o complicație a diverticulitei.",
+      "sursa": "Lawrence · Colonul · Boala diverticulară",
+      "raspunsuri": [
+        { "id": "abces", "t": "Abces pericolic / pelvin", "a": ["abces"], "p": 30 },
+        { "id": "perforatie", "t": "Perforație cu peritonită (purulentă, fecaloidă)", "a": ["perforati", "peritonit"], "p": 25 },
+        { "id": "fistula-colovezicala", "t": "Fistulă colo-vezicală (pneumaturie, fecalurie)", "a": ["colovezical", "colo vezical", "pneumaturi", "fecaluri", "fistula", "fistul"], "p": 15 },
+        { "id": "stenoza", "t": "Stenoză / ocluzie", "a": ["stenoz", "ocluzi", "obstructi"], "p": 12 },
+        { "id": "hemoragie", "t": "Hemoragie", "a": ["hemoragi", "sangerare", "rectoragi"], "p": 6 },
+        { "id": "flegmon", "t": "Flegmon", "a": ["flegmon"], "p": 3 },
+        { "id": "colovaginala", "t": "Fistulă colo-vaginală", "a": ["colovaginal", "colo vaginal", "vaginal"], "p": 3 },
+        { "id": "colocutanata", "t": "Fistulă colo-cutanată", "a": ["colocutanat", "cutanat"], "p": 1 },
+        { "id": "colo-enterica", "t": "Fistulă colo-enterică", "a": ["coloenteric", "colo enteric", "enteric"], "p": 1 },
+        { "id": "sepsis", "t": "Sepsis", "a": ["sepsis", "soc septic"], "p": 2 },
+        { "id": "pileflebita", "t": "Pileflebită (tromboflebită septică portală) / abces hepatic", "a": ["pileflebit", "tromboflebita portal", "abces hepatic"], "p": 0.4, "gem": true },
+        { "id": "hidronefroza", "t": "Obstrucție ureterală / hidronefroză", "a": ["hidronefroz", "ureter"], "p": 0.4 },
+        { "id": "fistula-colouterina", "t": "Fistulă colo-uterină", "a": ["colouterin", "uterin"], "p": 0.1 }
+      ]
+    },
+    {
+      "id": "masa-cervicala",
+      "pacient": "Bărbat, 45 de ani, cu o tumefacție nedureroasă laterocervical stânga",
+      "intrebare": "Numește o cauză de masă laterocervicală.",
+      "sursa": "Lawrence · Capul și gâtul · Masele cervicale",
+      "raspunsuri": [
+        { "id": "adenopatie-reactiva", "t": "Adenopatie reactivă / infecțioasă", "a": ["adenopatie reactiv", "reactiv", "adenit", "limfadenit", "infecti", "mononucleoz", "adenopati"], "p": 30 },
+        { "id": "metastaze", "t": "Metastaze ganglionare (cap-gât, tiroidă)", "a": ["metastaz", "cancer", "carcinom", "neoplas"], "p": 25 },
+        { "id": "limfom", "t": "Limfom", "a": ["limfom", "hodgkin"], "p": 15 },
+        { "id": "chist-branhial", "t": "Chist branhial", "a": ["branhial", "chist branhial"], "p": 8 },
+        { "id": "tiroida", "t": "Nodul tiroidian / gușă", "a": ["tiroid", "gusa"], "p": 6 },
+        { "id": "tbc", "t": "Adenită tuberculoasă (scrofuloză)", "a": ["tuberculo", "tbc", "scroful"], "p": 3 },
+        { "id": "lipom", "t": "Lipom", "a": ["lipom"], "p": 3 },
+        { "id": "glanda-salivara", "t": "Tumoră de glandă salivară (parotidă, submandibulară)", "a": ["parotid", "submandibular", "salivar", "warthin", "adenom pleomorf"], "p": 3 },
+        { "id": "limfangiom", "t": "Limfangiom (higromă chistică)", "a": ["limfangiom", "higrom"], "p": 1.5 },
+        { "id": "glomus", "t": "Paragangliom carotidian (tumoră de glomus)", "a": ["glomus", "paragangliom", "corpusculul carotidian", "carotidian"], "p": 0.8, "gem": true },
+        { "id": "schwannom", "t": "Schwannom (neurinom)", "a": ["schwannom", "neurinom", "neurofibrom"], "p": 0.5 },
+        { "id": "laringocel", "t": "Laringocel", "a": ["laringocel"], "p": 0.4 },
+        { "id": "anevrism", "t": "Anevrism carotidian", "a": ["anevrism"], "p": 0.4 },
+        { "id": "bartonella", "t": "Boala ghearelor de pisică", "a": ["ghearelor de pisica", "bartonell", "pisic"], "p": 0.4 },
+        { "id": "sarcoidoza", "t": "Sarcoidoză", "a": ["sarcoidoz"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["chist tireoglos", "tireoglos"], "de": "Chistul de canal tireoglos e median, nu lateral." }
+      ]
+    },
+    {
+      "id": "risc-iso",
+      "pacient": "Bărbat, 71 de ani, cu roșeață și secreție purulentă la plaga de laparotomie",
+      "intrebare": "Numește un factor de risc pentru infecția plăgii operatorii.",
+      "sursa": "Lawrence · Infecțiile chirurgicale",
+      "raspunsuri": [
+        { "id": "diabet", "t": "Diabet / hiperglicemie perioperatorie", "a": ["diabet", "hiperglicemi"], "p": 20 },
+        { "id": "contaminata", "t": "Operație contaminată / murdară (colon, peritonită)", "a": ["contaminat", "murdar", "septic", "colon", "peritonit"], "p": 18 },
+        { "id": "obezitate", "t": "Obezitate", "a": ["obezit"], "p": 12 },
+        { "id": "fumat", "t": "Fumat", "a": ["fumat"], "p": 8 },
+        { "id": "imunosupresie", "t": "Imunosupresie / corticoizi", "a": ["imunosupres", "corticoiz", "cortizon", "imunodepres", "hiv", "chimioterapi"], "p": 8 },
+        { "id": "durata", "t": "Durată lungă a operației", "a": ["durat", "operatie lung", "timp operator"], "p": 6 },
+        { "id": "malnutritie", "t": "Malnutriție / hipoalbuminemie", "a": ["malnutriti", "hipoalbuminemi", "denutriti"], "p": 5 },
+        { "id": "profilaxie", "t": "Profilaxie antibiotică absentă sau greșit administrată", "a": ["profilaxi", "antibiotic"], "p": 5 },
+        { "id": "varsta", "t": "Vârsta înaintată", "a": ["varst"], "p": 3 },
+        { "id": "hipotermie", "t": "Hipotermie intraoperatorie", "a": ["hipotermi"], "p": 2 },
+        { "id": "transfuzie", "t": "Transfuzie", "a": ["transfuz"], "p": 1 },
+        { "id": "hematom", "t": "Hematom / seroma / drenaj prelungit", "a": ["hematom", "serom", "dren"], "p": 2 },
+        { "id": "internare", "t": "Internare preoperatorie lungă", "a": ["internare", "spitalizare"], "p": 1.5 },
+        { "id": "hipoxie", "t": "Hipoxie tisulară", "a": ["hipoxi", "oxigen"], "p": 1 },
+        { "id": "staph", "t": "Colonizare nazală cu S. aureus", "a": ["staphylococcus", "stafilococ", "aureus", "colonizar", "mrsa"], "p": 1 },
+        { "id": "radere", "t": "Raderea pielii cu lama în ziua dinainte", "a": ["rader", "ras", "lama", "brici"], "p": 0.4, "gem": true }
+      ]
+    },
+    {
+      "id": "hemoperitoneu-femeie",
+      "pacient": "Femeie, 29 de ani, cu durere abdominală bruscă, hipotensiune și lichid liber la ecografie",
+      "intrebare": "Numește o cauză de hemoperitoneu netraumatic la femeia tânără.",
+      "sursa": "Lawrence · Abdomenul acut · Cauze ginecologice",
+      "raspunsuri": [
+        { "id": "ectopica", "t": "Sarcină ectopică ruptă", "a": ["ectopic", "extrauterin", "sarcina"], "p": 60 },
+        { "id": "chist-hemoragic", "t": "Chist ovarian hemoragic rupt (corp galben)", "a": ["chist", "corp galben", "corpului galben", "ovar", "luteal"], "p": 25 },
+        { "id": "endometriom", "t": "Endometriom rupt", "a": ["endometri"], "p": 3 },
+        { "id": "adenom-hepatic", "t": "Adenom hepatic rupt (contraceptive)", "a": ["adenom hepatic", "adenom"], "p": 3 },
+        { "id": "splina", "t": "Ruptură splenică spontană (mononucleoză)", "a": ["splin", "splen", "mononucleoz"], "p": 2 },
+        { "id": "torsiune", "t": "Torsiune de ovar cu hemoragie", "a": ["torsiun"], "p": 1.5 },
+        { "id": "hellp", "t": "Ruptură hepatică în HELLP / preeclampsie", "a": ["hellp", "preeclampsi", "eclampsi"], "p": 1 },
+        { "id": "anticoagulante", "t": "Hemoragie sub anticoagulante", "a": ["anticoagul"], "p": 1 },
+        { "id": "anevrism-splenic", "t": "Anevrism de arteră splenică rupt (sarcină)", "a": ["anevrism"], "p": 0.6, "gem": true },
+        { "id": "ruptura-uterina", "t": "Ruptură uterină", "a": ["ruptura uterin", "uter"], "p": 0.5 },
+        { "id": "hcc", "t": "Tumoră hepatică ruptă", "a": ["hepatocarcinom", "tumora hepatic", "hcc"], "p": 0.3 },
+        { "id": "coriocarcinom", "t": "Coriocarcinom / boală trofoblastică", "a": ["coriocarcinom", "trofoblast", "mola"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "tumori-men",
+      "pacient": "Femeie, 36 de ani, cu hipercalcemie și un frate operat de feocromocitom",
+      "intrebare": "Numește o tumoră sau o leziune din sindroamele MEN.",
+      "sursa": "Lawrence · Glandele endocrine · Neoplaziile endocrine multiple",
+      "raspunsuri": [
+        { "id": "hiperparatiroidism", "t": "Hiperparatiroidism (hiperplazie paratiroidiană)", "a": ["hiperparatiroid", "paratiroid"], "p": 30 },
+        { "id": "carcinom-medular", "t": "Carcinom medular tiroidian", "a": ["medular", "carcinom medular", "calcitonin"], "p": 20 },
+        { "id": "feocromocitom", "t": "Feocromocitom", "a": ["feocromocitom"], "p": 18 },
+        { "id": "gastrinom", "t": "Gastrinom", "a": ["gastrinom", "zollinger"], "p": 8 },
+        { "id": "adenom-hipofizar", "t": "Adenom hipofizar (prolactinom)", "a": ["hipofiz", "prolactinom", "adenom hipofizar", "pituitar"], "p": 10 },
+        { "id": "insulinom", "t": "Insulinom", "a": ["insulinom"], "p": 5 },
+        { "id": "tne-pancreas", "t": "Alte tumori neuroendocrine pancreatice", "a": ["neuroendocrin", "pancrea", "vipom", "glucagonom"], "p": 3 },
+        { "id": "neurinoame", "t": "Neurinoame mucosale (MEN2B)", "a": ["neurinoam", "neurom", "mucos"], "p": 2 },
+        { "id": "marfanoid", "t": "Habitus marfanoid (MEN2B)", "a": ["marfanoid", "marfan"], "p": 1 },
+        { "id": "carcinoid", "t": "Tumori carcinoide (timus, bronhii)", "a": ["carcinoid", "timus"], "p": 1 },
+        { "id": "corticosuprarenala", "t": "Adenom corticosuprarenal (MEN1)", "a": ["corticosuprarenal", "adenom suprarenal", "suprarenal"], "p": 0.8 },
+        { "id": "lichen-amiloid", "t": "Lichen amiloid cutanat (MEN2A)", "a": ["lichen", "amiloid"], "p": 0.3, "gem": true },
+        { "id": "lipoame", "t": "Lipoame / angiofibroame faciale (MEN1)", "a": ["lipom", "angiofibrom", "colagenom"], "p": 0.3 },
+        { "id": "hirschsprung", "t": "Boala Hirschsprung (MEN2A)", "a": ["hirschsprung"], "p": 0.2 },
+        { "id": "ganglioneuromatoza", "t": "Ganglioneuromatoză intestinală (MEN2B)", "a": ["ganglioneuromatoz", "ganglioneurom"], "p": 0.3 }
+      ]
+    },
+    {
+      "id": "cauze-colita",
+      "pacient": "Bărbat, 71 de ani, cu diaree sanguinolentă și durere în flancul stâng",
+      "intrebare": "Numește o cauză de colită.",
+      "sursa": "Lawrence · Colonul",
+      "raspunsuri": [
+        { "id": "rcuh", "t": "Rectocolită ulcero-hemoragică", "a": ["rectocolit", "rcuh", "colita ulcer"], "p": 25 },
+        { "id": "crohn", "t": "Boala Crohn", "a": ["crohn"], "p": 15 },
+        { "id": "clostridium", "t": "Colită cu Clostridioides difficile (pseudomembranoasă)", "a": ["clostridi", "difficile", "pseudomembran"], "p": 18 },
+        { "id": "ischemica", "t": "Colită ischemică", "a": ["ischemi"], "p": 15 },
+        { "id": "infectioasa", "t": "Colită infecțioasă (Shigella, Salmonella, Campylobacter, E. coli)", "a": ["infecti", "shigell", "salmonel", "campylobacter", "coli", "bacterian", "dizenteri"], "p": 12 },
+        { "id": "radica", "t": "Colită radică", "a": ["radic", "iradier"], "p": 3 },
+        { "id": "microscopica", "t": "Colită microscopică (colagenă, limfocitară)", "a": ["microscopic", "colagen", "limfocitar"], "p": 3 },
+        { "id": "amibiana", "t": "Colită amibiană", "a": ["amib", "entamoeba"], "p": 2 },
+        { "id": "cmv", "t": "Colită cu CMV", "a": ["cmv", "citomegalovirus"], "p": 1.5 },
+        { "id": "medicamentoasa", "t": "Colită medicamentoasă (AINS, chimioterapie)", "a": ["medicament", "ains", "chimioterapi", "ipilimumab", "imunoterapi"], "p": 1.5 },
+        { "id": "neutropenica", "t": "Colită neutropenică (tiflită)", "a": ["neutropen", "tiflit"], "p": 1 },
+        { "id": "diversie", "t": "Colită de diversie", "a": ["diversi", "excludere"], "p": 0.4, "gem": true },
+        { "id": "behcet", "t": "Boala Behçet", "a": ["behcet"], "p": 0.3 },
+        { "id": "eozinofilica", "t": "Colită eozinofilică", "a": ["eozinofil"], "p": 0.2 }
+      ]
+    },
+    {
+      "id": "intestin-scurt",
+      "pacient": "Femeie, 52 de ani, cu 80 cm de intestin subțire rămas și diaree severă",
+      "intrebare": "Numește o cauză de sindrom de intestin scurt la adult.",
+      "sursa": "Lawrence · Intestinul subțire · Sindromul de intestin scurt",
+      "raspunsuri": [
+        { "id": "ischemie", "t": "Ischemie mezenterică (rezecție extinsă)", "a": ["ischemi", "infarct", "mezenteric", "tromboza", "embolie"], "p": 40 },
+        { "id": "crohn", "t": "Boala Crohn (rezecții repetate)", "a": ["crohn"], "p": 25 },
+        { "id": "volvulus", "t": "Volvulus de intestin subțire", "a": ["volvulus"], "p": 8 },
+        { "id": "traumatism", "t": "Traumatism abdominal", "a": ["traumat"], "p": 6 },
+        { "id": "enterita-radica", "t": "Enterită radică", "a": ["radic", "iradier", "radioterapi"], "p": 5 },
+        { "id": "tumori", "t": "Tumori (rezecții oncologice, desmoid)", "a": ["tumor", "cancer", "neoplas", "desmoid", "sarcom"], "p": 5 },
+        { "id": "hernie-strangulata", "t": "Hernie strangulată / ocluzie cu necroză", "a": ["hernie", "strangul", "ocluzi"], "p": 4 },
+        { "id": "bypass", "t": "Chirurgie bariatrică / bypass jejuno-ileal", "a": ["bariatric", "bypass", "jejunoileal"], "p": 2 },
+        { "id": "fistule", "t": "Fistule enterocutanate multiple", "a": ["fistul"], "p": 2 },
+        { "id": "complicatii-postop", "t": "Complicații postoperatorii (rezecții repetate)", "a": ["postoperator", "reinterventi", "aderent"], "p": 2 },
+        { "id": "nec", "t": "Enterocolită ulceronecrotică (la nou-născut)", "a": ["enterocolita necroz", "ulceronecrotic", "nec"], "p": 0.5 },
+        { "id": "gastroschizis", "t": "Gastroschizis / atrezie intestinală (congenital)", "a": ["gastroschiz", "atrezi", "congenital"], "p": 0.4, "gem": true },
+        { "id": "malrotatie", "t": "Malrotație cu volvulus de intestin mediu", "a": ["malrotati"], "p": 0.4 }
+      ]
+    },
+    {
+      "id": "stenoza-pilorica",
+      "pacient": "Bărbat, 58 de ani, care varsă alimente mâncate cu o zi înainte",
+      "intrebare": "Numește o cauză de obstrucție la evacuarea gastrică.",
+      "sursa": "Lawrence · Stomacul și duodenul · Obstrucția pilorică",
+      "raspunsuri": [
+        { "id": "ulcer", "t": "Ulcer peptic cronic (piloric, duodenal)", "a": ["ulcer", "ulcer duodenal", "ulcer piloric", "stenoza ulceroas", "peptic"], "p": 40 },
+        { "id": "cancer-gastric", "t": "Cancer gastric antral", "a": ["cancer", "neoplas", "tumor", "adenocarcinom", "limfom"], "p": 30 },
+        { "id": "cancer-pancreas", "t": "Cancer de cap de pancreas / duoden", "a": ["pancrea", "cancer duodenal", "tumora duodenal", "ampulom"], "p": 10 },
+        { "id": "stenoza-hipertrofica", "t": "Stenoză hipertrofică de pilor (la sugar)", "a": ["hipertrofic", "sugar"], "p": 6 },
+        { "id": "pseudochist", "t": "Pseudochist pancreatic / pancreatită cronică", "a": ["pseudochist", "pancreatit"], "p": 3 },
+        { "id": "caustic", "t": "Stenoză caustică", "a": ["caustic"], "p": 2 },
+        { "id": "bezoar", "t": "Bezoar", "a": ["bezoar"], "p": 2 },
+        { "id": "crohn", "t": "Boala Crohn gastroduodenală", "a": ["crohn"], "p": 1 },
+        { "id": "polip", "t": "Polip antral prolabat", "a": ["polip"], "p": 1 },
+        { "id": "bouveret", "t": "Sindrom Bouveret (calcul în bulbul duodenal)", "a": ["bouveret", "calcul"], "p": 0.6 },
+        { "id": "sma", "t": "Sindromul arterei mezenterice superioare (Wilkie)", "a": ["mezenteric", "wilkie", "artera mezenteric"], "p": 0.8 },
+        { "id": "pancreas-inelar", "t": "Pancreas inelar", "a": ["inelar", "annular"], "p": 0.4, "gem": true },
+        { "id": "gastropareza", "t": "Gastropareză (funcțională)", "a": ["gastroparez", "diabet"], "p": 0.5 },
+        { "id": "volvulus-gastric", "t": "Volvulus gastric", "a": ["volvulus"], "p": 0.3 }
+      ]
+    },
+    {
+      "id": "oligurie-postop",
+      "pacient": "Bărbat, 74 de ani, cu 15 ml/h de urină în noaptea de după operație",
+      "intrebare": "Numește o cauză de oligurie postoperatorie.",
+      "sursa": "Lawrence · Îngrijirea postoperatorie",
+      "raspunsuri": [
+        { "id": "hipovolemie", "t": "Hipovolemie (aport insuficient, pierderi)", "a": ["hipovolem", "deshidrat", "aport", "pierderi", "volemi"], "p": 35 },
+        { "id": "sonda", "t": "Sondă urinară obstruată / cudată", "a": ["sonda", "cateter", "obstruat", "cudat"], "p": 15 },
+        { "id": "hemoragie", "t": "Hemoragie postoperatorie", "a": ["hemoragi", "sangerare"], "p": 12 },
+        { "id": "retentie", "t": "Retenție urinară (glob vezical)", "a": ["retenti", "glob vezical", "prostat"], "p": 8 },
+        { "id": "nta", "t": "Necroză tubulară acută", "a": ["necroza tubular", "nta", "tubular", "insuficienta renal", "ira"], "p": 8 },
+        { "id": "nefrotoxice", "t": "Nefrotoxice (aminoglicozide, contrast, AINS)", "a": ["nefrotox", "aminoglicozid", "gentamicin", "contrast", "ains", "vancomicin"], "p": 6 },
+        { "id": "sepsis", "t": "Sepsis", "a": ["sepsis", "septic"], "p": 5 },
+        { "id": "insuficienta-cardiaca", "t": "Insuficiență cardiacă / infarct", "a": ["insuficienta cardiac", "cardiogen", "infarct"], "p": 4 },
+        { "id": "siadh", "t": "Răspuns la stres / SIADH", "a": ["siadh", "adh", "stres"], "p": 2 },
+        { "id": "compartiment", "t": "Sindrom de compartiment abdominal", "a": ["compartiment", "presiune intraabdominal"], "p": 1.5 },
+        { "id": "rabdomioliza", "t": "Rabdomioliză", "a": ["rabdomioliz", "mioglobin"], "p": 1 },
+        { "id": "ureter", "t": "Ligatură / leziune accidentală de ureter (bilateral)", "a": ["ureter", "ligatur"], "p": 0.5, "gem": true },
+        { "id": "hipotensiune", "t": "Hipotensiune (anestezie peridurală, medicamente)", "a": ["hipotensiun", "peridural", "antihipertensiv"], "p": 3 },
+        { "id": "embolie", "t": "Embolie / tromboză de arteră renală", "a": ["artera renal", "embolie", "tromboz"], "p": 0.3 }
+      ]
     }
   ]
 }

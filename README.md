@@ -14,6 +14,7 @@ Conținutul cazurilor e luat din Lawrence, Chirurgie (partea 1); fiecare caz are
 După ideea din krillion.io: în fiecare salon e o întrebare deschisă cu multe răspunsuri corecte (de ex. „Numește o cauză de pancreatită acută”). Orice răspuns corect e bun, dar unul rar valorează mai mult: Comun 10 · Mediu 30 · Rar 60 · Foarte rar 100, iar răspunsul-bijuterie (💎 Rarisim) 150. Ai 3 încercări și 30 de secunde pentru fiecare; după 3 greșeli pacientul intră în asistolie. După răspuns vezi toată lista, de la cel mai comun la cel mai rar.
 
 - Întrebările sunt în `src/date/intrebari.json`: fiecare răspuns are `p` (procentul estimat de jucători care l-ar da), sinonime în `a`, iar unul are `gem: true`. `capcane` sunt răspunsuri greșite des întâlnite, cu explicația afișată jucătorului.
+- Întrebările se iau la rând, câte 5 pe zi, începând cu 29.11.2026; când se termină lista, o ia de la capăt. Pentru o zi nouă adaugi 5 întrebări la finalul fișierului.
 - Regulile sunt în `src/lib/rar.ts`, jocul în `src/components/JocRar.tsx`.
 - Procentele sunt estimate de noi. Ca raritatea să vină din răspunsurile reale ale jucătorilor, e nevoie de un server care să le numere.
 

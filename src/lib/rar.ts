@@ -70,11 +70,15 @@ export function procent(p: number): string {
   return `${p.toLocaleString("ro-RO")}%`;
 }
 
+// Întrebările se iau la rând, câte 5 pe zi, începând cu 29.11.2026 (primul
+// set din fișier). Când se termină lista, o ia de la capăt.
+const PRIMA_ZI = Date.UTC(2026, 10, 29) / 86_400_000;
+
 export function intrebarileZilei(zi: string): Intrebare[] {
   const [an, luna, data] = zi.split("-").map(Number);
-  const nrZi = Math.floor(Date.UTC(an, luna - 1, data) / 86_400_000);
+  const nrZi = Math.floor(Date.UTC(an, luna - 1, data) / 86_400_000) - PRIMA_ZI;
   const zile = Math.max(1, Math.floor(INTREBARI.length / SALOANE));
-  const start = (nrZi % zile) * SALOANE;
+  const start = (((nrZi % zile) + zile) % zile) * SALOANE;
   return INTREBARI.slice(start, start + SALOANE);
 }
 

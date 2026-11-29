@@ -133,6 +133,60 @@
   background: #d65c54;
 }
 
+/* Pe ecranele late, scena (holul, salonul) umple tot ecranul și restul
+   plutește deasupra, fără cutie în jurul jocului. Pe telefon rămâne coloana. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .rr-coloana {
+    position: relative;
+    min-height: 100vh;
+    max-width: 620px;
+  }
+  .rr-coloana > :not(.rr-ecran) {
+    position: relative;
+    z-index: 1;
+  }
+  .rr-ecran {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    box-shadow: none;
+  }
+  .rr-ecran canvas {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  /* linii fine de monitor vechi, umbră spre margini, mai întunecat sus și jos
+     ca să se citească titlul și cardul */
+  .rr-ecran::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse 75% 70% at 50% 42%, transparent 55%, rgba(8, 10, 14, 0.55) 100%),
+      linear-gradient(180deg, rgba(10, 12, 16, 0.78) 0%, rgba(10, 12, 16, 0.45) 12%, transparent 24%, transparent 58%, rgba(10, 12, 16, 0.7) 100%);
+  }
+  .rr-colturi {
+    z-index: 2;
+    padding: 18px 22px;
+    font-size: 14px;
+  }
+  .rr-cap {
+    margin-top: 20px;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  }
+  /* cardul coboară în partea de jos a ecranului */
+  .rr-cap + .rr-ecran + * {
+    margin-top: auto;
+  }
+  .rr-panou {
+    background: rgba(244, 241, 230, 0.95);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rr-garda *, .rr-garda *::before, .rr-garda *::after { animation-duration: 1ms !important; }
 }

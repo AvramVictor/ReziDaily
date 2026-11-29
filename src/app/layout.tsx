@@ -6,10 +6,17 @@ export const metadata: Metadata = {
   title: "Rarisim · tura de gardă",
   description: "Joc zilnic cu cazuri clinice pentru rezidențiat.",
   robots: { index: false, follow: false },
+  // adăugat pe ecranul de start, se deschide ca o aplicație, pe tot ecranul
+  appleWebApp: { capable: true, title: "Rarisim", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#101216",
+  width: "device-width",
+  initialScale: 1,
+  // scena intră și sub notch și sub bara de jos; marginile se păstrează cu
+  // env(safe-area-inset-*)
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,132 @@
+{
+  "intrebari": [
+    {
+      "id": "ocluzie-is",
+      "pacient": "Bărbat, 66 de ani, cu vărsături și abdomen destins",
+      "intrebare": "Numește o cauză de ocluzie de intestin subțire.",
+      "sursa": "Lawrence · Intestinul subțire · Ocluzia intestinală",
+      "raspunsuri": [
+        { "id": "aderente", "t": "Aderențe (bride) postoperatorii", "a": ["aderent", "bride", "brida"], "p": 55 },
+        { "id": "hernie", "t": "Hernie încarcerată (inghinală, ombilicală, incizională)", "a": ["hernie", "hernia", "eventratie", "hernie inghinal", "hernie ombilical", "hernie incizional"], "p": 20 },
+        { "id": "tumora", "t": "Tumoră (metastaze, limfom, adenocarcinom)", "a": ["tumor", "neoplas", "cancer", "metastaz", "carcinomatoz", "limfom", "adenocarcinom", "carcinoid", "gist"], "p": 8 },
+        { "id": "crohn", "t": "Boala Crohn (stenoză)", "a": ["crohn", "stenoza inflamator"], "p": 4 },
+        { "id": "invaginatie", "t": "Invaginație", "a": ["invaginati", "intussusceptie"], "p": 3 },
+        { "id": "volvulus-is", "t": "Volvulus de intestin subțire", "a": ["volvulus", "volvus"], "p": 2 },
+        { "id": "ileus-biliar", "t": "Ileus biliar", "a": ["ileus biliar", "calcul biliar", "bouveret"], "p": 2, "gem": true },
+        { "id": "enterita-radica", "t": "Enterită radică (stenoză după iradiere)", "a": ["enterit radic", "radic", "iradier", "radioterapie"], "p": 1 },
+        { "id": "hernie-interna", "t": "Hernie internă", "a": ["hernie intern", "hernie transmezenteric", "petersen"], "p": 1 },
+        { "id": "hernie-obturatorie", "t": "Hernie obturatorie", "a": ["obturator"], "p": 0.8 },
+        { "id": "bezoar", "t": "Bezoar / corp străin", "a": ["bezoar", "corp strain", "fitobezoar", "tricobezoar"], "p": 0.8 },
+        { "id": "meckel", "t": "Diverticul Meckel", "a": ["meckel"], "p": 0.7 },
+        { "id": "hematom-intramural", "t": "Hematom intramural (anticoagulante, traumatism)", "a": ["hematom intramural", "hematom"], "p": 0.3 },
+        { "id": "endometrioza", "t": "Endometrioză intestinală", "a": ["endometrioz"], "p": 0.3 },
+        { "id": "ascaridioza", "t": "Ghem de ascarizi", "a": ["ascari", "ascaridioz", "parazit", "viermi"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["volvulus de sigmoid", "volvulus sigmoid"], "de": "Volvulusul de sigmoid e ocluzie de colon, nu de intestin subțire." },
+        { "a": ["ogilvie", "pseudo ocluzi", "pseudoocluzi"], "de": "Ogilvie e pseudo-ocluzie de colon, fără obstacol mecanic." },
+        { "a": ["ileus paralitic", "ileus dinamic", "ileus adinamic"], "de": "Ileusul paralitic nu are obstacol: e o cauză funcțională, nu ocluzie mecanică." }
+      ]
+    },
+    {
+      "id": "cauze-pancreatita",
+      "pacient": "Femeie, 47 de ani, cu durere epigastrică în bară și lipază de 12 ori peste normal",
+      "intrebare": "Numește o cauză de pancreatită acută.",
+      "sursa": "Lawrence · Pancreasul · Pancreatita acută",
+      "raspunsuri": [
+        { "id": "litiaza", "t": "Litiază biliară", "a": ["litiaz", "biliar", "calcul", "colecist", "coledocolitiaz"], "p": 48 },
+        { "id": "alcool", "t": "Alcool", "a": ["alcool", "etanol", "etilism", "etilic"], "p": 32 },
+        { "id": "hipertrigliceridemie", "t": "Hipertrigliceridemie", "a": ["hipertriglicerid", "triglicerid", "dislipidemi", "hiperlipidemi"], "p": 6 },
+        { "id": "ercp", "t": "După ERCP", "a": ["ercp", "colangiopancreatografi", "post ercp"], "p": 5 },
+        { "id": "medicamente", "t": "Medicamente (azatioprină, valproat, estrogeni, diuretice tiazidice)", "a": ["medicament", "azatioprin", "valproat", "estrogen", "tiazid", "furosemid", "didanozin", "pentamidin", "tetraciclin", "iatrogen"], "p": 2 },
+        { "id": "hipercalcemie", "t": "Hipercalcemie (hiperparatiroidism)", "a": ["hipercalcemi", "hiperparatiroid", "calciu"], "p": 2 },
+        { "id": "traumatism", "t": "Traumatism abdominal", "a": ["traumatism", "trauma", "contuzie"], "p": 1 },
+        { "id": "tumora", "t": "Tumoră pancreatică sau ampulară", "a": ["tumor", "neoplas", "cancer", "ampulom", "ipmn"], "p": 1 },
+        { "id": "postoperator", "t": "Postoperator (chirurgie abdominală, bypass cardiopulmonar)", "a": ["postoperator", "bypass", "chirurgie", "ischemi", "hipoperfuzi"], "p": 0.8 },
+        { "id": "divisum", "t": "Pancreas divisum", "a": ["divisum"], "p": 0.8 },
+        { "id": "autoimuna", "t": "Pancreatită autoimună", "a": ["autoimun", "igg4"], "p": 0.6 },
+        { "id": "infectii", "t": "Infecții (oreion, coxsackie, CMV)", "a": ["oreion", "urlian", "parotidit", "coxsackie", "cmv", "viral", "infecti", "micoplasm"], "p": 0.6 },
+        { "id": "genetic", "t": "Mutații genetice / fibroză chistică", "a": ["fibroza chistic", "mucoviscidoz", "prss1", "spink", "cftr", "ereditar", "genetic"], "p": 0.4 },
+        { "id": "scorpion", "t": "Înțepătură de scorpion", "a": ["scorpion"], "p": 0.3, "gem": true },
+        { "id": "hipotermie", "t": "Hipotermie", "a": ["hipotermi"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["diabet"], "de": "Diabetul poate fi o consecință a pancreatitei, nu o cauză." },
+        { "a": ["fumat", "tutun"], "de": "Fumatul e factor de risc pentru pancreatita cronică și cancerul pancreatic, nu o cauză de pancreatită acută." }
+      ]
+    },
+    {
+      "id": "semne-apendicita",
+      "pacient": "Băiat, 17 ani, cu durere periombilicală care a coborât în fosa iliacă dreaptă",
+      "intrebare": "Numește un semn clinic de apendicită acută.",
+      "sursa": "Lawrence · Apendicele · Apendicita acută",
+      "raspunsuri": [
+        { "id": "mcburney", "t": "Durere în punctul McBurney", "a": ["mcburney", "mc burney", "fosa iliaca dreapta", "fid"], "p": 38 },
+        { "id": "blumberg", "t": "Semnul Blumberg (durere la decompresie bruscă)", "a": ["blumberg", "decompresi", "rebound"], "p": 22 },
+        { "id": "rovsing", "t": "Semnul Rovsing", "a": ["rovsing", "rovsig"], "p": 14 },
+        { "id": "aparare", "t": "Apărare musculară", "a": ["aparare", "contractur", "defans"], "p": 8 },
+        { "id": "psoas", "t": "Semnul psoasului", "a": ["psoas"], "p": 7 },
+        { "id": "obturator", "t": "Semnul obturatorului", "a": ["obturator"], "p": 4 },
+        { "id": "febra", "t": "Febră moderată", "a": ["febr", "subfebril"], "p": 3 },
+        { "id": "tuse", "t": "Semnul Dunphy (durere la tuse)", "a": ["dunphy", "tuse"], "p": 1, "gem": true },
+        { "id": "tuseu", "t": "Durere la tușeul rectal (pe dreapta)", "a": ["tuseu", "tuse rectal", "rectal", "douglas"], "p": 1.5 },
+        { "id": "markle", "t": "Semnul Markle (durere la căderea pe călcâie)", "a": ["markle", "calcai", "heel drop"], "p": 0.4 },
+        { "id": "hiperestezie", "t": "Hiperestezie cutanată în triunghiul Sherren", "a": ["hiperestezi", "sherren"], "p": 0.3 },
+        { "id": "aaron", "t": "Semnul Aaron (durere epigastrică la apăsare în McBurney)", "a": ["aaron"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["murphy"], "de": "Semnul Murphy e al colecistitei acute." },
+        { "a": ["cullen", "grey turner", "gray turner"], "de": "Cullen și Grey Turner sunt semne de hemoragie retroperitoneală, de exemplu în pancreatita severă." },
+        { "a": ["howship", "romberg"], "de": "Howship-Romberg e semnul herniei obturatorii, nu al apendicitei." }
+      ]
+    },
+    {
+      "id": "cauze-hds",
+      "pacient": "Bărbat, 58 de ani, cu hematemeză și melenă",
+      "intrebare": "Numește o cauză de hemoragie digestivă superioară.",
+      "sursa": "Lawrence · Stomacul și duodenul · Hemoragia digestivă superioară",
+      "raspunsuri": [
+        { "id": "ulcer", "t": "Ulcer peptic (duodenal sau gastric)", "a": ["ulcer", "ulcer duodenal", "ulcer gastric", "boala ulceroas"], "p": 46 },
+        { "id": "varice", "t": "Varice esofagiene sau gastrice", "a": ["varice", "hipertensiune portal", "ciroz"], "p": 24 },
+        { "id": "mallory", "t": "Sindrom Mallory-Weiss", "a": ["mallory", "weiss"], "p": 8 },
+        { "id": "gastrita", "t": "Gastrită erozivă / ulcer de stres", "a": ["gastrit", "eroziun", "ulcer de stres", "stres", "ains", "aspirin"], "p": 8 },
+        { "id": "esofagita", "t": "Esofagită", "a": ["esofagit", "reflux"], "p": 3 },
+        { "id": "cancer", "t": "Cancer gastric sau esofagian", "a": ["cancer", "neoplas", "tumor", "carcinom", "limfom", "gist"], "p": 3 },
+        { "id": "dieulafoy", "t": "Leziune Dieulafoy", "a": ["dieulafoy"], "p": 1.5 },
+        { "id": "angiodisplazie", "t": "Angiodisplazie / ectazie vasculară antrală (stomac „pepene”)", "a": ["angiodisplazi", "ectazi", "pepene", "watermelon", "gave", "malformati vascular"], "p": 0.6 },
+        { "id": "cameron", "t": "Ulcer Cameron (în hernia hiatală)", "a": ["cameron", "hernie hiatal"], "p": 0.4 },
+        { "id": "fistula-aorto", "t": "Fistulă aorto-enterică", "a": ["fistula aorto", "aortoenteric", "aorto duodenal", "aortoduodenal", "fistula aort"], "p": 0.4, "gem": true },
+        { "id": "hemobilie", "t": "Hemobilie", "a": ["hemobili"], "p": 0.3 },
+        { "id": "hemosuccus", "t": "Hemosuccus pancreaticus", "a": ["hemosuccus", "wirsungorag"], "p": 0.1 }
+      ],
+      "capcane": [
+        { "a": ["hemoroiz", "diverticul", "diverticuloz", "meckel", "fisura anal"], "de": "E o cauză de hemoragie digestivă inferioară (sub ligamentul Treitz)." }
+      ]
+    },
+    {
+      "id": "icter-obstructiv",
+      "pacient": "Femeie, 71 de ani, cu icter, urină închisă la culoare și scaune decolorate",
+      "intrebare": "Numește o cauză de icter obstructiv.",
+      "sursa": "Lawrence · Căile biliare · Icterul obstructiv",
+      "raspunsuri": [
+        { "id": "coledocolitiaza", "t": "Coledocolitiază", "a": ["coledocolitiaz", "calcul", "litiaz", "piatra"], "p": 45 },
+        { "id": "pancreas", "t": "Cancer de cap de pancreas", "a": ["pancrea", "cap de pancreas"], "p": 25 },
+        { "id": "colangiocarcinom", "t": "Colangiocarcinom (tumoră Klatskin)", "a": ["colangiocarcinom", "klatskin", "cancer de cai biliare", "cancer biliar"], "p": 7 },
+        { "id": "stenoza", "t": "Stenoză biliară postoperatorie (după colecistectomie)", "a": ["stenoza", "strictur", "leziune biliar", "iatrogen", "postoperator"], "p": 4 },
+        { "id": "ampulom", "t": "Ampulom vaterian", "a": ["ampulom", "ampul", "vater", "papil"], "p": 3 },
+        { "id": "csp", "t": "Colangită sclerozantă primitivă", "a": ["sclerozant", "csp", "psc"], "p": 3 },
+        { "id": "pancreatita-cronica", "t": "Pancreatită cronică", "a": ["pancreatit", "pseudochist"], "p": 3 },
+        { "id": "vezicula", "t": "Cancer de veziculă biliară", "a": ["cancer de vezicul", "cancer vezicul", "neoplasm de vezicul"], "p": 2 },
+        { "id": "mirizzi", "t": "Sindrom Mirizzi", "a": ["mirizzi"], "p": 2 },
+        { "id": "metastaze", "t": "Adenopatii / metastaze în hilul hepatic", "a": ["adenopati", "metastaz", "ganglion", "limfom"], "p": 1 },
+        { "id": "chist-coledoc", "t": "Chist de coledoc", "a": ["chist de coledoc", "chist coledocian", "caroli"], "p": 0.8 },
+        { "id": "hidatic", "t": "Chist hidatic rupt în căile biliare", "a": ["hidatic", "echinococ", "hidatidoz"], "p": 0.6, "gem": true },
+        { "id": "ascaris", "t": "Ascaridioză biliară", "a": ["ascari", "parazit", "fasciol"], "p": 0.3 },
+        { "id": "hemobilie", "t": "Hemobilie (cheaguri în coledoc)", "a": ["hemobili", "cheag"], "p": 0.2 }
+      ],
+      "capcane": [
+        { "a": ["gilbert", "hemoliz", "hepatit", "crigler"], "de": "Dă icter, dar nu obstructiv (prehepatic sau hepatocelular)." }
+      ]
+    }
+  ]
+}

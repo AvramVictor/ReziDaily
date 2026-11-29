@@ -27,16 +27,17 @@ export const INCERCARI = 3;
 export const SECUNDE = 30;
 export { ziuaDeAzi };
 
-export type Treapta = { nume: string; puncte: number; emoji: string; culoare: string };
+// `nivel`: 0 Comun … 4 Rarisim; alege animația și sunetul.
+export type Treapta = { nivel: 0 | 1 | 2 | 3 | 4; nume: string; puncte: number; emoji: string; culoare: string };
 
 // Treptele de raritate. „Rarisim” e răspunsul-bijuterie al întrebării:
 // rar, dar pe care chiar îl pot da câțiva dintre voi.
 export function treapta(r: Raspuns): Treapta {
-  if (r.gem) return { nume: "Rarisim", puncte: 150, emoji: "💎", culoare: "#8a3ffc" };
-  if (r.p < 1) return { nume: "Foarte rar", puncte: 100, emoji: "🟪", culoare: "#6b46c1" };
-  if (r.p < 5) return { nume: "Rar", puncte: 60, emoji: "🟨", culoare: "#b7791f" };
-  if (r.p < 20) return { nume: "Mediu", puncte: 30, emoji: "🟩", culoare: "#1e7a4c" };
-  return { nume: "Comun", puncte: 10, emoji: "🟦", culoare: "#2b6cb0" };
+  if (r.gem) return { nivel: 4, nume: "Rarisim", puncte: 150, emoji: "💎", culoare: "#8a3ffc" };
+  if (r.p < 1) return { nivel: 3, nume: "Foarte rar", puncte: 100, emoji: "🟪", culoare: "#6b46c1" };
+  if (r.p < 5) return { nivel: 2, nume: "Rar", puncte: 60, emoji: "🟨", culoare: "#b7791f" };
+  if (r.p < 20) return { nivel: 1, nume: "Mediu", puncte: 30, emoji: "🟩", culoare: "#1e7a4c" };
+  return { nivel: 0, nume: "Comun", puncte: 10, emoji: "🟦", culoare: "#2b6cb0" };
 }
 
 export type Verdict =

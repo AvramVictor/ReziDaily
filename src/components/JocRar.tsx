@@ -14,6 +14,7 @@ import {
   verifica,
   ziuaDeAzi,
   type Intrebare,
+  type Treapta,
 } from "@/lib/rar";
 import {
   I,
@@ -31,6 +32,7 @@ import {
   type StareUsa,
 } from "./pixel";
 import { pornesteAudio, sunete } from "./sunete";
+import { Dezvaluire } from "./Dezvaluire";
 import "./rarisim.css";
 
 const font = fontText.style.fontFamily;
@@ -95,6 +97,15 @@ export function JocRar() {
   const canta = (f: () => void) => {
     if (sunet) f();
   };
+  // animația de raritate, cât timp e pe ecran
+  const [dezvaluire, setDezvaluire] = useState<{ treapta: Treapta; raspuns: string } | null>(null);
+  const [tremur, setTremur] = useState(false);
+  useEffect(() => {
+    if (!tremur) return;
+    const id = window.setTimeout(() => setTremur(false), 400);
+    return () => window.clearTimeout(id);
+  }, [tremur]);
+  const inchideDezvaluire = useCallback(() => setDezvaluire(null), []);
   const zCam = useRef(stare.curent === 0 && !stare.pornit ? 0 : zCameraPentru(stare.curent));
 
   useEffect(() => {
@@ -204,7 +215,10 @@ export function JocRar() {
     if (!q || !sl || sl.raspuns !== null) return "gresit";
     const v = text ? verifica(q, text) : ({ tip: "gresit" } as const);
     if (v.tip === "corect") {
-      canta(sunete.corect);
+      const tr = treapta(v.raspuns);
+      canta([sunete.comun, sunete.mediu, sunete.rar, sunete.foarteRar, sunete.rarisim][tr.nivel]);
+      setDezvaluire({ treapta: tr, raspuns: v.raspuns.t });
+      if (tr.nivel >= 3) window.setTimeout(() => setTremur(true), tr.nivel === 4 ? 300 : 150);
       actualizeazaSalon((x) => ({ ...x, raspuns: v.raspuns.id }));
       return "corect";
     }
@@ -299,7 +313,10 @@ export function JocRar() {
   const nrSalon = idx + 1;
 
   return (
-    <div className="rr-garda flex flex-1 flex-col bg-[#101216] text-zinc-100">
+    <div
+      className={`rr-garda flex flex-1 flex-col bg-[#101216] text-zinc-100 ${tremur ? "dz-tremur" : ""}`}
+    >
+      {dezvaluire ? <Dezvaluire treapta={dezvaluire.treapta} raspuns={dezvaluire.raspuns} onGata={inchideDezvaluire} /> : null}
       <div className="rr-coloana mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
         <header className="rr-cap flex items-center justify-between">
           <div>

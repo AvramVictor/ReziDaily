@@ -64,6 +64,41 @@ export const sunete = {
     ton(960, 0.55, 0.09, 0.06, "sine");
     ton(960, 1.1, 2.6, 0.07, "sine");
   },
+  // răspunsurile din modul „cel mai rar”: cu cât e mai rar, cu atât mai
+  // multă muzică
+  comun() {
+    ton(523, 0, 0.08, 0.05);
+    ton(659, 0.08, 0.12, 0.05);
+  },
+  mediu() {
+    ton(523, 0, 0.07);
+    ton(659, 0.07, 0.07);
+    ton(784, 0.14, 0.16);
+  },
+  // sunetul de monedă: două note scurte, a doua ținută
+  rar() {
+    ton(988, 0, 0.07, 0.07);
+    ton(1319, 0.07, 0.35, 0.07);
+    ton(1568, 0.42, 0.18, 0.05);
+  },
+  foarteRar() {
+    [523, 659, 784, 1047, 1319, 1568].forEach((f, k) => ton(f, k * 0.06, 0.08, 0.06));
+    ton(2093, 0.36, 0.4, 0.06, "triangle");
+    ton(1047, 0.36, 0.4, 0.05);
+  },
+  // fanfară pentru răspunsul-bijuterie, cu sclipiri la final
+  rarisim() {
+    ton(523, 0, 0.12, 0.07);
+    ton(523, 0.12, 0.08, 0.07);
+    ton(523, 0.2, 0.08, 0.07);
+    ton(698, 0.28, 0.5, 0.08);
+    ton(880, 0.28, 0.5, 0.05, "triangle");
+    ton(784, 0.8, 0.12, 0.07);
+    ton(880, 0.92, 0.12, 0.07);
+    ton(1047, 1.04, 0.6, 0.08);
+    ton(1319, 1.04, 0.6, 0.05, "triangle");
+    [2637, 3136, 2637, 3520, 3136, 4186].forEach((f, k) => ton(f, 1.25 + k * 0.08, 0.06, 0.025, "sine"));
+  },
   // ușa de ieșire se deschide spre tabela de scor
   usa() {
     ton(392, 0, 0.12, 0.05);

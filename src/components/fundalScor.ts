@@ -24,7 +24,7 @@ function cruce(c: Ctx, x: number, y: number, col: string, s: number) {
 }
 
 // halou cald în jurul unei surse de lumină, în trepte (fără blur)
-function halou(c: Ctx, x: number, y: number, raza: number, rgb: string, putere = 0.18) {
+export function halou(c: Ctx, x: number, y: number, raza: number, rgb: string, putere = 0.18) {
   for (let k = 4; k >= 1; k--) {
     const rr = (raza * k) / 4;
     c.fillStyle = `rgba(${rgb},${(putere * (5 - k)) / 10})`;

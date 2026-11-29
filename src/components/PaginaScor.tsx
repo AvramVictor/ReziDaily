@@ -38,7 +38,7 @@ export function PaginaScor({ rezultate, total, zi }: { rezultate: Rezultat[]; to
   };
 
   return (
-    <section className="ps">
+    <section className="ps ps-strat">
       <div className="ps-cap">
         <span className="ps-titlu">Rarisim</span>
         <span className="ps-mic">Tura din {zi.split("-").reverse().join(".")} · terminată</span>

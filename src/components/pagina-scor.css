@@ -2,9 +2,7 @@
    cyan și roz, ca un sonar. */
 
 .ps {
-  background: #090e1a;
-  position: relative;
-  z-index: 1;
+  background: rgba(9, 14, 26, 0.95);
   color: #dfe7f5;
   padding: 20px 18px 18px;
   margin: 6px;
@@ -128,3 +126,23 @@
   .ps-numar { font-size: 60px; }
   .ps-mic { text-align: right; }
 }
+
+/* fundalul: spitalul noaptea, cu ninsoare, pe tot ecranul */
+.ps-fundal {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  image-rendering: pixelated;
+  animation: ps-apare 600ms steps(4, end) both;
+}
+.ps-umbra {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 8, 14, 0.25), transparent 35%, transparent 70%, rgba(6, 8, 14, 0.45));
+}
+.ps-strat { position: relative; z-index: 1; }

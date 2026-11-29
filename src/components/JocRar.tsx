@@ -33,6 +33,7 @@ import {
 import { pornesteAudio, sunete } from "./sunete";
 import { Dezvaluire } from "./Dezvaluire";
 import { PaginaScor } from "./PaginaScor";
+import { FundalScor } from "./FundalScor";
 import "./rarisim.css";
 
 const font = fontText.style.fontFamily;
@@ -288,6 +289,12 @@ export function JocRar() {
       className={`rr-garda flex flex-1 flex-col bg-[#101216] text-zinc-100 ${tremur ? "dz-tremur" : ""}`}
     >
       {dezvaluire ? <Dezvaluire treapta={dezvaluire.treapta} raspuns={dezvaluire.raspuns} onGata={inchideDezvaluire} /> : null}
+      {faza === "final" ? (
+        <>
+          <FundalScor />
+          <div className="ps-umbra" />
+        </>
+      ) : null}
       <div className="rr-coloana mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
         <header className={`rr-cap flex items-center justify-between ${faza === "final" ? "hidden" : ""}`}>
           <div>

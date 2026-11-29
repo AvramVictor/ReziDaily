@@ -66,8 +66,7 @@
   padding-bottom: 6px;
 }
 
-.ps-curba,
-.ps-jurnal {
+.ps-curba {
   display: block;
   width: 100%;
   height: auto;
@@ -98,19 +97,6 @@
   content: "";
   flex: 1;
   border-top: 1px dashed #25324a;
-}
-
-.ps-scufundare {
-  transform-box: view-box;
-  animation: ps-coboara 700ms steps(10, end) both;
-}
-@keyframes ps-coboara {
-  from { opacity: 0; transform: translateY(-14px); }
-  to { opacity: 1; transform: none; }
-}
-.ps-stralucire { animation: ps-clipeste 900ms steps(2, end) 1500ms infinite alternate; }
-@keyframes ps-clipeste {
-  to { fill: #ffffff; }
 }
 
 .ps-lista { display: flex; flex-direction: column; }

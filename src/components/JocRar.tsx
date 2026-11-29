@@ -33,6 +33,7 @@ import {
 } from "./pixel";
 import { pornesteAudio, sunete } from "./sunete";
 import { Dezvaluire } from "./Dezvaluire";
+import { PaginaScor } from "./PaginaScor";
 import "./rarisim.css";
 
 const font = fontText.style.fontFamily;
@@ -411,7 +412,13 @@ export function JocRar() {
           />
         ) : null}
 
-        {faza === "final" ? <FinalRar intrebari={intrebari} saloane={stare.saloane} total={total} zi={zi} /> : null}
+        {faza === "final" ? (
+          <PaginaScor
+            rezultate={intrebari.map((q, k) => ({ intrebare: q, raspuns: raspunsGasit(q, stare.saloane[k]) }))}
+            total={total}
+            zi={zi}
+          />
+        ) : null}
 
         <div className="flex items-center justify-center gap-4 text-xs text-zinc-500">
           <button
@@ -624,60 +631,5 @@ function Cronometru({ activ, onGata, onTic }: { activ: boolean; onGata: () => vo
       </div>
       <span className={`w-7 text-right text-sm tabular-nums ${putin ? "text-[#b23a32]" : "text-zinc-600"}`}>{ramas}</span>
     </div>
-  );
-}
-
-function FinalRar({ intrebari, saloane, total, zi }: { intrebari: Intrebare[]; saloane: Salon[]; total: number; zi: string }) {
-  const [copiat, setCopiat] = useState(false);
-  const randuri = saloane.map((s, k) => {
-    const r = raspunsGasit(intrebari[k], s);
-    return r ? treapta(r).emoji : "⬛";
-  });
-  const copiaza = async () => {
-    try {
-      await navigator.clipboard.writeText(
-        `Rarisim · cel mai rar răspuns · ${zi.split("-").reverse().join(".")}\n${randuri.join("")}\n${total} puncte`,
-      );
-      setCopiat(true);
-    } catch {}
-  };
-  return (
-    <Panou>
-      <p className="text-sm uppercase tracking-wider text-zinc-500">Tura s-a terminat</p>
-      <p className="mt-1 text-5xl tabular-nums">{total.toLocaleString("ro-RO")}</p>
-      <p className="mt-1 text-2xl tracking-widest">{randuri.join("")}</p>
-      <ul className="mt-4 flex flex-col">
-        {intrebari.map((q, i) => {
-          const r = raspunsGasit(q, saloane[i]);
-          const bijuterie = q.raspunsuri.find((x) => x.gem);
-          return (
-            <li key={q.id} className="border-b border-dashed border-zinc-300 py-2 text-sm last:border-0">
-              <div className="flex items-center justify-between gap-3">
-                <span className="min-w-0 text-zinc-600">
-                  {i + 1}. {q.intrebare}
-                </span>
-                <span className={`shrink-0 ${r ? "text-[#1a6a42]" : "text-[#b23a32]"}`}>{r ? `+${treapta(r).puncte}` : "✕"}</span>
-              </div>
-              <p className="mt-0.5">
-                {r ? (
-                  <>
-                    <b>{r.t}</b> · {procent(r.p)}
-                  </>
-                ) : (
-                  <span className="text-zinc-500">Fără răspuns corect</span>
-                )}
-              </p>
-              {bijuterie && bijuterie.id !== r?.id ? (
-                <p className="text-[13px] text-zinc-500">💎 Rarisim era: {bijuterie.t}</p>
-              ) : null}
-            </li>
-          );
-        })}
-      </ul>
-      <button type="button" onClick={copiaza} className="rr-buton mt-4 w-full">
-        {copiat ? "Copiat" : "Copiază rezultatul"}
-      </button>
-      <p className="mt-3 text-center text-sm text-zinc-500">Mâine te așteaptă alte întrebări.</p>
-    </Panou>
   );
 }

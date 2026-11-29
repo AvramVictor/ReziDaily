@@ -1,0 +1,144 @@
+/* Pagina de scor a modului „cel mai rar răspuns”: întunecată, cu accente
+   cyan și roz, ca un sonar. */
+
+.ps {
+  background: #090e1a;
+  position: relative;
+  z-index: 1;
+  color: #dfe7f5;
+  padding: 20px 18px 18px;
+  margin: 6px;
+  box-shadow:
+    0 0 0 3px #1a2438,
+    0 0 0 6px #05070c,
+    6px 6px 0 6px #000;
+}
+@media (min-width: 640px) {
+  .ps { padding: 26px 28px 22px; }
+}
+
+.ps-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.ps-titlu {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ff8fb1;
+  text-shadow: 2px 0 0 #3fb8c9;
+}
+.ps-mic,
+.ps-eticheta,
+.ps-axa {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8fa3c4;
+}
+.ps-axa { fill: #6c7d9c; font-size: 11px; letter-spacing: 0.08em; }
+.ps-axa-tu { fill: #ff5c8a; font-weight: 800; }
+.ps-cyan { color: #5fd3e0; margin-top: 4px; }
+.ps-stins { color: #56627a; }
+
+.ps-scor {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 14px 0 6px;
+}
+.ps-numar {
+  font-size: 72px;
+  line-height: 0.9;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 3px 3px 0 #1a2438;
+  animation: ps-apare 400ms steps(4, end) both;
+}
+.ps-adancime {
+  font-size: 13px;
+  color: #5fd3e0;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 6px;
+}
+
+.ps-curba,
+.ps-jurnal {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ps-linie {
+  stroke-dasharray: 1;
+  animation: ps-deseneaza 1100ms steps(22, end) 150ms both;
+}
+.ps-arie { animation: ps-apare 600ms steps(4, end) 700ms both; }
+.ps-tu { animation: ps-apare 300ms steps(3, end) 1200ms both; }
+@keyframes ps-deseneaza {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ps-apare {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ps-sectiune {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 26px 0 8px;
+}
+.ps-sectiune::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #25324a;
+}
+
+.ps-scufundare {
+  transform-box: view-box;
+  animation: ps-coboara 700ms steps(10, end) both;
+}
+@keyframes ps-coboara {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+.ps-stralucire { animation: ps-clipeste 900ms steps(2, end) 1500ms infinite alternate; }
+@keyframes ps-clipeste {
+  to { fill: #ffffff; }
+}
+
+.ps-lista { display: flex; flex-direction: column; }
+.ps-lista > li {
+  padding: 9px 0;
+  border-bottom: 1px dashed #1f2a3e;
+  font-size: 14px;
+}
+.ps-lista > li:last-child { border-bottom: 0; }
+.ps-rand { display: flex; gap: 10px; align-items: baseline; }
+.ps-nr { color: #56627a; width: 1ch; }
+.ps-intrebare { flex: 1; color: #8fa3c4; }
+.ps-puncte { font-weight: 800; font-variant-numeric: tabular-nums; }
+.ps-raspuns { margin: 2px 0 0 calc(1ch + 10px); }
+.ps-raspuns b { color: #fff; }
+.ps-bijuterie { margin: 2px 0 0 calc(1ch + 10px); font-size: 13px; color: #8a96ad; }
+
+.ps-emoji { margin-top: 18px; font-size: 26px; letter-spacing: 0.15em; }
+.ps-nota { margin-top: 12px; font-size: 12px; line-height: 1.5; color: #6c7d9c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps *, .ps *::before { animation: none !important; }
+  .ps-linie { stroke-dasharray: none; }
+}
+
+/* pe telefon graficele se micșorează: textul din ele crește pe măsură */
+@media (max-width: 640px) {
+  .ps-axa { font-size: 19px; letter-spacing: 0.04em; }
+  .ps-numar { font-size: 60px; }
+  .ps-mic { text-align: right; }
+}

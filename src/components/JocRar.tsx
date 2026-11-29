@@ -23,7 +23,6 @@ import {
   deseneazaFlatline,
   deseneazaHol,
   deseneazaSalon,
-  deseneazaTabela,
   intuneric,
   luminaIesire,
   SCARA_TEXT,
@@ -130,32 +129,9 @@ export function JocRar() {
     return () => setStratText(null);
   }, []);
 
-  function randuriTabela() {
-    return stare.saloane.map((sl, k) => {
-      const r = raspunsGasit(intrebari[k], sl);
-      return {
-        eticheta: r ? `${k + 1}. ${treapta(r).nume}` : `${k + 1}. Pierdut`,
-        valoare: r ? `+${treapta(r).puncte}` : "0",
-        bun: r ? true : sl.raspuns === false ? false : null,
-      };
-    });
-  }
-
   useEffect(() => {
     const c = ctx();
     if (!c) return;
-    if (faza === "final") {
-      let anulat = false;
-      void document.fonts
-        .load(`10px ${font}`)
-        .catch(() => undefined)
-        .then(() => {
-          if (!anulat) deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), font);
-        });
-      return () => {
-        anulat = true;
-      };
-    }
     if (faza === "hol") {
       let clipire = true;
       deseneazaHol(c, zCam.current, usiRef.current);
@@ -174,7 +150,6 @@ export function JocRar() {
       }, 100);
       return () => window.clearInterval(id);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [faza, stare.curent, stare.saloane]);
 
   useEffect(() => () => cancelAnimationFrame(cadru.current), []);
@@ -290,11 +265,6 @@ export function JocRar() {
           deseneazaHol(c, zCam.current + t * 1.0, usiRef.current, { iesire: 1, font });
           luminaIesire(c, t);
         });
-        await document.fonts.load(`10px ${font}`).catch(() => undefined);
-        await anima(1100, (t) => {
-          deseneazaTabela(c, randuriTabela(), total.toLocaleString("ro-RO"), font, t);
-          luminaIesire(c, 1 - Math.min(1, t * 2.5));
-        });
       }
       zCam.current = zCameraPentru(SALOANE);
       setFaza("final");
@@ -319,7 +289,7 @@ export function JocRar() {
     >
       {dezvaluire ? <Dezvaluire treapta={dezvaluire.treapta} raspuns={dezvaluire.raspuns} onGata={inchideDezvaluire} /> : null}
       <div className="rr-coloana mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
-        <header className="rr-cap flex items-center justify-between">
+        <header className={`rr-cap flex items-center justify-between ${faza === "final" ? "hidden" : ""}`}>
           <div>
             <p className="whitespace-nowrap text-[12px] uppercase tracking-[0.12em] text-[#c9b3ff]">Cel mai rar răspuns</p>
             <h1 className="text-3xl font-extrabold leading-none tracking-tight">Rarisim</h1>
@@ -330,7 +300,7 @@ export function JocRar() {
           </div>
         </header>
 
-        <div className="rr-ecran relative">
+        <div className={`rr-ecran relative ${faza === "final" ? "hidden" : ""}`}>
           <canvas ref={canvas} width={L} height={I} className="rr-canvas block w-full" aria-label="Holul spitalului" />
           <canvas
             ref={stratText}
@@ -342,7 +312,7 @@ export function JocRar() {
           <div className="rr-colturi pointer-events-none absolute inset-x-0 top-0 flex justify-between p-2 text-[13px] leading-none">
             <span className="rr-eticheta">
               {faza === "final" || faza === "spre-tabela"
-                ? "Tabela de scor"
+                ? "Spre ieșire"
                 : faza === "salon" || faza === "iesire" || faza === "flatline"
                   ? `Salonul ${nrSalon}`
                   : `Hol · ${stare.curent}/${SALOANE}`}

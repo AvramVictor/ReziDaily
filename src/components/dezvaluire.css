@@ -1,0 +1,254 @@
+/* Animațiile de raritate din modul „cel mai rar răspuns”. Doar transform și
+   opacity, cu steps() ca să se miște în trepte, ca pixel art-ul. */
+
+.dz {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: dz-iesire 240ms steps(3, end) calc(var(--dz-durata) - 240ms) both;
+}
+@keyframes dz-iesire {
+  to { opacity: 0; }
+}
+
+.dz-centru {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.dz-insigna {
+  position: relative;
+  overflow: hidden;
+  background: var(--dz-culoare);
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 18px;
+  font-size: 22px;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.25),
+    6px 6px 0 #000;
+}
+.dz-puncte {
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 0 #000;
+  animation: dz-apare 200ms steps(3, end) both;
+}
+.dz-raspuns {
+  max-width: min(80vw, 420px);
+  font-size: 16px;
+  color: #fff;
+  text-shadow: 0 2px 0 #000;
+  animation: dz-apare 240ms steps(3, end) 450ms both;
+}
+@keyframes dz-apare {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dz-particula {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  opacity: 0;
+  animation: dz-explozie 900ms steps(9, end) both;
+}
+@keyframes dz-explozie {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.5); }
+}
+
+/* 0 · Comun: apare mic și cam atât */
+.dz-0 .dz-insigna {
+  font-size: 16px;
+  padding: 6px 12px;
+  animation: dz-comun 300ms steps(3, end) both;
+}
+.dz-0 .dz-puncte { font-size: 24px; }
+@keyframes dz-comun {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 1 · Mediu: sare de două ori */
+.dz-1 .dz-insigna { animation: dz-sare 600ms steps(8, end) both; }
+@keyframes dz-sare {
+  0% { opacity: 0; transform: translateY(30px) scale(0.6); }
+  35% { opacity: 1; transform: translateY(-14px) scale(1.1); }
+  55% { transform: translateY(0) scale(1); }
+  75% { transform: translateY(-6px); }
+  100% { transform: none; }
+}
+
+/* 2 · Rar: ștampilă care cade din sus, cu o sclipire de aur */
+.dz-2 .dz-insigna {
+  font-size: 28px;
+  animation: dz-stampila 420ms steps(6, end) both;
+}
+@keyframes dz-stampila {
+  0% { opacity: 0; transform: scale(2.6) rotate(-8deg); }
+  70% { opacity: 1; transform: scale(0.92) rotate(2deg); }
+  100% { transform: scale(1) rotate(-2deg); }
+}
+.dz-sclipire {
+  position: absolute;
+  inset: -20px auto -20px -40%;
+  width: 30%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: skewX(-20deg) translateX(0);
+  animation: dz-sclipire 500ms steps(8, end) 500ms both;
+}
+@keyframes dz-sclipire {
+  from { transform: skewX(-20deg) translateX(0); }
+  to { transform: skewX(-20deg) translateX(600%); }
+}
+
+/* 3 · Foarte rar: ecran întunecat, inele, tremur */
+.dz-fundal {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 20, 80, 0.55), rgba(8, 6, 16, 0.9));
+  animation: dz-apare-simplu 250ms steps(3, end) both;
+}
+@keyframes dz-apare-simplu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.dz-3 .dz-insigna {
+  font-size: 30px;
+  animation:
+    dz-zoom 450ms steps(6, end) 150ms both,
+    dz-puls 600ms steps(4, end) 650ms 3;
+}
+@keyframes dz-zoom {
+  0% { opacity: 0; transform: scale(0.2); }
+  70% { opacity: 1; transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes dz-puls {
+  50% { box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.25), inset 4px 4px 0 rgba(255, 255, 255, 0.25), 6px 6px 0 #000, 0 0 0 8px rgba(167, 123, 255, 0.5); }
+}
+.dz-inel {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 120px;
+  height: 120px;
+  border: 6px solid #a77bff;
+  opacity: 0;
+  animation: dz-inel 900ms steps(9, end) 200ms both;
+}
+.dz-inel-2 { animation-delay: 450ms; border-color: #c9b3ff; }
+@keyframes dz-inel {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(45deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(4) rotate(45deg); }
+}
+.dz-3 .dz-puncte { animation-delay: 400ms; }
+
+/* tremurul scenei, pus pe tot jocul */
+.dz-tremur { animation: dz-tremur 380ms steps(8, end); }
+@keyframes dz-tremur {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -4px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(3px, 3px); }
+}
+
+/* 4 · Rarisim: fulger, raze, diamant, litere, confetti */
+.dz-4 .dz-fundal { background: radial-gradient(ellipse at 50% 42%, rgba(60, 40, 110, 0.6), rgba(6, 6, 14, 0.94)); }
+.dz-fulger {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: dz-fulger 350ms steps(4, end) both;
+}
+@keyframes dz-fulger {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.dz-raze {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 180vmax;
+  height: 180vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(246, 196, 83, 0.22) 0deg 10deg, transparent 10deg 30deg);
+  opacity: 0;
+  animation:
+    dz-apare-simplu 400ms steps(4, end) 300ms forwards,
+    dz-rotire 6s steps(60, end) 300ms infinite;
+  translate: -50% -50%;
+}
+@keyframes dz-rotire {
+  to { rotate: 360deg; }
+}
+.dz-diamant {
+  width: 143px;
+  height: 121px;
+  image-rendering: pixelated;
+  filter: drop-shadow(6px 6px 0 #000);
+  animation:
+    dz-cade 700ms steps(10, end) 250ms both,
+    dz-pluteste 1200ms steps(6, end) 950ms infinite alternate;
+}
+@keyframes dz-cade {
+  0% { opacity: 0; transform: translateY(-70vh) rotateY(0deg); }
+  80% { opacity: 1; transform: translateY(8px) rotateY(540deg); }
+  100% { transform: translateY(0) rotateY(720deg); }
+}
+@keyframes dz-pluteste {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+.dz-4 .dz-insigna {
+  font-size: 34px;
+  background: linear-gradient(90deg, #8a3ffc, #5b8fd6);
+  animation: dz-apare-simplu 200ms steps(2, end) 1050ms both;
+}
+.dz-litere span {
+  display: inline-block;
+  animation: dz-litera 420ms steps(6, end) both;
+}
+@keyframes dz-litera {
+  0% { opacity: 0; transform: translateY(18px); }
+  50% { opacity: 1; transform: translateY(-10px); }
+  100% { transform: none; }
+}
+.dz-4 .dz-puncte { font-size: 44px; color: #ffe08a; animation-delay: 1300ms; }
+.dz-4 .dz-raspuns { animation-delay: 1600ms; }
+.dz-4 .dz-particula { top: 20%; }
+.dz-confetti {
+  position: absolute;
+  top: -20px;
+  opacity: 0;
+  animation-name: dz-confetti;
+  animation-timing-function: steps(14, end);
+  animation-fill-mode: both;
+}
+@keyframes dz-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 1; transform: translate(var(--deriva), 110vh) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz *, .dz { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+  .dz-particula, .dz-confetti, .dz-inel, .dz-fulger, .dz-raze { display: none; }
+  .dz-tremur { animation: none; }
+  .dz { animation: none !important; }
+}

@@ -78,14 +78,21 @@ function oLiteraDiferenta(a: string, b: string): boolean {
 // „colecistită”); câștigă aliasul cel mai lung. Acceptă o greșeală de
 // tastare la aliasurile lungi dintr-un cuvânt.
 export function gasesteDiagnostic(text: string): Diagnostic | null {
+  return gasesteIn(DIAGNOSTICE, text);
+}
+
+// Aceeași potrivire, pe orice listă cu nume (`t`) și sinonime (`a`). O
+// folosește și modul „cel mai rar răspuns”.
+export function gasesteIn<T extends { t: string; a: string[] }>(lista: T[], text: string): T | null {
   const scris = ` ${normalizeaza(text)} `;
   if (scris.trim().length < 3) return null;
   const cuvinte = scris.trim().split(" ");
-  let castigator: Diagnostic | null = null;
+  let castigator: T | null = null;
   let lungime = 0;
-  for (const d of DIAGNOSTICE) {
+  for (const d of lista) {
     for (const alias of [d.t.toLowerCase(), ...d.a]) {
       const al = normalizeaza(alias);
+      if (!al) continue;
       let potrivit = scris.includes(` ${al}`);
       if (!potrivit && al.length >= 6 && !al.includes(" ")) {
         potrivit = cuvinte.some(

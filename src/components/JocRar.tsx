@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { fontText } from "@/lib/fonturi";
 import {
   INCERCARI,
@@ -410,9 +409,6 @@ export function JocRar() {
           >
             Ia tura de la capăt (prototip)
           </button>
-          <Link href="/" className="underline-offset-4 hover:underline">
-            Modul cu diagnostice
-          </Link>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-// La fel ca jocul cu diagnostice: doar în browser (localStorage, ziua din
+// Doar în browser (localStorage, ziua din
 // România), deci fără nepotriviri la hidratare.
 export const JocRarClient = dynamic(() => import("./JocRar").then((m) => m.JocRar), {
   ssr: false,

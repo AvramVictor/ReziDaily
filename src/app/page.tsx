@@ -1,5 +1,5 @@
-import { JocClient } from "@/components/JocClient";
+import { JocRarClient } from "@/components/JocRarClient";
 
 export default function Pagina() {
-  return <JocClient />;
+  return <JocRarClient />;
 }

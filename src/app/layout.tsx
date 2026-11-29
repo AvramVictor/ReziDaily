@@ -3,8 +3,8 @@ import { fontText } from "@/lib/fonturi";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rarisim · tura de gardă",
-  description: "Joc zilnic cu cazuri clinice pentru rezidențiat.",
+  title: "Rarisim · cel mai rar răspuns",
+  description: "Joc zilnic pentru rezidențiat: dă răspunsul corect pe care nu l-ar da nimeni altcineva.",
   robots: { index: false, follow: false },
   // adăugat pe ecranul de start, se deschide ca o aplicație, pe tot ecranul
   appleWebApp: { capable: true, title: "Rarisim", statusBarStyle: "black-translucent" },

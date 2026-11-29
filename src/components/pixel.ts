@@ -653,40 +653,6 @@ export function deseneazaFlatline(ctx: CanvasRenderingContext2D, nr: number, t: 
   }
 }
 
-// Panoul de scor din camera de după ușa de ieșire.
-export function deseneazaTabela(
-  ctx: CanvasRenderingContext2D,
-  randuri: { eticheta: string; valoare: string; bun: boolean | null }[],
-  total: string,
-  font: string,
-  aparitie = 1,
-) {
-  stergeText();
-  ctx.fillStyle = "#f4efdc";
-  ctx.fillRect(0, 0, L, I);
-  ctx.fillStyle = "#e2dac0";
-  ctx.fillRect(0, 106, L, 1);
-  // tabla
-  ctx.fillStyle = "#2a3038";
-  ctx.fillRect(18, 22, 124, 94);
-  ctx.fillStyle = "#14251c";
-  ctx.fillRect(21, 25, 118, 88);
-  text("TABELA DE SCOR", L / 2, 36, { marime: 7, culoare: "#f6c453", font, aliniere: "center", greutate: 800 });
-  const vizibile = Math.floor(randuri.length * Math.min(1, aparitie * 1.4) + 0.001);
-  randuri.forEach((r, k) => {
-    if (k >= vizibile) return;
-    const y = 48 + k * 10;
-    text(r.eticheta, 27, y, { marime: 7, culoare: "#cfe9d9", font, greutate: 500 });
-    text(r.valoare, 133, y, { marime: 7, culoare: r.bun === false ? "#ff7a6c" : "#8fe0a8", font, aliniere: "right" });
-  });
-  if (aparitie >= 0.75) {
-    ctx.fillStyle = "#3c5a48";
-    ctx.fillRect(27, 48 + randuri.length * 10 - 6, 106, 1);
-    text("TOTAL", 27, 48 + randuri.length * 10 + 7, { marime: 9, culoare: "#ffffff", font, greutate: 800 });
-    text(total, 133, 48 + randuri.length * 10 + 7, { marime: 9, culoare: "#ffffff", font, aliniere: "right", greutate: 800 });
-  }
-}
-
 export function intuneric(ctx: CanvasRenderingContext2D, a: number) {
   if (a <= 0) return;
   if (a > 0.3) stergeText();

@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 // browserului.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rarisim · tura de gardă",
+    name: "Rarisim · cel mai rar răspuns",
     short_name: "Rarisim",
     start_url: "/",
     display: "standalone",

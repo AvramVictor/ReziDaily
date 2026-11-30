@@ -1,0 +1,104 @@
+/* Ruleta de raritate: după un răspuns corect, o bandă cu treptele trece
+   prin dreptul unui ac și se oprește pe treapta răspunsului. Stă peste tot
+   ecranul, cu fundalul întunecat; o apăsare o sare. */
+.rl-strat {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 14, 0.55);
+  cursor: pointer;
+  animation: dz-apare 160ms steps(2, end) both;
+}
+.rl-strat .rl {
+  width: 100%;
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: rgba(10, 12, 16, 0.92);
+  box-shadow: 0 4px 0 #000, 0 -4px 0 #000, inset 0 0 0 2px #2a3038;
+  animation: rl-intra 200ms steps(3, end) both;
+}
+@keyframes rl-intra {
+  from { opacity: 0; transform: scaleY(0.2); }
+  to { opacity: 1; transform: none; }
+}
+.rl-sir {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  display: flex;
+  will-change: transform;
+}
+.rl-carte {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--rl-c);
+  color: #fff;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.28),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.22);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  transition: opacity 200ms steps(2, end), transform 200ms steps(2, end);
+}
+.rl-emoji { font-size: 24px; line-height: 1; }
+.rl-nume {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.rl-t4 {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0 6px, transparent 6px 12px),
+    var(--rl-c);
+}
+/* acul */
+.rl-ac {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  background: #f6c453;
+  box-shadow: 0 0 0 2px #000;
+}
+.rl-ac::before,
+.rl-ac::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+.rl-ac::before { top: 0; border-top: 9px solid #f6c453; }
+.rl-ac::after { bottom: 0; border-bottom: 9px solid #f6c453; }
+
+/* după oprire: câștigătorul crește și pulsează, restul se sting */
+.rl-oprit .rl-carte:not(.rl-castig) { opacity: 0.3; }
+.rl-oprit .rl-castig {
+  position: relative;
+  z-index: 1;
+  animation: rl-castig 520ms steps(4, end) 2;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.28),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 3px #fff,
+    0 0 0 6px var(--rl-c);
+}
+@keyframes rl-castig {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-oprit .rl-castig { animation: none; }
+}

@@ -99,6 +99,14 @@ export const sunete = {
     ton(1319, 1.04, 0.6, 0.05, "triangle");
     [2637, 3136, 2637, 3520, 3136, 4186].forEach((f, k) => ton(f, 1.25 + k * 0.08, 0.06, 0.025, "sine"));
   },
+  // ruleta de raritate: un clic la fiecare cartonaș care trece prin ac,
+  // apoi un sunet scurt când se oprește
+  ticRuleta() {
+    ton(1500, 0, 0.022, 0.025);
+  },
+  opritRuleta() {
+    ton(1760, 0, 0.12, 0.05);
+  },
   // ușa de ieșire se deschide spre tabela de scor
   usa() {
     ton(392, 0, 0.12, 0.05);

@@ -31,6 +31,7 @@ import {
 } from "./pixel";
 import { pornesteAudio, sunete } from "./sunete";
 import { Dezvaluire } from "./Dezvaluire";
+import { Ruleta, type Cartonas } from "./Ruleta";
 import { PaginaScor } from "./PaginaScor";
 import { FundalScor } from "./FundalScor";
 import "./rarisim.css";
@@ -78,6 +79,12 @@ function zCameraPentru(salon: number) {
   return salon >= SALOANE ? Z_CAPAT - 1.35 : zUsa(salon) - 1.15;
 }
 
+// cartonașele ruletei, câte unul pentru fiecare treaptă (0 Comun … 4 Rarisim)
+const TREPTE: Cartonas[] = [30, 10, 3, 0.5, 0].map((p, k) => {
+  const tr = treapta({ id: "", t: "", a: [], p, gem: k === 4 });
+  return { nume: tr.nume, culoare: tr.culoare, emoji: tr.emoji };
+});
+
 const usor = (t: number) => 1 - Math.pow(1 - t, 3);
 const acum = () => performance.now();
 
@@ -106,6 +113,21 @@ export function JocRar() {
     return () => window.clearTimeout(id);
   }, [tremur]);
   const inchideDezvaluire = useCallback(() => setDezvaluire(null), []);
+  // ruleta de raritate, înainte de animație: se oprește pe treapta
+  // răspunsului; o apăsare o sare
+  const [ruleta, setRuleta] = useState<{ treapta: Treapta; raspuns: string } | null>(null);
+  const opritRuleta = useRef(0);
+  useEffect(() => () => window.clearTimeout(opritRuleta.current), []);
+  const arataTreapta = useCallback(
+    (tr: Treapta, raspuns: string) => {
+      window.clearTimeout(opritRuleta.current);
+      setRuleta(null);
+      if (sunet) [sunete.comun, sunete.mediu, sunete.rar, sunete.foarteRar, sunete.rarisim][tr.nivel]();
+      setDezvaluire({ treapta: tr, raspuns });
+      if (tr.nivel >= 3) window.setTimeout(() => setTremur(true), tr.nivel === 4 ? 300 : 150);
+    },
+    [sunet],
+  );
   const zCam = useRef(stare.curent === 0 && !stare.pornit ? 0 : zCameraPentru(stare.curent));
 
   useEffect(() => {
@@ -192,9 +214,8 @@ export function JocRar() {
     const v = text ? verifica(q, text) : ({ tip: "gresit" } as const);
     if (v.tip === "corect") {
       const tr = treapta(v.raspuns);
-      canta([sunete.comun, sunete.mediu, sunete.rar, sunete.foarteRar, sunete.rarisim][tr.nivel]);
-      setDezvaluire({ treapta: tr, raspuns: v.raspuns.t });
-      if (tr.nivel >= 3) window.setTimeout(() => setTremur(true), tr.nivel === 4 ? 300 : 150);
+      if (reducere) arataTreapta(tr, v.raspuns.t);
+      else setRuleta({ treapta: tr, raspuns: v.raspuns.t });
       actualizeazaSalon((x) => ({ ...x, raspuns: v.raspuns.id }));
       return "corect";
     }
@@ -287,6 +308,19 @@ export function JocRar() {
     <div
       className={`rr-garda flex flex-1 flex-col bg-[#101216] text-zinc-100 ${tremur ? "dz-tremur" : ""}`}
     >
+      {ruleta ? (
+        <div className="rl-strat" onClick={() => arataTreapta(ruleta.treapta, ruleta.raspuns)} role="status" aria-label="Se calculează raritatea">
+          <Ruleta
+            tinta={ruleta.treapta.nivel}
+            trepte={TREPTE}
+            onTic={() => canta(sunete.ticRuleta)}
+            onOprire={() => {
+              canta(sunete.opritRuleta);
+              opritRuleta.current = window.setTimeout(() => arataTreapta(ruleta.treapta, ruleta.raspuns), 700);
+            }}
+          />
+        </div>
+      ) : null}
       {dezvaluire ? <Dezvaluire treapta={dezvaluire.treapta} raspuns={dezvaluire.raspuns} onGata={inchideDezvaluire} /> : null}
       {faza === "final" ? (
         <>
@@ -301,7 +335,7 @@ export function JocRar() {
             <h1 className="text-3xl font-extrabold leading-none tracking-tight">Rarisim</h1>
           </div>
           <div className="text-right">
-            <span className="block text-3xl leading-none tabular-nums">{total.toLocaleString("ro-RO")}</span>
+            <span className="block text-3xl leading-none tabular-nums">{(ruleta ? total - ruleta.treapta.puncte : total).toLocaleString("ro-RO")}</span>
             <span className="whitespace-nowrap text-[12px] uppercase tracking-[0.12em] text-zinc-400">puncte</span>
           </div>
         </header>
@@ -376,7 +410,7 @@ export function JocRar() {
             salon={salon}
             nr={nrSalon}
             activ={faza === "salon"}
-            ascundeRezultat={faza === "flatline"}
+            ascundeRezultat={faza === "flatline" || ruleta !== null}
             onRaspuns={raspunde}
             onTic={() => canta(sunete.tic)}
             onRenunt={() => {

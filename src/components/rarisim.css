@@ -133,13 +133,17 @@
   background: #d65c54;
 }
 
-/* Pe ecranele late, scena (holul, salonul) umple tot ecranul și restul
-   plutește deasupra, fără cutie în jurul jocului. Pe telefon rămâne coloana. */
-@media (min-width: 900px) and (min-height: 560px) {
+/* Scena (holul, salonul) e fundalul, nu o cutie: pe ecranele late și pe
+   telefonul ținut orizontal umple tot ecranul și restul plutește deasupra. */
+@media (min-width: 900px) and (min-height: 560px), (orientation: landscape) and (max-height: 559px) {
   .rr-coloana {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     max-width: 620px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
   .rr-coloana > :not(.rr-ecran) {
     position: relative;
@@ -152,8 +156,8 @@
     box-shadow: none;
   }
   .rr-ecran canvas {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     aspect-ratio: auto;
     object-fit: cover;
   }
@@ -171,7 +175,7 @@
   }
   .rr-colturi {
     z-index: 2;
-    padding: 18px 22px;
+    padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 18px max(22px, env(safe-area-inset-left));
     font-size: 14px;
   }
   .rr-cap {
@@ -185,6 +189,90 @@
   .rr-panou {
     background: rgba(244, 241, 230, 0.95);
   }
+}
+
+/* Pe telefonul ținut vertical, scena stă fixă în partea de sus, de la o
+   margine la alta și până sub notch, și se pierde în noapte spre jos. Cardul
+   urcă peste ea ca o foaie, iar când derulezi, scena rămâne pe loc. */
+@media (max-width: 899px) and (orientation: portrait), (max-height: 559px) and (orientation: portrait) {
+  .rr-garda {
+    /* cât din ecran ocupă scena: mai mult decât lățimea în 4:3, ca să fie
+       mai mare, dar fără să taie prea mult din margini */
+    --rr-scena: min(62svh, max(75vw, 52svh));
+    --rr-sus: env(safe-area-inset-top, 0px);
+  }
+  .rr-coloana {
+    position: relative;
+    min-height: 100svh;
+    padding-top: calc(var(--rr-sus) + 14px);
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+  .rr-coloana > :not(.rr-ecran) {
+    position: relative;
+    z-index: 1;
+  }
+  .rr-ecran {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--rr-scena);
+    z-index: 0;
+    box-shadow: none;
+  }
+  .rr-ecran canvas {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  .rr-ecran::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, rgba(8, 10, 14, 0.35), transparent 14%, transparent 86%, rgba(8, 10, 14, 0.35)),
+      linear-gradient(180deg, rgba(10, 12, 16, 0.85) 0%, rgba(10, 12, 16, 0.4) calc(var(--rr-sus) + 70px), transparent calc(var(--rr-sus) + 120px), transparent 62%, rgba(16, 18, 22, 0.75) 84%, #101216 100%);
+  }
+  /* etichetele din colțuri coboară sub titlu */
+  .rr-colturi {
+    z-index: 2;
+    padding: calc(var(--rr-sus) + 76px) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  .rr-eticheta { padding: 6px 8px; }
+  .rr-cap {
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+    /* lasă scena la vedere; cardul începe pe partea ei de jos, care se
+       stinge în negru */
+    margin-bottom: max(0px, calc(var(--rr-scena) - var(--rr-sus) - 150px));
+  }
+  .rr-cap + .rr-ecran + * {
+    margin-top: auto;
+  }
+  .rr-panou {
+    background: rgba(244, 241, 230, 0.96);
+  }  /* la final, spitalul noaptea, cu ninsoare, se vede sus, iar pagina de
+     scor urcă peste el */
+  .rr-garda .ps {
+    margin-top: calc(var(--rr-sus) + 30svh);
+  }
+}
+
+/* Pe ecranele tactile: fără flash albastru la atingere, fără întârzierea de
+   dublu-tap și fără să se selecteze textul butoanelor la apăsare lungă. */
+.rr-garda {
+  -webkit-tap-highlight-color: transparent;
+}
+.rr-garda button,
+.rr-garda a {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@
 // vom avea un server, `p` se poate calcula din răspunsurile reale.
 
 import date from "@/date/intrebari.json";
-import { gasesteIn, ziuaDeAzi } from "@/lib/joc";
+import { gasesteIn, ziuaDeAzi } from "@/lib/text";
 
 export type Raspuns = { id: string; t: string; a: string[]; p: number; gem?: boolean };
 export type Capcana = { a: string[]; de: string };

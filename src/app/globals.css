@@ -6,4 +6,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: #101216;
+  /* fără „pull to refresh” și fără să se vadă alb când tragi de pagină */
+  overscroll-behavior-y: none;
 }

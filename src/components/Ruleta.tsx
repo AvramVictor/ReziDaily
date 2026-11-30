@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./ruleta.css";
 
 // Ruleta de raritate: o bandă de cartonașe (Comun … 💎 Rarisim) care trece
 // prin dreptul unui ac, încetinește și se oprește pe treapta răspunsului,
@@ -43,15 +44,13 @@ const iesire = (t: number) => 1 - Math.pow(1 - t, 4);
 export function Ruleta({
   tinta,
   trepte,
-  durata = 3600,
-  jos = false,
+  durata = 3200,
   onTic,
   onOprire,
 }: {
   tinta: number;
   trepte: Cartonas[];
   durata?: number;
-  jos?: boolean;
   onTic?: (viteza: number) => void;
   onOprire?: () => void;
 }) {
@@ -94,7 +93,7 @@ export function Ruleta({
   }, [abatere, durata]);
 
   return (
-    <div className={`rl ${jos ? "rl-jos" : ""} ${oprit ? "rl-oprit" : ""}`} ref={cutie} aria-hidden="true">
+    <div className={`rl ${oprit ? "rl-oprit" : ""}`} ref={cutie} aria-hidden="true">
       <div className="rl-sir" ref={sir}>
         {b.map((t, i) => (
           <div

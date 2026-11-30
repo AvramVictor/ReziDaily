@@ -21,7 +21,7 @@ export function pornesteAudio() {
   context();
 }
 
-function ton(frecventa: number, start: number, durata: number, volum = 0.08, tip: OscillatorType = "square") {
+export function ton(frecventa: number, start: number, durata: number, volum = 0.08, tip: OscillatorType = "square") {
   const c = context();
   if (!c) return;
   const t0 = c.currentTime + start;

@@ -6,7 +6,6 @@ import {
   INCERCARI,
   SALOANE,
   SECUNDE,
-  inOrdine,
   intrebarileZilei,
   procent,
   treapta,
@@ -529,7 +528,7 @@ function SalonRar({
           </form>
           {mesaj ? <p className="mt-2 text-sm text-zinc-600">{mesaj}</p> : null}
           <button type="button" onClick={onRenunt} className="rr-buton-sec mt-3 w-full">
-            Nu știu, arată-mi răspunsurile
+            Nu știu, renunț
           </button>
         </>
       ) : ascundeRezultat ? null : (
@@ -548,28 +547,7 @@ function SalonRar({
           ) : (
             <p className="text-xl text-[#b23a32]">Asistolie. Pacientul a fost pierdut.</p>
           )}
-          <p className="mt-4 text-[12px] uppercase tracking-wider text-zinc-500">Toate răspunsurile acceptate</p>
-          <ul className="mt-1 flex flex-col">
-            {inOrdine(q).map((r) => {
-              const tr = treapta(r);
-              const al = r.id === gasit?.id;
-              return (
-                <li
-                  key={r.id}
-                  className={`flex items-center justify-between gap-3 border-b border-dashed border-zinc-300 py-1.5 text-sm last:border-0 ${al ? "bg-[#e6f3ec] px-1.5 font-semibold" : ""}`}
-                >
-                  <span className="min-w-0">
-                    {r.gem ? "💎 " : ""}
-                    {r.t}
-                  </span>
-                  <span className="shrink-0 text-[12px] tabular-nums" style={{ color: tr.culoare }}>
-                    {procent(r.p)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-2 text-xs text-zinc-500">{q.sursa}. Procentele sunt estimări, până avem răspunsurile jucătorilor.</p>
+          <p className="mt-3 text-xs text-zinc-500">Celelalte răspunsuri le poți vedea la final, pe pagina de scor.</p>
           <button type="button" onClick={onIesi} className="rr-buton mt-4 w-full">
             {ultimul ? "Termină tura" : "Ieși pe hol"}
           </button>

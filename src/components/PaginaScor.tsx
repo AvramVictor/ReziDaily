@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import {
   adancime,
   distributie,
+  inOrdine,
   percentila,
   procent,
   treapta,
@@ -23,6 +24,8 @@ const HC = 150; // înălțimea curbei
 
 export function PaginaScor({ rezultate, total, zi }: { rezultate: Rezultat[]; total: number; zi: string }) {
   const [copiat, setCopiat] = useState(false);
+  // toate răspunsurile acceptate stau ascunse: le deschide doar cine vrea
+  const [toate, setToate] = useState(false);
   const d = useMemo(() => distributie(rezultate.map((r) => r.intrebare)), [rezultate]);
   const peste = percentila(d, total);
   const emoji = rezultate.map((r) => (r.raspuns ? treapta(r.raspuns).emoji : "⬛")).join("");
@@ -58,7 +61,6 @@ export function PaginaScor({ rezultate, total, zi }: { rezultate: Rezultat[]; to
       </div>
       <ol className="ps-lista">
         {rezultate.map(({ intrebare: q, raspuns: r }, i) => {
-          const bij = q.raspunsuri.find((x) => x.gem);
           const tr = r ? treapta(r) : null;
           return (
             <li key={q.id}>
@@ -78,11 +80,21 @@ export function PaginaScor({ rezultate, total, zi }: { rezultate: Rezultat[]; to
                   <span className="ps-stins">Fără răspuns corect</span>
                 )}
               </p>
-              {bij && bij.id !== r?.id ? <p className="ps-bijuterie">💎 Rarisim era: {bij.t}</p> : null}
             </li>
           );
         })}
       </ol>
+
+      <button
+        type="button"
+        onClick={() => setToate((v) => !v)}
+        className="ps-buton-sec"
+        aria-expanded={toate}
+        aria-controls="ps-toate"
+      >
+        {toate ? "Ascunde răspunsurile" : "Vezi toate răspunsurile"}
+      </button>
+      {toate ? <ToateRaspunsurile rezultate={rezultate} /> : null}
 
       <p className="ps-emoji">{emoji}</p>
       <button type="button" onClick={copiaza} className="rr-buton mt-3 w-full">
@@ -93,6 +105,38 @@ export function PaginaScor({ rezultate, total, zi }: { rezultate: Rezultat[]; to
         alte întrebări.
       </p>
     </section>
+  );
+}
+
+// Toate răspunsurile acceptate, pe întrebări, de la cel mai comun la cel mai
+// rar, cu al tău evidențiat.
+function ToateRaspunsurile({ rezultate }: { rezultate: Rezultat[] }) {
+  return (
+    <div id="ps-toate" className="ps-toate">
+      {rezultate.map(({ intrebare: q, raspuns: r }, i) => (
+        <div key={q.id} className="ps-toate-q">
+          <p className="ps-rand">
+            <span className="ps-nr">{i + 1}</span>
+            <span className="ps-intrebare">{q.intrebare}</span>
+          </p>
+          <ul>
+            {inOrdine(q).map((x) => {
+              const tr = treapta(x);
+              return (
+                <li key={x.id} className={x.id === r?.id ? "ps-al-tau" : ""}>
+                  <span>
+                    {x.gem ? "💎 " : ""}
+                    {x.t}
+                  </span>
+                  <span style={{ color: tr.culoare }}>{procent(x.p)}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="ps-sursa">{q.sursa}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 

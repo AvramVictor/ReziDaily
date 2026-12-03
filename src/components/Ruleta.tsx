@@ -38,51 +38,104 @@ function banda(tinta: number): number[] {
   return b;
 }
 
-// încetinește mult spre final, ca o roată adevărată
 const iesire = (t: number) => 1 - Math.pow(1 - t, 4);
+const lin = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+// Cum se termină: banda pare că se oprește, apoi mai mișcă puțin.
+//   inainte  (doar la Rarisim) stă la marginea cartonașului dinainte, apoi
+//            se târăște în diamant
+//   inapoi   intră puțin în diamant, apoi alunecă înapoi pe treapta ta
+//   margine  se oprește chiar la granița cu diamantul și mai tremură o dată
+export type Final = "inainte" | "inapoi" | "margine";
+
+const RAPID = 2900; // ms: partea în care se învârte și încetinește
+const PAUZA = 380;
+const TARAS = 650;
 
 export function Ruleta({
   tinta,
   trepte,
-  durata = 3200,
   onTic,
+  onSuspans,
   onOprire,
 }: {
   tinta: number;
   trepte: Cartonas[];
-  durata?: number;
-  onTic?: (viteza: number) => void;
+  // progresul, 0…1, la fiecare cartonaș care trece prin ac
+  onTic?: (progres: number) => void;
+  // începe ultima mișcare, după pauză
+  onSuspans?: (final: Final) => void;
   onOprire?: () => void;
 }) {
   const [b] = useState(() => banda(tinta));
-  // unde se oprește acul în cartonaș: la „aproape”, foarte aproape de diamant
-  const [abatere] = useState(() => (tinta < 4 ? 0.3 + Math.random() * 0.12 : (Math.random() - 0.5) * 0.5));
+  const [final] = useState<Final>(() => (tinta === 4 ? "inainte" : Math.random() < 0.6 ? "inapoi" : "margine"));
+  const [jitter] = useState(() => (Math.random() - 0.5) * 0.3);
   const cutie = useRef<HTMLDivElement>(null);
   const sir = useRef<HTMLDivElement>(null);
+  const ac = useRef<HTMLElement>(null);
+  const carti = useRef<(HTMLDivElement | null)[]>([]);
   const [oprit, setOprit] = useState(false);
-  const callbacks = useRef({ onTic, onOprire });
+  const callbacks = useRef({ onTic, onSuspans, onOprire });
   useEffect(() => {
-    callbacks.current = { onTic, onOprire };
+    callbacks.current = { onTic, onSuspans, onOprire };
   });
 
   useEffect(() => {
-    const final = TINTA * PAS + LAT / 2 + abatere * LAT;
+    // pozițiile (în px de la începutul benzii) unde stă acul
+    const centru = (k: number, f: number) => k * PAS + LAT / 2 + f * LAT;
+    const tintaX = centru(TINTA, final === "inainte" ? jitter * 0.6 : final === "margine" ? 0.45 : 0.26 + Math.random() * 0.1);
+    const opritX =
+      final === "inainte"
+        ? centru(TINTA - 1, 0.44) // chiar înainte de diamant
+        : final === "inapoi"
+          ? centru(TINTA + 1, -0.36) // puțin în diamant
+          : tintaX;
     const start = performance.now();
     let ultimul = -1;
     let ultimX = 0;
+    let unghi = 0;
+    let sub = -1;
+    let suspans = false;
     let id = 0;
     const tick = (acum: number) => {
-      const t = Math.min(1, (acum - start) / durata);
-      const x = final * iesire(t);
-      const centru = (cutie.current?.clientWidth ?? 300) / 2;
-      if (sir.current) sir.current.style.transform = `translate3d(${Math.round(centru - x)}px,0,0)`;
+      const dt = acum - start;
+      let x: number;
+      if (dt < RAPID) x = opritX * iesire(dt / RAPID);
+      else if (dt < RAPID + PAUZA) x = opritX;
+      else {
+        if (!suspans) {
+          suspans = true;
+          callbacks.current.onSuspans?.(final);
+        }
+        const u = Math.min(1, (dt - RAPID - PAUZA) / TARAS);
+        x =
+          final === "margine"
+            ? opritX + Math.sin(u * Math.PI) * 5 // un ultim „aproape”
+            : opritX + (tintaX - opritX) * lin(u);
+      }
+      const latime = (cutie.current?.clientWidth ?? 300) / 2;
+      if (sir.current) sir.current.style.transform = `translate3d(${Math.round(latime - x)}px,0,0)`;
+
+      // cartonașul de sub ac se luminează
       const k = Math.floor((x + SPATIU / 2) / PAS);
+      if (k !== sub) {
+        carti.current[sub]?.classList.remove("rl-sub");
+        carti.current[k]?.classList.add("rl-sub");
+        sub = k;
+      }
+      // acul e o clapetă: sare la fiecare cartonaș, apoi revine
+      const v = Math.abs(x - ultimX);
       if (k !== ultimul) {
         ultimul = k;
-        callbacks.current.onTic?.(x - ultimX);
-      }
+        unghi = Math.min(10, 4 + v * 0.25) * Math.sign(x - ultimX || 1);
+        callbacks.current.onTic?.(Math.min(1, dt / RAPID));
+      } else unghi *= 0.8;
+      if (ac.current) ac.current.style.transform = `rotate(${(-unghi).toFixed(1)}deg)`;
+      // la viteză mare, banda e ușor încețoșată
+      if (sir.current) sir.current.style.filter = v > 14 ? `blur(${Math.min(2.5, (v - 14) * 0.08).toFixed(1)}px)` : "";
       ultimX = x;
-      if (t < 1) id = requestAnimationFrame(tick);
+
+      if (dt < RAPID + PAUZA + TARAS) id = requestAnimationFrame(tick);
       else {
         setOprit(true);
         callbacks.current.onOprire?.();
@@ -90,23 +143,32 @@ export function Ruleta({
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [abatere, durata]);
+  }, [final, jitter]);
 
   return (
-    <div className={`rl ${oprit ? "rl-oprit" : ""}`} ref={cutie} aria-hidden="true">
-      <div className="rl-sir" ref={sir}>
-        {b.map((t, i) => (
-          <div
-            key={i}
-            className={`rl-carte rl-t${t} ${i === TINTA ? "rl-castig" : ""}`}
-            style={{ width: LAT, marginRight: SPATIU, ["--rl-c" as string]: trepte[t].culoare }}
-          >
-            <span className="rl-emoji">{trepte[t].emoji}</span>
-            <span className="rl-nume">{trepte[t].nume}</span>
-          </div>
-        ))}
+    <div className={`rl-zona ${oprit ? "rl-oprit" : ""}`} style={{ ["--rl-win" as string]: trepte[tinta].culoare }} aria-hidden="true">
+      <p className="rl-titlu">{oprit ? trepte[tinta].nume : "Cât de rar e răspunsul tău?"}</p>
+      <div className="rl" ref={cutie}>
+        <i className="rl-becuri" />
+        <div className="rl-sir" ref={sir}>
+          {b.map((t, i) => (
+            <div
+              key={i}
+              ref={(el) => {
+                carti.current[i] = el;
+              }}
+              className={`rl-carte rl-t${t} ${i === TINTA ? "rl-castig" : ""}`}
+              style={{ width: LAT, marginRight: SPATIU, ["--rl-c" as string]: trepte[t].culoare }}
+            >
+              <span className="rl-emoji">{trepte[t].emoji}</span>
+              <span className="rl-nume">{trepte[t].nume}</span>
+            </div>
+          ))}
+        </div>
+        <i className="rl-becuri rl-becuri-jos" />
+        <i className="rl-ac" ref={ac} />
+        <i className="rl-blitz" />
       </div>
-      <i className="rl-ac" />
     </div>
   );
 }

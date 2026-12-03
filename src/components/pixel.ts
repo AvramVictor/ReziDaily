@@ -601,6 +601,27 @@ export function deseneazaSalon(
   dr(ctx, px0, py0, pw, 1, [255, 255, 255]);
   dr(ctx, px0 + pw, py0 + 2, 2, ph + 6, umbra); // marginea care atârnă
 
+  // brațul pacientului peste pătură, cu branula, și tubul perfuziei care
+  // coboară de la picurător până la el (nu se mai termină în aer)
+  const bx = px0 + pw - 30;
+  const by = py0 + 2;
+  dr(ctx, bx, by, 16, 2, p.piele);
+  dr(ctx, bx, by + 2, 16, 1, [Math.max(0, p.piele[0] - 40), Math.max(0, p.piele[1] - 40), Math.max(0, p.piele[2] - 40)]);
+  dr(ctx, bx - 3, by - 1, 3, 3, p.piele); // mâna
+  dr(ctx, bx + 9, by, 3, 2, [244, 244, 240]); // leucoplastul
+  const tub: Rgb = [170, 196, 210];
+  dr(ctx, 133, 47, 1, 14, tub);
+  // în diagonală spre pat, apoi de-a lungul păturii până la braț
+  let tx = 133;
+  let ty = 61;
+  while (ty < by - 1) {
+    tx--;
+    ty++;
+    dr(ctx, tx, ty, 1, 1, tub);
+  }
+  dr(ctx, bx + 11, by - 1, tx - (bx + 11), 1, tub);
+  if (!pierdut) dr(ctx, 133, 47 + (Math.floor(decor / 180) % 14), 1, 1, [236, 248, 255]);
+
   // umbre în colțuri, ca într-o cameră luminată doar de veioză
   for (let k = 0; k < 4; k++) {
     ctx.fillStyle = "rgba(8,10,20,0.07)";

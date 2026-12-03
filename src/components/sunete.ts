@@ -101,8 +101,18 @@ export const sunete = {
   },
   // ruleta de raritate: un clic la fiecare cartonaș care trece prin ac,
   // apoi un sunet scurt când se oprește
-  ticRuleta() {
-    ton(1500, 0, 0.022, 0.025);
+  // p: 0…1, cât a încetinit; clicurile urcă, ca tensiunea
+  ticRuleta(p = 0) {
+    ton(1100 + p * 900, 0, 0.022, 0.025);
+  },
+  // ultima mișcare: „aproape” (alunecă înapoi) sau urcarea spre diamant
+  aproape() {
+    ton(523, 0, 0.12, 0.05, "triangle");
+    ton(415, 0.13, 0.12, 0.05, "triangle");
+    ton(330, 0.26, 0.3, 0.05, "triangle");
+  },
+  urca() {
+    [784, 988, 1175, 1568].forEach((f, k) => ton(f, k * 0.12, 0.1, 0.05));
   },
   opritRuleta() {
     ton(1760, 0, 0.12, 0.05);

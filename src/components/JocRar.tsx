@@ -312,7 +312,11 @@ export function JocRar() {
           <Ruleta
             tinta={ruleta.treapta.nivel}
             trepte={TREPTE}
-            onTic={() => canta(sunete.ticRuleta)}
+            onTic={(p) => canta(() => sunete.ticRuleta(p))}
+            onSuspans={(f) => {
+              if (f === "inapoi") canta(sunete.aproape);
+              if (f === "inainte") canta(sunete.urca);
+            }}
             onOprire={() => {
               canta(sunete.opritRuleta);
               opritRuleta.current = window.setTimeout(() => arataTreapta(ruleta.treapta, ruleta.raspuns), 700);

@@ -7,16 +7,48 @@
   z-index: 45;
   display: grid;
   place-items: center;
-  background: rgba(8, 10, 14, 0.55);
+  background:
+    radial-gradient(ellipse 60% 38% at 50% 50%, rgba(246, 196, 83, 0.12), transparent 70%),
+    rgba(8, 10, 14, 0.66);
   cursor: pointer;
   animation: dz-apare 160ms steps(2, end) both;
 }
-.rl-strat .rl {
+.rl-zona {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rl-titlu {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4f1e6;
+  text-shadow: 0 2px 0 #000;
+  animation: rl-clipeste 900ms steps(2, end) infinite;
+}
+.rl-oprit .rl-titlu {
+  font-size: 22px;
+  color: var(--rl-win);
+  text-shadow: 0 2px 0 #000, 0 0 12px var(--rl-win);
+  animation: rl-titlu 360ms steps(3, end) both;
+}
+@keyframes rl-clipeste {
+  50% { opacity: 0.55; }
+}
+@keyframes rl-titlu {
+  from { transform: scale(1.8); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.rl {
   position: relative;
-  height: 112px;
+  width: 100%;
+  height: 128px;
   overflow: hidden;
-  background: rgba(10, 12, 16, 0.92);
+  background: rgba(10, 12, 16, 0.94);
   box-shadow: 0 4px 0 #000, 0 -4px 0 #000, inset 0 0 0 2px #2a3038;
   animation: rl-intra 200ms steps(3, end) both;
 }
@@ -24,10 +56,36 @@
   from { opacity: 0; transform: scaleY(0.2); }
   to { opacity: 1; transform: none; }
 }
+
+/* beculețe de cazino, sus și jos, care aleargă cât se învârte banda */
+.rl-becuri {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 6px;
+  z-index: 2;
+  background: repeating-linear-gradient(90deg, #f6c453 0 6px, transparent 6px 12px, #d65c54 12px 18px, transparent 18px 24px);
+  animation: rl-becuri 180ms steps(2, end) infinite;
+}
+.rl-becuri-jos {
+  top: auto;
+  bottom: 4px;
+  animation-direction: reverse;
+}
+@keyframes rl-becuri {
+  from { background-position: 0 0; }
+  to { background-position: 24px 0; }
+}
+.rl-oprit .rl-becuri {
+  background: repeating-linear-gradient(90deg, var(--rl-win) 0 6px, transparent 6px 12px);
+  animation: rl-clipeste 260ms steps(2, end) 4;
+}
+
 .rl-sir {
   position: absolute;
-  top: 12px;
-  bottom: 12px;
+  top: 18px;
+  bottom: 18px;
   left: 0;
   display: flex;
   will-change: transform;
@@ -45,7 +103,16 @@
     inset -4px -4px 0 rgba(0, 0, 0, 0.28),
     inset 4px 4px 0 rgba(255, 255, 255, 0.22);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  filter: brightness(0.78);
   transition: opacity 200ms steps(2, end), transform 200ms steps(2, end);
+}
+/* cartonașul de sub ac */
+.rl-carte.rl-sub {
+  filter: none;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.28),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 2px #fff;
 }
 .rl-emoji { font-size: 24px; line-height: 1; }
 .rl-nume {
@@ -55,14 +122,23 @@
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
+/* diamantul sclipește tot timpul, ca să-l urmărești */
 .rl-t4 {
   background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px),
     var(--rl-c);
+  background-size: 34px 34px, auto;
+  animation: rl-sclipire 600ms steps(4, end) infinite;
 }
-/* acul */
+@keyframes rl-sclipire {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 34px 0, 0 0; }
+}
+
+/* acul: o clapetă care sare la fiecare cartonaș */
 .rl-ac {
   position: absolute;
+  z-index: 3;
   top: 0;
   bottom: 0;
   left: 50%;
@@ -70,6 +146,7 @@
   margin-left: -2px;
   background: #f6c453;
   box-shadow: 0 0 0 2px #000;
+  transform-origin: 50% 0;
 }
 .rl-ac::before,
 .rl-ac::after {
@@ -79,20 +156,36 @@
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
 }
-.rl-ac::before { top: 0; border-top: 9px solid #f6c453; }
-.rl-ac::after { bottom: 0; border-bottom: 9px solid #f6c453; }
+.rl-ac::before { top: 0; border-top: 11px solid #f6c453; }
+.rl-ac::after { bottom: 0; border-bottom: 11px solid #f6c453; }
+
+/* la oprire: un fulger în culoarea treptei peste bandă */
+.rl-blitz {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--rl-win);
+  opacity: 0;
+}
+.rl-oprit .rl-blitz { animation: rl-blitz 420ms steps(4, end) both; }
+@keyframes rl-blitz {
+  0% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
 
 /* după oprire: câștigătorul crește și pulsează, restul se sting */
-.rl-oprit .rl-carte:not(.rl-castig) { opacity: 0.3; }
+.rl-oprit .rl-carte:not(.rl-castig) { opacity: 0.25; }
 .rl-oprit .rl-castig {
   position: relative;
   z-index: 1;
+  filter: none;
   animation: rl-castig 520ms steps(4, end) 2;
   box-shadow:
     inset -4px -4px 0 rgba(0, 0, 0, 0.28),
     inset 4px 4px 0 rgba(255, 255, 255, 0.22),
     0 0 0 3px #fff,
-    0 0 0 6px var(--rl-c);
+    0 0 0 6px var(--rl-win);
 }
 @keyframes rl-castig {
   0%, 100% { transform: scale(1); }
@@ -100,5 +193,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rl-oprit .rl-castig { animation: none; }
+  .rl-oprit .rl-castig,
+  .rl-becuri,
+  .rl-t4,
+  .rl-titlu { animation: none; }
 }
